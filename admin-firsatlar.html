@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Fırsat Terminali · Yönetici</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#070c16;--bg2:#0d1829;--card:#101c30;--line:#1e2f4b;--txt:#e8eefb;--muted:#93a4c0;--dim:#63748f;--acc:#38bdf8;--grn:#34d399;--red:#f87171;--amb:#fbbf24;--vio:#a78bfa}
+  body{margin:0;padding:16px 14px 70px;background:radial-gradient(1200px 620px at 10% -10%,#13203a 0%,var(--bg) 55%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1600px;margin:0 auto}
+  a{color:var(--acc);text-decoration:none}
+  header{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+  .marka{display:flex;align-items:center;gap:7px;font-weight:800}
+  .logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#38bdf8,#34d399);color:#04121f;font-size:17px}
+  .kilit{font-size:9.5px;font-weight:900;color:#052e1b;background:#34d399;border-radius:999px;padding:2px 7px;letter-spacing:.4px}
+  .sag{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted)}
+  h1{margin:7px 0 2px;font-size:23px;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:12px;line-height:1.6;max-width:1050px}
+  .uyari{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.24);border-radius:9px;padding:7px 10px;color:#bbf7d0;font-size:10.8px;line-height:1.55;margin:8px 0}
+  .btn{background:#132138;border:1px solid #263b59;color:#dbe7f7;border-radius:7px;padding:6px 10px;cursor:pointer;font:600 11.5px inherit;white-space:nowrap}
+  .btn:hover{border-color:#38bdf8;color:#fff}
+  .btn.on{background:rgba(56,189,248,.14);border-color:#38bdf8;color:#dff3ff}
+  input,select,textarea{background:#0b1524;border:1px solid #263b59;border-radius:7px;color:#e8eefb;padding:6px 8px;font:11.5px inherit;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:#38bdf8}
+  .kpiler{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:11px 0}
+  .kpi{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .kpi .lb{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+  .kpi .vl{font-size:20px;font-weight:800;margin-top:2px}
+  .kpi .al{font-size:9.5px;color:var(--dim);margin-top:1px}
+  .izgara{display:grid;grid-template-columns:1.25fr .75fr;gap:10px;margin-bottom:10px}
+  .panel{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:10px;position:relative}
+  .panel h2{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.9px;margin:0 0 8px}
+  .panel h2 span{color:#41506b;text-transform:none;letter-spacing:0;font-weight:500}
+  .arac{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th,td{padding:6px 6px;border-bottom:1px solid #14203a;text-align:right;white-space:nowrap}
+  th{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;background:#0e1a2c;z-index:4;cursor:pointer;user-select:none}
+  th:hover{color:#cfe7ff}
+  th:nth-child(1),td:nth-child(1),th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){text-align:left}
+  tbody tr:hover td{background:#101c31}
+  tbody tr.secili td{background:rgba(56,189,248,.07)}
+  .tbl-wrap{overflow:auto;max-height:620px;border:1px solid #17253b;border-radius:9px}
+.perfGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:9px;margin-bottom:8px}
+.perfKart{min-width:0;border:1px solid #17253b;border-radius:9px;padding:7px;background:#0b1524;overflow:hidden}
+.perfKart table{table-layout:fixed;width:100%;font-size:10.5px}
+.perfKart th,.perfKart td{padding:4px 3px;vertical-align:top;border-bottom:1px solid #14243a}
+.perfKart th{font-size:9.5px;color:#8fa3bf;font-weight:600}
+.perfKart th:first-child,.perfKart td:first-child{width:46%;white-space:normal;line-height:1.25;word-break:break-word}
+.perfKart th:not(:first-child),.perfKart td:not(:first-child){text-align:right;white-space:nowrap}
+.perfKart td:first-child{font-weight:600;color:#dbe7f7}
+@media(max-width:600px){.perfGrid{grid-template-columns:1fr}}
+  .sym{font-family:ui-monospace,monospace;font-weight:800;color:#eaf6ff}
+  .rozet{display:inline-block;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;border:1px solid #24405f;white-space:nowrap}
+  .r-ga{color:#052e1b;background:#34d399;border-color:#34d399}.r-a{color:#06251a;background:rgba(52,211,153,.75);border-color:rgba(52,211,153,.75)}
+  .r-i{color:#7dd3fc;background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.25)}.r-u{color:#fca5a5;background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.22)}
+  .mini{font-size:10.5px;color:var(--muted);line-height:1.55}
+  .kriter{font-size:10px;color:#7f93b2;line-height:1.5;margin-top:6px}
+  .bos{padding:28px;text-align:center;color:var(--dim);font-size:12px}
+  #girisKart{max-width:520px;margin:70px auto;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+  #girisKart h2{margin:0 0 8px;font-size:18px}#girisKart p{color:var(--muted);font-size:13px;line-height:1.7}
+  #drawer{position:fixed;inset:0;z-index:600;display:none;background:rgba(4,8,16,.7);align-items:stretch;justify-content:flex-end}
+  #drawer.acik{display:flex}
+  #drawer .ic{width:min(560px,96vw);height:100%;overflow:auto;background:#0b1422;border-left:1px solid #22375a;padding:18px;position:relative}
+  #drawer h3{margin:0 0 2px;font-size:17px}#drawer .kapat{position:absolute;top:8px;right:12px;background:none;border:0;color:#93a4c0;font-size:24px;cursor:pointer}
+  .dsat{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #17253b;font-size:11px}.dsat b{text-align:right}
+  .planKutu{background:#0b1424;border:1px solid #1b2942;border-radius:9px;padding:9px;margin:8px 0}
+  .tez li{font-size:11px;line-height:1.55;margin-bottom:3px;color:#c4d2e6}
+  .bayrak{display:inline-block;font-size:9.5px;color:#fde68a;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);border-radius:5px;padding:2px 5px;margin:2px 2px 2px 0}
+  .bar{height:6px;background:#16233b;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px}
+  .skorBar{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);margin:3px 0}.skorBar span:first-child{width:62px}.skorBar .bar{flex:1}
+  .chk{width:12px;height:12px;accent-color:#38bdf8;cursor:pointer}
+  .plan-row{display:flex;align-items:center;gap:7px;font-size:10.5px;padding:3px 0;border-bottom:1px solid #14203a}
+  .uyariKucuk{font-size:9.5px;color:#7f93b2;line-height:1.55;margin-top:6px}
+  #drawerTip{font-size:9.5px;color:#63748f}
+  @media(max-width:900px){.izgara{grid-template-columns:1fr}body{padding:10px 7px 45px}.sag{width:100%;margin-left:0}th:nth-child(6),td:nth-child(6),th:nth-child(8),td:nth-child(8),th:nth-child(9),td:nth-child(9),th:nth-child(11),td:nth-child(11),th:nth-child(12),td:nth-child(12),th:nth-child(13),td:nth-child(13),th:nth-child(14),td:nth-child(14){display:none}}
+
+#trFis{display:none;position:fixed;inset:0;z-index:700;background:rgba(4,8,16,.78);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 12px}
+#trFis.acik{display:flex}
+#trFis .trKart{width:min(980px,100%);background:#0b1422;border:1px solid #22375a;border-radius:12px;padding:16px 18px;box-shadow:0 30px 80px -20px #000}
+#trFis h2{margin:0 0 4px;font-size:20px}
+#trFis .trArac{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:9px 0}
+#trFis table{width:100%;border-collapse:collapse;font-size:11.5px}
+#trFis th,#trFis td{padding:6px 6px;border-bottom:1px solid #1b2942;text-align:left;vertical-align:top}
+#trFis th{font-size:9px;color:#93a4c0;text-transform:uppercase;letter-spacing:.5px}
+#trFis tr.uygulandi td{color:#34d399;background:rgba(52,211,153,.05)}
+#trFis .uyariKucuk{color:#fbbf24}
+@media print{body>*{display:none!important}#trFis{display:block!important;position:static;background:#fff;color:#000;padding:0}#trFis .trKart{background:#fff;border:0;color:#000;width:100%;padding:0}#trFis .trArac{display:none!important}#trFis th,#trFis td{border-color:#999;color:#000}#trFis th{color:#333}#trFis tr.uygulandi td{color:#000;background:#e8f5e9}}
+
+/* ===== YENİ DÜZEN / TEMA ===== */
+:root{--bg:#060b14;--bg2:#0b1626;--card:#0f1d31;--line:#1d3350;--txt:#eaf2ff;--muted:#9db0ca;--dim:#6b7f9c;--acc:#22d3ee;--grn:#34d399;--red:#fb7185;--amb:#fbbf24;--vio:#a78bfa}
+body{padding:14px 16px 80px;background:radial-gradient(900px 420px at 8% -8%,#10243d 0%,var(--bg) 55%),var(--bg)}
+.wrap{max-width:1520px}
+h1{font-size:26px;letter-spacing:-.7px;margin-top:10px}
+.sub{max-width:1080px;color:#a8bad2}
+.uyari{border-radius:8px;padding:7px 10px;margin:7px 0}
+.kpiler{gap:7px;margin:10px 0}
+.kpi{padding:9px 11px;border-radius:9px;background:linear-gradient(180deg,#0d1a2c,#0a1422);border-color:#1b304a}
+.kpi .vl{font-size:19px}
+.panel{background:linear-gradient(180deg,#0d1a2c,#0a1422);border:1px solid #1b304a;border-radius:11px;padding:12px 14px;margin-bottom:10px;box-shadow:0 12px 30px -25px #000}
+.panel h2{font-size:10px;letter-spacing:1.1px;color:#7f96b4;margin-bottom:7px}
+.anaSekler{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:6px;z-index:40;background:rgba(6,11,20,.92);backdrop-filter:blur(12px);border:1px solid #1b304a;border-radius:10px;padding:5px;margin:8px 0 12px}
+.anaSekler button{background:transparent;border:1px solid transparent;color:#93a8c4;border-radius:7px;padding:7px 13px;font:700 11.5px inherit;cursor:pointer}
+.anaSekler button:hover{color:#fff;background:#12233a}
+.anaSekler button.on{color:#04121f;background:linear-gradient(135deg,#22d3ee,#34d399);border-color:transparent}
+.sekPanel{display:none!important}
+.sekPanel.aktif{display:block!important}
+#piyasaPanel{border-style:dashed;background:rgba(13,26,44,.55)}
+#piyasa{font-size:10.5px}
+.btn{border-radius:6px;padding:6px 9px;background:#102039}
+.btn.on{background:rgba(34,211,238,.12);border-color:#22d3ee;color:#cffafe}
+.tbl-wrap{border-color:#182c45}
+th{background:#0b1727}
+#stratejiPanel,#labPanel,#planPanel,#haftalikPanel,#perfPanel{max-width:100%}
+#gorselPanel,#masaPanel{margin-bottom:10px}
+@media(max-width:850px){.anaSekler{top:4px;overflow:auto;flex-wrap:nowrap}.anaSekler button{white-space:nowrap;padding:7px 10px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="girisKart" style="display:none">
+  <div style="width:46px;height:46px;margin:0 auto 10px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#38bdf8,#34d399);color:#04121f;font-size:23px">🔒</div>
+  <h2>Yönetici girişi gerekli</h2><p>Fırsat terminali verisi yalnızca admin yetkisiyle okunur. Giriş yapmadan hiçbir kayıt yüklenmez.</p>
+  <a class="btn" href="giris.html">Giriş yap</a>
+</div>
+<div class="wrap" id="panel" style="display:none">
+  <header><div class="marka"><span class="logo">⚡</span><span>Fırsat Terminali</span><span class="kilit">YÖNETİCİ</span></div>
+    <div class="sag"><span id="kim">—</span><span id="tarih"></span><a class="btn" href="admin.html">← Admin</a><a class="btn" href="index.html">Site</a></div></header>
+  <h1>Yatırım Fırsatları — Analiz Terminali</h1>
+  <div class="sub"><b>Kalite Eşiği</b> ve büyüme evreninden model aksiyonları (kalite + zamanlama); giriş/stop/hedef, risk-ödül, pozisyon boyutu, tez ve risk bayrakları. Model tabanlı karar desteğidir; kişisel yatırım tavsiyesi değildir.</div>
+  <div class="uyari">ℹ️ Buradaki model aksiyonu ile hisse detayındaki <b>Teknik</b> etiketi farklı katmanlardır; aynı hissede farklı görünebilir. Örnek: <b>CTSH</b> — model Güçlü Al, teknik Takip. Detayda etiket artık “Teknik: …” olarak işaretlenir.</div>
+  <div class="uyari">🔒 noindex · veri admin-only · Giriş/stop/hedef ATR tabanlıdır; kendi risk profilinize göre doğrulayın.</div>
+  <div class="kpiler" id="kpiler"></div>
+  <div class="panel" id="piyasaPanel" style="padding:7px 11px;margin:0 0 10px"><div id="piyasa" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"></div></div>
+  <nav class="anaSekler" id="anaSekler">
+    <button type="button" data-ana="firsat" class="on">🎯 Fırsatlar</button>
+    <button type="button" data-ana="analiz">📊 Analiz</button>
+    <button type="button" data-ana="portfoy">💼 Portföy</button>
+    <button type="button" data-ana="haftalik">🗓 Haftalık</button>
+    <button type="button" data-ana="performans">📈 Performans</button>
+    <button type="button" data-ana="asistan">🤖 Asistan</button>
+  </nav>
+
+  <div class="panel" id="topPanel"><h2>Öne çıkan fırsatlar <span>· model puanına göre ilk 6</span></h2><div id="topFirsat" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px"></div></div>
+
+  <div class="panel" id="stratejiPanel">
+    <h2>Benim strateji portföyüm <span>· 1000€ · gerçekçi komisyon ve vergi</span></h2>
+    <div id="strateji"></div>
+  </div>
+
+  <div class="panel" id="haftalikPanel">
+    <h2>Haftalık uzun vade stratejisi <span>· 1000€ · haftada 1 kontrol · günlük ekran yok</span></h2>
+    <div id="haftalikStrateji"></div>
+  </div>
+
+  <div class="panel" id="labPanel">
+    <h2>Portföy laboratuvarı <span>· planındaki adaylardan portföy simülasyonu</span></h2>
+    <div class="arac">
+      <label class="mini">Ağırlıklandırma <select id="labYontem"><option value="puan">Puana göre</option><option value="esit">Eşit ağırlık</option><option value="tersvol">Ters oynaklık</option><option value="riskparite">Risk paritesi</option></select></label>
+      <label class="mini">Beklenen getiri <select id="labGetiri"><option value="hedef">Hedef potansiyel</option><option value="gecmis">1Y geçmiş</option></select></label>
+      <label class="mini">Sektör üst sınırı % <input id="labSektor" type="number" value="30" min="10" max="100" style="width:60px"></label>
+      <button class="btn" id="labCalistir" type="button">▶ Simüle et</button>
+      <span class="mini" id="labDurum"></span>
+    </div>
+    <div id="labSonuc"><div class="mini">Planına aday ekle veya boşsa en iyi 8 alım adayıyla otomatik simülasyon yapılır.</div></div>
+  </div>
+
+  <div class="panel" id="asistanPanel">
+    <h2>Asistan stratejisi <span>· tamamen benim kurallarım · 1000€ · kalite kapısı şartı yok</span></h2>
+    <div id="asistan"></div>
+  </div>
+
+  <div class="panel" id="perfPanel">
+    <h2>Strateji performansı <span>· sinyal tarihinden bugüne</span> <a class="btn" href="admin-performans.html" style="margin-left:8px;font-size:9px;padding:3px 7px">📈 Ayrı raporu aç</a></h2>
+    <div id="performans"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Sermaye ve risk ayarları <span>· tüm hesaplamalarda kullanılır</span></h2>
+    <div class="arac">
+      <label class="mini">Sermaye <input id="sermaye" type="number" value="1000000" style="width:110px"></label>
+      <label class="mini">İşlem riski % <input id="riskYuzde" type="number" value="1" step="0.1" min="0.1" max="5" style="width:65px"></label>
+      <label class="mini">Maks pozisyon % <input id="maksPoz" type="number" value="8" step="0.5" min="1" max="20" style="width:65px"></label>
+      <span class="mini" id="riskOzet"></span>
+    </div>
+  </div>
+
+  <div class="izgara" id="gorselPanel">
+    <div class="panel"><h2>Risk–potansiyel haritası <span>· balon = pozisyon, renk = aksiyon</span></h2><div id="scatter" style="height:240px"></div></div>
+    <div class="panel"><h2>Aksiyon ve sektör dağılımı</h2><div id="dagilim"></div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Fırsat masası</h2>
+    <div class="arac" id="sekler"></div>
+    <div class="arac">
+      <input id="ara" type="search" placeholder="Hisse / şirket / sektör…">
+      <select id="aksiyonSec"><option value="">Tüm aksiyonlar</option><option>Güçlü Al</option><option>Al</option><option>İzle</option><option>Uzak Dur</option></select>
+      <select id="sektorSec"><option value="">Tüm sektörler</option></select>
+      <select id="haftalikSec"><option value="">Tüm haftalık kararlar</option><option>AL</option><option>ALMAYA HAZIRLAN</option><option>ELİNDE TUT</option><option>SATMAYA HAZIRLAN</option><option>SAT</option><option>BEKLE</option><option>UZAK DUR</option></select>
+      <select id="guvenSec"><option value="">Tüm güven</option><option>Yüksek</option><option>Orta</option><option>Düşük</option></select>
+      <select id="siralaSec"><option value="puan">Puana göre</option><option value="potansiyel">Potansiyele göre</option><option value="rr">Risk/ödüle göre</option><option value="aksiyon">Aksiyona göre</option></select>
+      <button class="btn" id="sutunBtn" type="button">☰ Sütunlar</button>
+      <button class="btn" data-preset="guclu" type="button">⚡ Güçlü & Güven</button>
+      <button class="btn" data-preset="dusukrisk" type="button">🛡 Düşük risk</button>
+      <button class="btn" data-preset="temizle" type="button">✕ Filtre temizle</button>
+      <button class="btn" id="csv" type="button">⬇ CSV</button>
+      <span style="margin-left:auto;font-size:10px;color:var(--dim)" id="sayac"></span>
+    </div>
+    <div id="sutunPanel" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:7px"></div>
+    <div class="tbl-wrap"><table id="tablo"></table></div>
+    <div class="kriter" id="kriter"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Aksiyon planım <span>· seçtiğin adaylar ve önerilen sermaye dağılımı</span></h2>
+    <div id="planOzet" class="mini" style="margin-bottom:5px"></div>
+    <div id="planListe"></div>
+    <div class="arac" style="margin-top:6px"><button class="btn" id="planCsv" type="button">⬇ Plan CSV</button><button class="btn" id="trFisBtn" type="button">🧾 TR Emir Fişi</button><button class="btn" id="planTemizle" type="button">Temizle</button><span class="mini" id="planDurum" style="margin-left:4px"></span></div>
+    <div class="uyariKucuk">Plan ve notlar admin hesabına kaydedilir; başka cihazda aynı admin hesabıyla açılır.</div>
+  </div>
+</div>
+<div id="trFis"><div class="trKart"><h2>Trade Republic Emir Fişi</h2><div class="mini">Bu ekran yalnızca hazırlık/control listesidir. Trade Republic’e otomatik gönderim yapılmaz; emirleri uygulamada sen onaylarsın.</div><div class="trArac"><button class="btn" id="trKopyala" type="button">📋 Metni kopyala</button><button class="btn" id="trYazdir" type="button">🖨 Yazdır / PDF</button><button class="btn" id="trTum" type="button">✓ Tümünü uygulandı</button><button class="btn" id="trSifirla" type="button">↺ İşaretleri temizle</button><button class="btn" id="trKapat" type="button">Kapat</button></div><div id="trIcerik"></div><div class="uyariKucuk">Uygulandı işaretleri admin planına kaydedilir. “Adet” modelin sermaye/risk ayarlarına göre hesaplanır; Trade Republic’te emir girişinden önce kontrol et.</div></div></div>
+<div id="drawer"><button class="kapat" type="button">×</button><div class="ic"><div id="drawerIcerik"></div></div></div>
+<script>
+(function(){
+  "use strict";
+  var SB={URL:"https://hcopdbjklpjjmbisbfnl.supabase.co",KEY:"sb_publishable_yobS4-qxvXanxk_9V8ZGAQ_fCiRSRsQ"};
+  var $=function(id){return document.getElementById(id);};
+  var DATA=null, ASISTAN=null, PLAN={}, PLAN_ORDER=[], SEK="plan", ARAMA="", AKSIYON="", SEKTOR="", GUVEN="", HAFTALIK="", SIRA="puan";
+  var SUTUN_KEY="uv_firsat_sutun_v2", PLAN_KEY="uv_firsat_plan_v2";
+  var TUM_SUTUNLAR=[["plan","Plan"],["aksiyon","Aksiyon"],["haftalik","Haftalık"],["hisse","Hisse"],["ad","Şirket"],["sektor","Sektör"],["puan","Puan"],["guven","Güven"],["spark","Grafik"],["giris_alt","Giriş"],["stop","Stop"],["hedef","Hedef"],["potansiyel","Pot."],["risk","Risk"],["rr","R/R"],["pozisyon","Poz."],["rsi","RSI"],["r1a","1A"],["r3a","3A"],["r1a_rel","1A rel"],["r3a_rel","3A rel"],["beta","Beta"],["maxdd","MaxDD"],["bilanco","Bilanço"],["tez","Tez"]];
+  var SECILI_SUTUN=(function(){try{var s=JSON.parse(localStorage.getItem(SUTUN_KEY)||"null");if(Array.isArray(s))return s;}catch(e){}return TUM_SUTUNLAR.map(function(x){return x[0];});})();
+  var SIRA_YON=1;
+  var CAP=1000000, RISK=1, MAKS=8;
+  function tok(){try{var s=JSON.parse(localStorage.getItem("ht_oturum")||"null");return s&&s.access_token;}catch(e){return null;}}
+  function durum(m){$("girisKart").style.display=m?"block":"none";$("panel").style.display=m?"none":"block";}
+  function adminMi(t){return fetch(SB.URL+"/rest/v1/rpc/admin_mi",{method:"POST",headers:{"apikey":SB.KEY,"Authorization":"Bearer "+t,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false;}).catch(function(){return false;});}
+  function planYukle(){
+    try{var s=JSON.parse(localStorage.getItem(PLAN_KEY)||"null");if(s&&s.plan){PLAN=s.plan;PLAN_ORDER=s.order||Object.keys(s.plan);}}catch(e){}
+  }
+  function planKaydet(){
+    var veri={plan:PLAN,order:PLAN_ORDER};
+    try{localStorage.setItem(PLAN_KEY,JSON.stringify(veri));}catch(e){}
+    var t=tok(); if(!t)return;
+    planDurum("Kaydediliyor…","#fbbf24");
+    clearTimeout(planKaydet._z);
+    planKaydet._z=setTimeout(function(){
+      fetch(SB.URL+"/rest/v1/analiz",{method:"POST",headers:{"apikey":SB.KEY,"Authorization":"Bearer "+t,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{ticker:"_UV_FIRSAT_PLAN",veri:veri}])})
+        .then(function(r){planDurum(r.ok?"Hesaba kaydedildi ✓":"Kaydedilemedi (yerel)","#34d399");})
+        .catch(function(){planDurum("Kaydedilemedi (yerel)","#f87171");});
+    },700);
+  }
+  function planDurum(m,c){$("planDurum").textContent=m;$("planDurum").style.color=c||"#7f93b2";}
+  function planBul(t){return PLAN[t]||null;}
+  function planEkle(x){
+    if(PLAN[x.t]){delete PLAN[x.t];PLAN_ORDER=PLAN_ORDER.filter(function(a){return a!==x.t;});}
+    else{PLAN[x.t]={t:x.t,status:"Takip",not:"",entry:x.giris_alt||x.fiyat,stop:x.stop,target:x.hedef};PLAN_ORDER.push(x.t);}
+    planKaydet();planCiz();ciz();
+  }
+  var t=tok(); if(!t){durum(true);return;}
+  adminMi(t).then(function(admin){
+    if(!admin){durum(true);return;}
+    Promise.all([
+      fetch(SB.URL+"/rest/v1/analiz?ticker=eq._UV_FIRSATLAR&select=veri",{headers:{"apikey":SB.KEY,"Authorization":"Bearer "+t}}).then(function(r){return r.ok?r.json():[];}),
+      fetch(SB.URL+"/rest/v1/analiz?ticker=eq._UV_FIRSAT_PLAN&select=veri",{headers:{"apikey":SB.KEY,"Authorization":"Bearer "+t}}).then(function(r){return r.ok?r.json():[];}),
+      fetch(SB.URL+"/rest/v1/analiz?ticker=eq._UV_ASISTAN&select=veri",{headers:{"apikey":SB.KEY,"Authorization":"Bearer "+t}}).then(function(r){return r.ok?r.json():[];})
+    ]).then(function(rs){
+      if(!rs[0]||!rs[0].length||!rs[0][0].veri){durum(true);return;}
+      DATA=rs[0][0].veri;
+      if(rs[1]&&rs[1].length&&rs[1][0].veri&&rs[1][0].veri.plan){PLAN=rs[1][0].veri.plan;PLAN_ORDER=rs[1][0].veri.order||Object.keys(PLAN);}
+      else planYukle();
+      ASISTAN=(rs[2]&&rs[2].length&&rs[2][0].veri)||null;
+      try{var s=JSON.parse(localStorage.getItem("ht_oturum")||"null");$("kim").textContent=s&&s.email||"yönetici";}catch(e){}
+      $("tarih").textContent=DATA.guncelleme?DATA.guncelleme.replace("T"," ").slice(0,16):"";
+      durum(false);kpilerCiz();piyasaCiz();performansCiz();topCiz();stratejiCiz();asistanCiz();haftalikCiz();secenekDoldur();sekmelerCiz();ciz();planCiz();scatterCiz();
+    }).catch(function(){durum(true);});
+  });
+  function fmt(v,n,p){if(v===null||v===undefined||isNaN(v))return "—";return Number(v).toLocaleString("tr-TR",{minimumFractionDigits:n||0,maximumFractionDigits:n||0})+(p?"%":"");}
+  function rozet(a){var c=a==="Güçlü Al"?"r-ga":a==="Al"?"r-a":a==="İzle"?"r-i":"r-u";return '<span class="rozet '+c+'">'+a+'</span>';}
+  function hLink(t){return '<a class="sym" href="hisse.html?t='+encodeURIComponent(t)+'" target="_blank" rel="noopener" title="Hisse detay sayfasını aç" style="border-bottom:1px dotted #2b4a6e">'+t+' ↗</a>';}
+  function kpilerCiz(){
+    var o=DATA.ozet||{};
+    $("kpiler").innerHTML=[["Alım adayı",o.alim||0,"Güçlü Al + Al"],["Güçlü Al",o.guclu_al||0,"yüksek uygunluk"],["İzle",o.izle||0,"zamanlama bekliyor"],["Uzak Dur",o.uzak||0,"model zayıf"],["Ort. potansiyel",fmt(o.ort_potansiyel,1,true),"ATR hedefi"],["Ort. risk",fmt(o.ort_risk,1,true),"stop mesafesi"]]
+      .map(function(x){return '<div class="kpi"><div class="lb">'+x[0]+'</div><div class="vl">'+x[1]+'</div><div class="al">'+x[2]+'</div></div>';}).join("");
+  }
+  function piyasaCiz(){
+    var p=DATA.piyasa||{}, keys=Object.keys(p); if(!keys.length){$("piyasa").innerHTML='<span class="mini">Piyasa verisi yok.</span>';return;}
+    $("piyasa").innerHTML='<span class="mini" style="font-weight:700;color:#93c5fd">PİYASA</span>'+keys.map(function(k){
+      var v=p[k], c=k==="VIX"?(v.son>25?"#f87171":v.son>18?"#fbbf24":"#34d399"):((v.r1a||0)>=0?"#34d399":"#f87171");
+      return '<span class="mini"><b>'+k+'</b> <span style="color:#e8eefb">'+fmt(v.son,2)+'</span> <span style="color:'+c+'">'+(v.r1a!=null?(v.r1a>=0?"+":"")+fmt(v.r1a,1,true):"—")+'</span></span>';
+    }).join("")+(p["VIX"]&&p["VIX"].son>25?'<span class="rozet r-u">Yüksek oynaklık rejimi</span>':'');
+  }
+  function perfTablo(baslik, o, renk){
+    if(!o||!Object.keys(o).length)return '';
+    var keys=Object.keys(o);
+    var h='<div class="perfKart"><div class="mini" style="margin-bottom:3px;font-weight:700;color:'+renk+'">'+baslik+'</div><table><thead><tr><th>Grup</th><th>n</th><th>Ort.</th><th>Medyan</th><th>Kazanma</th><th>Endeks+</th></tr></thead><tbody>';
+    keys.forEach(function(k){var v=o[k];var c=function(x){return x==null?"#63748f":x>=0?"#34d399":"#f87171";};
+      h+='<tr><td>'+k+'</td><td>'+v.n+'</td><td style="color:'+c(v.ort)+'">'+fmt(v.ort,1,true)+'</td><td style="color:'+c(v.medyan)+'">'+fmt(v.medyan,1,true)+'</td><td>'+fmt(v.kazanma,1,true)+'</td><td style="color:'+c(v.ort_fazla)+'">'+(v.ort_fazla!=null?fmt(v.ort_fazla,1,true):"—")+'</td></tr>';});
+    return h+'</tbody></table></div></div>';
+  }
+  function performansCiz(){
+    var p=DATA&&DATA.performans; if(!p||!p.toplam){$("performans").innerHTML='<div class="mini">Henüz sinyal geçmişi eşleşmesi yok.</div>';return;}
+    var tipmap={};Object.keys(p.sinyal_tip||{}).forEach(function(k){tipmap[k==="KISA"?"Seçki Listesine Yeni Girenler (KISA)":k==="AL"?"Teknik Giriş Sinyali (AL)":k]=p.sinyal_tip[k];});
+    var grupmap={};Object.keys(p.grup||{}).forEach(function(k){grupmap[k==="Kalite"?"Kalite Eşiği":k==="Büyüme"?"Büyüme Evreni":k]=p.grup[k];});
+    var tabs=[["Sinyal tipi",tipmap,"#7dd3fc"],["Sinyal skoru",p.sinyal_skor,"#a78bfa"],["ROIC",p.sinyal_roic,"#34d399"],["Piotroski",p.sinyal_pio,"#fbbf24"],["RSI",p.sinyal_rsi,"#f472b6"]];
+    var h='<div class="uyariKucuk" style="color:#fde68a;margin-bottom:6px">⚠️ '+p.uyari+'</div>';
+    h+='<div class="mini" style="margin-bottom:6px">Kaynak: <b>'+p.kaynak+'</b> · '+p.baslangic+' → '+p.bitis+' · eşleşen sinyal: <b>'+p.toplam+'</b>. Getiri, <b>sinyal anındaki</b> fiyattan bugüne; “Endeks+” aynı dönemde benchmarka göre fark. <b>Seçki Listesine Yeni Girenler (KISA)</b> = seçki listesine ilk kez giren hisse; kısa satış/short değildir. <b>Teknik Giriş Sinyali (AL)</b> = güçlü teknik kurulum.</div>';
+    h+='<div class="perfGrid">'+tabs.map(function(x){return perfTablo(x[0],x[1],x[2]);}).join("")+'</div>';
+    h+='<details style="margin-top:4px"><summary class="mini" style="cursor:pointer">Tüm sinyal detaylarını göster ('+p.detay.length+') · sinyal anındaki skorla</summary><div class="tbl-wrap" style="max-height:280px;margin-top:5px"><table><thead><tr><th>Hisse</th><th>Sinyal</th><th>Skor</th><th>Tarih</th><th>Giriş</th><th>Güncel</th><th>Getiri</th><th>Endeks+</th></tr></thead><tbody>'+
+      p.detay.map(function(x){return '<tr><td>'+hLink(x.t)+'</td><td>'+(({AL:"Teknik Giriş (AL)",KISA:"Seçki Listesi (KISA)"})[x.sinyal_tip]||x.sinyal_tip||"—")+'</td><td>'+(x.sinyal_skor!=null?fmt(x.sinyal_skor,1):"—")+'</td><td>'+x.sinyal_tarih+'</td><td>'+fmt(x.sinyal_giris,2)+'</td><td>'+fmt(x.fiyat,2)+'</td><td style="color:'+((x.sinyal_getiri||0)>=0?"#34d399":"#f87171")+'">'+fmt(x.sinyal_getiri,1,true)+'</td><td style="color:'+((x.sinyal_fazla||0)>=0?"#34d399":"#f87171")+'">'+(x.sinyal_fazla!=null?fmt(x.sinyal_fazla,1,true):"—")+'</td></tr>';}).join("")+'</tbody></table></div></details>';
+    h+='<div class="uyariKucuk">Kısa örneklem: '+p.baslangic+'–'+p.bitis+' arası '+p.toplam+' eşleşme. Bu tablo geçmiş performansı gösterir; gelecek getiriyi garanti etmez. Sınıflandırma sinyal anındaki veriyle yapıldı; bugünkü aksiyon etiketi geçmişi sınıflandırmak için kullanılmadı.</div>';
+    $("performans").innerHTML=h;
+  }
+  function asistanCiz(){
+    var A=ASISTAN; if(!A){$("asistan").innerHTML='<div class="mini">Asistan stratejisi verisi yok.</div>';return;}
+    var U=DATA.strateji||{}; var uz=U.ozet||{}, az=A.ozet||{};
+    var fark=(A.guncel_deger||0)-(U.guncel_deger||0);
+    var h='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin-bottom:8px">'+
+      '<div class="planKutu" style="padding:8px"><div class="mini">Benim stratejim (kullanıcı)</div><div style="font-size:19px;font-weight:800">'+fmt(U.guncel_deger,2)+'€</div><div class="mini" style="color:'+(uz.net_getiri>=0?"#34d399":"#f87171")+'">'+fmt(uz.net_getiri,2,true)+' · '+((U.pozisyonlar||[]).length)+' pozisyon</div></div>'+
+      '<div class="planKutu" style="padding:8px"><div class="mini">Asistan stratejisi (ben)</div><div style="font-size:19px;font-weight:800;color:#a78bfa">'+fmt(A.guncel_deger,2)+'€</div><div class="mini" style="color:'+(az.net_getiri>=0?"#34d399":"#f87171")+'">'+fmt(az.net_getiri,2,true)+' · '+((A.pozisyonlar||[]).length)+' pozisyon</div></div>'+
+      '<div class="planKutu" style="padding:8px"><div class="mini">Fark (asistan − kullanıcı)</div><div style="font-size:19px;font-weight:800;color:'+(fark>=0?"#34d399":"#f87171")+'">'+(fark>=0?"+":"")+fmt(fark,2)+'€</div><div class="mini">'+(fark>=0?"asistan önde":"kullanıcı önde")+'</div></div></div>';
+    h+='<div class="mini" style="margin:5px 0;color:#fde68a">Kıyas notu: iki portföy de '+A.baslangic_tarih+' kapanışından 1.000€ ile başlar; 5×180€ + 100€ nakit, 5€ komisyon sonrası 995€. Hedef: 30 işlem / 3 ay.</div>';
+    h+='<div class="mini" style="margin:5px 0;font-weight:700">Asistan pozisyonları</div><div class="tbl-wrap" style="max-height:200px"><table><thead><tr><th>Hisse</th><th>Sektör</th><th>Giriş</th><th>Giriş fiyat</th><th>Güncel</th><th>Değer</th><th>Kâr</th><th>Getiri</th><th>Durum</th></tr></thead><tbody>'+
+      (A.pozisyonlar||[]).map(function(p){return '<tr><td>'+hLink(p.t)+'</td><td>'+p.sektor+'</td><td>'+p.giris_tarih+'</td><td>'+fmt(p.giris,2)+'</td><td>'+fmt(p.guncel,2)+'</td><td>'+fmt(p.deger,2)+'€</td><td style="color:'+(p.kar>=0?"#34d399":"#f87171")+'">'+fmt(p.kar,2)+'€</td><td style="color:'+(p.getiri>=0?"#34d399":"#f87171")+'">'+fmt(p.getiri,2,true)+'</td><td>'+hRozet(p.durum||"ELİNDE TUT")+'</td></tr>';}).join("")+'</tbody></table></div>';
+    h+='<div class="mini" style="margin:7px 0 3px;font-weight:700">Asistan işlem günlüğü</div><div class="tbl-wrap" style="max-height:180px"><table><thead><tr><th>Tarih</th><th>Tip</th><th>Hisse</th><th>Tutar</th><th>Komisyon</th><th>Vergi</th><th>Net</th><th>Durum</th><th>Kâr</th></tr></thead><tbody>'+
+      (A.islemler||[]).map(function(i){return '<tr><td>'+i.tarih+'</td><td>'+i.tip+'</td><td>'+hLink(i.t)+'</td><td>'+fmt(i.tutar,2)+'€</td><td>'+fmt(i.komisyon,2)+'€</td><td>'+fmt(i.vergi,2)+'€</td><td>'+fmt(i.net,2)+'€</td><td>'+i.durum+'</td><td>'+(i.kar!=null?fmt(i.kar,2)+'€':"—")+'</td></tr>';}).join("")+'</tbody></table></div>';
+    h+='<div class="mini" style="margin-top:6px"><b>Kurallar:</b> '+(A.kurallar||[]).join(" · ")+'</div><div class="uyariKucuk">'+(A.uyari||"")+' Bu bir kağıt portföydür; gerçek emir gönderilmez.</div>';
+    $("asistan").innerHTML=h;
+  }
+  function stratejiCiz(){
+    var S=DATA&&DATA.strateji; if(!S){$("strateji").innerHTML='<div class="mini">Strateji verisi yok.</div>';return;}
+    var z=S.ozet||{};
+    var k=[["Başlangıç","1.000€",""],["Güncel değer",fmt(S.guncel_deger,2)+"€",""],["Net getiri",fmt(z.net_getiri,2,true),"komisyon/vergi sonrası"],["Nakit",fmt(S.nakit,2)+"€",""],["Açık kâr",fmt(z.acik_kar,2)+"€",""],["Komisyon",fmt(z.komisyon_toplam,2)+"€","5 işlem"],["Vergi",fmt(z.vergi_toplam,2)+"€","realize"],["Kapanan",z.kapanan||0,"AL→SAT"]];
+    var h='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px;margin-bottom:8px">'+k.map(function(x){return '<div class="planKutu" style="padding:7px"><div class="mini">'+x[0]+'</div><div style="font-size:16px;font-weight:800;color:'+(x[0]==="Net getiri"?"#fbbf24":"#e8eefb")+'">'+x[1]+'</div><div class="mini" style="color:#63748f">'+x[2]+'</div></div>';}).join("")+'</div>';
+    h+='<div class="mini" style="margin:5px 0;font-weight:700">Pozisyonlar</div><div class="tbl-wrap" style="max-height:210px"><table><thead><tr><th>Hisse</th><th>Sektör</th><th>Giriş</th><th>Giriş €</th><th>Güncel</th><th>Değer</th><th>Kâr</th><th>Getiri</th><th>Ağırlık</th><th>Karar</th></tr></thead><tbody>'+
+      (S.pozisyonlar||[]).map(function(p){return '<tr><td>'+hLink(p.t)+'</td><td>'+p.sektor+'</td><td>'+p.giris_tarih+'</td><td>'+fmt(p.giris_fiyat,2)+'</td><td>'+fmt(p.guncel_fiyat,2)+'</td><td>'+fmt(p.guncel_deger,2)+'€</td><td style="color:'+(p.kar>=0?"#34d399":"#f87171")+'">'+fmt(p.kar,2)+'€</td><td style="color:'+(p.getiri>=0?"#34d399":"#f87171")+'">'+fmt(p.getiri,2)+'%</td><td>%'+fmt((p.guncel_deger/(S.guncel_deger||1))*100,1)+'</td><td>'+hRozet(p.durum||"ELİNDE TUT")+'</td></tr>';}).join("")+'</tbody></table></div>';
+    h+='<div class="mini" style="margin:7px 0 3px;font-weight:700">İşlem günlüğü</div><div class="tbl-wrap" style="max-height:180px"><table><thead><tr><th>Tarih</th><th>Tip</th><th>Hisse</th><th>Tutar</th><th>Komisyon</th><th>Vergi</th><th>Net</th><th>Durum</th><th>Kâr</th></tr></thead><tbody>'+
+      (S.islemler||[]).map(function(i){return '<tr><td>'+i.tarih+'</td><td>'+i.tip+'</td><td>'+hLink(i.t)+'</td><td>'+fmt(i.tutar,2)+'€</td><td>'+fmt(i.komisyon,2)+'€</td><td>'+fmt(i.vergi,2)+'€</td><td>'+fmt(i.net,2)+'€</td><td>'+i.durum+'</td><td>'+(i.kar!=null?fmt(i.kar,2)+'€':"—")+'</td></tr>';}).join("")+'</tbody></table></div>';
+    h+='<div class="mini" style="margin-top:6px"><b>Kurallar:</b> '+(S.kurallar||[]).join(" · ")+'</div><div class="uyariKucuk">Komisyon her işlemde 1€; vergi realize kârda %26,375 (1.000€ muafiyet varsayımı). İki portföy de bugünkü fiyatlardan sıfırlandı; look-ahead yok. Bu kağıt portföydür; gerçek emir gönderilmez. Fiyatlar yerel para biriminden EUR’ya yaklaşık çevrilir; FX etkisi sınırlı modellenir.</div>';
+    $("strateji").innerHTML=h;
+  }
+  function haftalikKarar(x){
+    var p=PLAN[x.t], bay=(x.risk_bayraklari||[]).length;
+    if(!p)return x.haftalik||"BEKLE";
+    if(p.status==="Geç")return "UZAK DUR";
+    if(p.status==="Alındı"){
+      if(x.aksiyon==="Uzak Dur"||(x.puan||0)<45||(x.ma200_ust===false&&(x.puan||0)<55)||bay>=3)return "SAT";
+      if(bay>=2||x.ma200_ust===false||x.aksiyon==="İzle")return "SATMAYA HAZIRLAN";
+      return "ELİNDE TUT";
+    }
+    return x.haftalik||"BEKLE";
+  }
+  function hRozet(k){
+    var c={"AL":"#34d399","ALMAYA HAZIRLAN":"#38bdf8","ELİNDE TUT":"#a78bfa","SATMAYA HAZIRLAN":"#fbbf24","SAT":"#f87171","BEKLE":"#64748b","UZAK DUR":"#64748b"}[k]||"#64748b";
+    return '<span class="rozet" style="color:'+c+';border-color:'+c+'55;background:'+c+'18">'+k+'</span>';
+  }
+  function haftalikCiz(){
+    var t=DATA.kalite.concat(DATA.buyume);
+    var say={};t.forEach(function(x){var k=haftalikKarar(x);say[k]=(say[k]||0)+1;});
+    var al=t.filter(function(x){return haftalikKarar(x)==="AL";}).sort(function(a,b){return (b.puan||0)-(a.puan||0);}).slice(0,5);
+    var target=180, cash=100;
+    var h='<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px">'+Object.keys(say).map(function(k){return hRozet(k)+' <b style="font-size:11px;margin-right:8px">'+say[k]+'</b>';}).join("")+'</div>';
+    h+='<div class="mini" style="margin-bottom:6px"><b>Kurallar:</b> en fazla 5 pozisyon · pozisyon başına ~180€ · %10 nakit (~100€) · sadece haftalık kapanış kararı · günlük ekran yok · tez bozulmadan satış yok.</div>';
+    h+='<div class="tbl-wrap" style="max-height:220px"><table><thead><tr><th>Bu haftanın AL listesi</th><th>Puan</th><th>Potansiyel</th><th>Hedef pay</th><th>Haftalık karar</th></tr></thead><tbody>'+(al.length?al.map(function(x){return '<tr><td>'+hLink(x.t)+' · '+x.sektor+'</td><td>'+fmt(x.puan,1)+'</td><td style="color:#34d399">'+fmt(x.potansiyel,1,true)+'</td><td>'+target+'€</td><td>'+hRozet(haftalikKarar(x))+'</td></tr>';}).join(""):'<tr><td colspan="5" class="bos">AL adayı yok.</td></tr>')+'</tbody></table></div>';
+    h+='<div class="uyariKucuk">Örnek dağılım: 5 × 180€ = 900€ + 100€ nakit. Adet/fiyat dönüşümü ve kurlar Trade Republic emir ekranında kontrol edilmelidir. Bu bir yatırım tavsiyesi değildir.</div>';
+    $("haftalikStrateji").innerHTML=h;
+  }
+  function topCiz(){
+    var a=tumArr().filter(function(x){return x.aksiyon==="Güçlü Al"||x.aksiyon==="Al";}).sort(function(x,y){return (y.puan||0)-(x.puan||0);}).slice(0,6);
+    $("topFirsat").innerHTML=a.map(function(x){return '<div class="planKutu" data-top="'+x.t+'" style="cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center"><b class="sym">'+x.t+'</b><span style="display:flex;gap:4px;align-items:center">'+rozet(x.aksiyon)+'<a href="hisse.html?t='+encodeURIComponent(x.t)+'" target="_blank" rel="noopener" title="Detay sayfası" style="font-size:12px;color:#7dd3fc;text-decoration:none">↗</a></span></div><div class="mini" style="margin-top:3px">'+x.sektor+' · puan '+fmt(x.puan,1)+' · güven '+x.guven+'</div><div class="mini" style="margin-top:2px;color:#34d399">pot '+fmt(x.potansiyel,1,true)+' · R/R '+(x.rr!=null?fmt(x.rr,1)+":1":"—")+'</div></div>';}).join("");
+    $("topFirsat").querySelectorAll("[data-top]").forEach(function(e){e.onclick=function(ev){if(ev.target.closest("a"))return;detay(e.getAttribute("data-top"));};});
+  }
+  function secenekDoldur(){
+    var s={};DATA.kalite.concat(DATA.buyume).forEach(function(x){s[x.sektor]=1;});
+    $("sektorSec").innerHTML='<option value="">Tüm sektörler</option>'+Object.keys(s).sort().map(function(k){return '<option>'+k+'</option>';}).join("");
+  }
+  function sekmelerCiz(){
+    var o=DATA.ozet||{};
+    var x=[["plan","Aksiyon Planı",o.alim||0],["tum","Tümü",o.toplam||0],["kalite","Kalite Eşiği",o.kalite||0],["buyume","Büyüme Evreni",o.buyume||0]];
+    $("sekler").innerHTML=x.map(function(y){return '<button class="btn'+(SEK===y[0]?' on':'')+'" data-sek="'+y[0]+'">'+y[1]+' <span style="opacity:.6">('+y[2]+')</span></button>';}).join("");
+    $("sekler").querySelectorAll("[data-sek]").forEach(function(b){b.onclick=function(){SEK=b.getAttribute("data-sek");sekmelerCiz();ciz();};});
+  }
+  function tumArr(){return DATA.kalite.concat(DATA.buyume);}
+  function arr(){
+    var a=SEK==="plan"?tumArr().filter(function(x){return x.aksiyon==="Güçlü Al"||x.aksiyon==="Al";}):SEK==="kalite"?DATA.kalite.slice():SEK==="buyume"?DATA.buyume.slice():tumArr();
+    if(AKSIYON)a=a.filter(function(x){return x.aksiyon===AKSIYON;});
+    if(SEKTOR)a=a.filter(function(x){return x.sektor===SEKTOR;});
+    if(GUVEN)a=a.filter(function(x){return x.guven===GUVEN;});
+    if(HAFTALIK)a=a.filter(function(x){return haftalikKarar(x)===HAFTALIK;});
+    if(ARAMA){var q=ARAMA.toLowerCase();a=a.filter(function(x){return ((x.t||"")+" "+(x.ad||"")+" "+(x.sektor||"")+" "+(x.tez||[]).join(" ")).toLowerCase().indexOf(q)>=0;});}
+    var f={puan:function(x){return -(x.puan||0);},potansiyel:function(x){return -(x.potansiyel||0);},rr:function(x){return -(x.rr||0);},aksiyon:function(x){return ["Güçlü Al","Al","İzle","Uzak Dur"].indexOf(x.aksiyon);}}[SIRA]||f.puan;
+    return a.sort(function(x,y){return SIRA_YON*(f(x)-f(y));});
+  }
+  function sutunVar(k){return SECILI_SUTUN.indexOf(k)>=0;}
+  function hizala(k){return ["plan","aksiyon","hisse","ad","sektor","guven","spark","bilanco","tez"].indexOf(k)>=0?"style='text-align:left'":"";}
+  function baslikMetni(k){for(var i=0;i<TUM_SUTUNLAR.length;i++)if(TUM_SUTUNLAR[i][0]===k)return TUM_SUTUNLAR[i][1];return k;}
+  function ciz(){
+    var a=arr(); $("sayac").textContent=a.length+" kayıt";
+    var ths=SECILI_SUTUN.map(function(k){return '<th data-sort="'+k+'" '+hizala(k)+'>'+baslikMetni(k)+(SIRA===k?(SIRA_YON>0?" ↓":" ↑"):"")+'</th>';}).join("");
+    var rows=a.map(function(x){
+      var tds=[];
+      SECILI_SUTUN.forEach(function(k){
+        if(k==="plan")tds.push('<td '+hizala(k)+'><input class="chk" type="checkbox" data-plan="'+x.t+'" '+(PLAN[x.t]?'checked':'')+'></td>');
+        else if(k==="aksiyon")tds.push('<td>'+rozet(x.aksiyon)+'</td>');
+        else if(k==="haftalik")tds.push('<td>'+hRozet(haftalikKarar(x))+'</td>');
+        else if(k==="hisse")tds.push('<td>'+hLink(x.t)+'</td>');
+        else if(k==="ad")tds.push('<td>'+x.ad+'</td>');
+        else if(k==="sektor")tds.push('<td>'+x.sektor+'</td>');
+        else if(k==="puan")tds.push('<td><b>'+fmt(x.puan,1)+'</b></td>');
+        else if(k==="guven")tds.push('<td>'+x.guven+'</td>');
+        else if(k==="spark")tds.push('<td>'+spark(x.spark)+'</td>');
+        else if(k==="giris_alt")tds.push('<td>'+(x.giris_alt!=null?fmt(x.giris_alt,2)+"–"+fmt(x.giris_ust,2):"—")+'</td>');
+        else if(k==="stop")tds.push('<td>'+(x.stop!=null?fmt(x.stop,2):"—")+'</td>');
+        else if(k==="hedef")tds.push('<td>'+(x.hedef!=null?fmt(x.hedef,2):"—")+'</td>');
+        else if(k==="potansiyel")tds.push('<td style="color:#34d399">'+(x.potansiyel!=null?fmt(x.potansiyel,1,true):"—")+'</td>');
+        else if(k==="risk")tds.push('<td>'+(x.risk!=null?fmt(x.risk,1,true):"—")+'</td>');
+        else if(k==="rr")tds.push('<td>'+(x.rr!=null?fmt(x.rr,1)+":1":"—")+'</td>');
+        else if(k==="pozisyon")tds.push('<td>'+(x.pozisyon!=null?fmt(x.pozisyon,1,true):"—")+'</td>');
+        else if(k==="rsi")tds.push('<td>'+(x.rsi!=null?fmt(x.rsi,0):"—")+'</td>');
+        else if(k==="r1a")tds.push('<td>'+(x.r1a!=null?fmt(x.r1a,1,true):"—")+'</td>');
+        else if(k==="r3a")tds.push('<td>'+(x.r3a!=null?fmt(x.r3a,1,true):"—")+'</td>');
+        else if(k==="r1a_rel")tds.push('<td style="color:'+((x.r1a_rel||0)>=0?"#34d399":"#f87171")+'">'+(x.r1a_rel!=null?fmt(x.r1a_rel,1,true):"—")+'</td>');
+        else if(k==="r3a_rel")tds.push('<td style="color:'+((x.r3a_rel||0)>=0?"#34d399":"#f87171")+'">'+(x.r3a_rel!=null?fmt(x.r3a_rel,1,true):"—")+'</td>');
+        else if(k==="beta")tds.push('<td>'+(x.beta!=null?fmt(x.beta,2):"—")+'</td>');
+        else if(k==="maxdd")tds.push('<td style="color:#fca5a5">'+(x.maxdd!=null?fmt(x.maxdd,1,true):"—")+'</td>');
+        else if(k==="bilanco")tds.push('<td>'+(x.bilanco||"—")+'</td>');
+        else if(k==="tez")tds.push('<td style="text-align:left;max-width:240px;overflow:hidden;text-overflow:ellipsis">'+(x.tez||[]).slice(0,2).join(" · ")+'</td>');
+      });
+      return '<tr data-t="'+x.t+'" class="'+(PLAN[x.t]?"secili":"")+'">'+tds.join("")+'</tr>';
+    }).join("");
+    $("tablo").innerHTML='<thead><tr>'+ths+'</tr></thead><tbody>'+(rows||'<tr><td colspan="20" class="bos">Kayıt yok.</td></tr>')+'</tbody>';
+    $("tablo").querySelectorAll("th[data-sort]").forEach(function(th){th.onclick=function(){var k=th.getAttribute("data-sort");if(SIRA===k)SIRA_YON*=-1;else{SIRA=k;SIRA_YON=1;}ciz();};});
+    $("tablo").querySelectorAll("tbody tr[data-t]").forEach(function(tr){tr.onclick=function(e){if(e.target.closest("input")||e.target.closest("a"))return;detay(tr.getAttribute("data-t"));};});
+    $("tablo").querySelectorAll("input[data-plan]").forEach(function(cb){cb.onchange=function(){var x=tumArr().filter(function(y){return y.t===cb.getAttribute("data-plan");})[0];if(x)planEkle(x);};});
+    $("kriter").textContent="Puan = kalite %35 + büyüme/zamanlama %25 + değerleme %10 + risk %10; aksiyonlar model çıktısıdır, yatırım tavsiyesi değildir.";
+  }
+  function spark(sp){
+    if(!sp||sp.length<3)return '<span style="color:#41506b">—</span>';
+    var mn=Math.min.apply(null,sp),mx=Math.max.apply(null,sp),r=(mx-mn)||1;
+    var pts=sp.map(function(v,i){return (i/(sp.length-1)*64).toFixed(1)+","+(18-(v-mn)/r*16).toFixed(1);}).join(" ");
+    var up=sp[sp.length-1]>=sp[0];
+    return '<svg width="68" height="20" viewBox="0 0 64 20" style="display:block"><polyline points="'+pts+'" fill="none" stroke="'+(up?"#34d399":"#f87171")+'" stroke-width="1.3"/></svg>';
+  }
+  function scatterCiz(){
+    var a=tumArr().filter(function(x){return x.risk!=null&&x.potansiyel!=null;});
+    if(!a.length){$("scatter").innerHTML='<div class="mini">Veri yok.</div>';return;}
+    var W=560,H=215,pad=28;
+    var maxX=Math.max.apply(null,a.map(function(x){return x.risk;}))*1.1||20;
+    var maxY=Math.max.apply(null,a.map(function(x){return x.potansiyel;}))*1.15||20;
+    var puan=function(x){return Math.round((x.puan||0)/100*10)/10;};
+    var noktalar=a.map(function(x){
+      var cx=pad+(x.risk/maxX)*(W-pad-8), cy=H-pad-(Math.max(-30,x.potansiyel)/maxY)*(H-pad-10);
+      var col=x.aksiyon==="Güçlü Al"?"#34d399":x.aksiyon==="Al"?"#38bdf8":x.aksiyon==="İzle"?"#64748b":"#f87171";
+      var r=2.6+(x.pozisyon||0)*0.35;
+      return '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+col+'" opacity=".85" data-t="'+x.t+'" style="cursor:pointer"><title>'+x.t+' · risk '+fmt(x.risk,1,true)+' · pot '+fmt(x.potansiyel,1,true)+' · '+x.aksiyon+'</title></circle>';
+    }).join("");
+    $("scatter").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:100%">'+
+      '<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-5)+'" y2="'+(H-pad)+'" stroke="#2a3f5f"/>'+
+      '<line x1="'+pad+'" y1="8" x2="'+pad+'" y2="'+(H-pad)+'" stroke="#2a3f5f"/>'+
+      '<text x="'+(W/2)+'" y="'+(H-5)+'" fill="#63748f" font-size="9" text-anchor="middle">stop riski % →</text>'+
+      '<text x="10" y="'+(H/2)+'" fill="#63748f" font-size="9" transform="rotate(-90 10 '+(H/2)+')" text-anchor="middle">potansiyel % →</text>'+
+      '<text x="'+pad+'" y="'+(H-pad+14)+'" fill="#41506b" font-size="8">0</text>'+
+      '<text x="'+(W-28)+'" y="'+(H-pad+14)+'" fill="#41506b" font-size="8">'+fmt(maxX,0,true)+'</text>'+
+      '<text x="'+(pad+4)+'" y="10" fill="#41506b" font-size="8">'+fmt(maxY,0,true)+'</text>'+noktalar+'</svg>';
+    $("scatter").querySelectorAll("circle[data-t]").forEach(function(c){c.onclick=function(){window.open("hisse.html?t="+encodeURIComponent(c.getAttribute("data-t")),"_blank","noopener");};});
+    var bins=[0,0,0,0,0];tumArr().forEach(function(x){var b=Math.min(4,Math.floor((x.puan||0)/20));bins[b]++;});var bm=Math.max.apply(null,bins.concat([1]));
+    $("dagilim").innerHTML='<div class="mini" style="margin-bottom:4px"><b>Aksiyon</b></div>'+barList(DATA.aksiyon_dagilim)+'<div class="mini" style="margin:8px 0 4px"><b>Puan dağılımı</b></div>'+bins.map(function(v,i){return '<div class="skorBar"><span>'+(i*20)+'–'+((i+1)*20)+'</span><span class="bar"><i style="width:'+Math.round(v/bm*100)+'%;background:#a78bfa"></i></span><b style="width:25px;text-align:right">'+v+'</b></div>';}).join("")+'<div class="mini" style="margin:8px 0 4px"><b>İlk sektörler</b></div>'+barList(DATA.sektor_dagilim);
+  }
+  function barList(o){
+    o=o||{};var mx=Math.max.apply(null,Object.values(o).concat([1]));
+    return Object.keys(o).map(function(k){return '<div class="skorBar"><span>'+k+'</span><span class="bar"><i style="width:'+Math.round(o[k]/mx*100)+'%;background:#38bdf8"></i></span><b style="width:25px;text-align:right">'+o[k]+'</b></div>';}).join("");
+  }
+  function detay(tt){
+    var x=tumArr().filter(function(a){return a.t===tt;})[0];if(!x)return;
+    var pl=planBul(tt)||{status:"Takip",not:"",entry:x.giris_alt||x.fiyat,stop:x.stop,target:x.hedef};
+    function sat(a,b){return '<div class="dsat"><span>'+a+'</span><b>'+b+'</b></div>';}
+    function skorSat(a,v){return '<div class="skorBar"><span>'+a+'</span><span class="bar"><i style="width:'+Math.max(2,Math.min(100,v||0))+'%;background:#38bdf8"></i></span><b>'+fmt(v,0)+'</b></div>';}
+    var h='<h3>'+x.t+' · '+x.ad+'</h3><div class="mini" style="margin-bottom:6px">'+x.sektor+' · '+x.grp+' · '+rozet(x.aksiyon)+' · güven: '+x.guven+'</div>'+
+      '<div class="planKutu"><div class="mini" style="margin-bottom:4px"><b>Model aksiyon planı</b> <span id="drawerTip">(düzenlenebilir)</span></div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
+      '<label class="mini">Giriş <input id="dEntry" type="number" step="0.01" value="'+(pl.entry||"")+'" style="width:100%"></label>'+
+      '<label class="mini">Stop <input id="dStop" type="number" step="0.01" value="'+(pl.stop||"")+'" style="width:100%"></label>'+
+      '<label class="mini">Hedef <input id="dTarget" type="number" step="0.01" value="'+(pl.target||"")+'" style="width:100%"></label>'+
+      '<label class="mini">Durum <select id="dStatus" style="width:100%"><option'+(pl.status==="Takip"?" selected":"")+'>Takip</option><option'+(pl.status==="Alındı"?" selected":"")+'>Alındı</option><option'+(pl.status==="Geç"?" selected":"")+'>Geç</option></select></label></div>'+
+      '<div class="mini" id="dHesap" style="margin-top:6px"></div></div>'+
+      '<div class="mini" style="margin:5px 0"><b>Skor kırılımı</b></div>'+skorSat("Genel",x.puan)+skorSat("Kalite",x.kalite_puan)+skorSat("Büyüme/Zaman",x.buyume_puan)+skorSat("Zamanlama",x.zaman_puan)+skorSat("Değerleme",x.deger_puan)+skorSat("Risk",x.risk_puan)+
+      '<div class="mini" style="margin:8px 0 2px"><b>Haftalık karar</b></div>'+sat("Karar",hRozet(haftalikKarar(x)))+sat("Nedenler",(x.haftalik_neden||[]).join(" · "))+
+      '<div class="mini" style="margin:8px 0 2px"><b>Teknik</b></div>'+sat("Fiyat",fmt(x.fiyat,2))+sat("RSI",fmt(x.rsi,0))+sat("MA200",x.ma200_ust===true?"üstünde":x.ma200_ust===false?"altında":"—")+sat("52H konum",fmt(x.konum52,0,true))+sat("Vol30",fmt(x.vol30,1,true))+sat("1A / 3A",fmt(x.r1a,1,true)+" / "+fmt(x.r3a,1,true))+
+      sat("Göreli 1A / 3A",fmt(x.r1a_rel,1,true)+" / "+fmt(x.r3a_rel,1,true))+sat("Beta / kor",fmt(x.beta,2)+" / "+fmt(x.korelasyon,2))+sat("MaxDD (1Y)",fmt(x.maxdd,1,true))+sat("Benchmark",x.benchmark||"—")+
+      '<div class="mini" style="margin:8px 0 2px"><b>Senaryo</b></div>'+sat("Bear (stop)",x.stop!=null?fmt(x.stop,2)+" ("+fmt(-((x.fiyat-x.stop)/x.fiyat*100),1,true)+")":"—")+sat("Baz (hedef)",x.hedef!=null?fmt(x.hedef,2)+" ("+fmt(x.potansiyel,1,true)+")":"—")+sat("Boğa (hedef+ATR)",x.hedef!=null&&x.fiyat!=null?fmt(x.hedef+(x.hedef-x.fiyat),2)+" ("+fmt((x.hedef+(x.hedef-x.fiyat))/x.fiyat*100-100,1,true)+")":"—")+
+      '<div class="mini" style="margin:8px 0 2px"><b>Temel</b></div>'+sat("ROIC",fmt(x.roic,1,true))+sat("Piotroski",fmt(x.pio,0)+"/9")+sat("ND/FAVÖK",fmt(x.nd,2))+sat("FCF",x.fcf!=null?fmt(x.fcf,0)+"/4":fmt((x.fcfm||0)*100,1,true))+sat("CAGR",x.cagr!=null?fmt(x.cagr*100,0,true):"—")+sat("Rule40",fmt(x.rule40,0))+
+      '<div class="mini" style="margin:8px 0 2px"><b>Tez</b></div><ul class="tez" style="padding-left:15px;margin:0">'+(x.tez||[]).map(function(z){return "<li>"+z+"</li>";}).join("")+'</ul>';
+    if((x.risk_bayraklari||[]).length)h+='<div style="margin-top:6px"><b class="mini">Risk bayrakları</b><br>'+x.risk_bayraklari.map(function(b){return '<span class="bayrak">'+b+'</span>';}).join("")+'</div>';
+    h+='<div style="margin-top:8px"><b class="mini">Not</b><textarea id="dNot" style="width:100%;height:55px;margin-top:3px">'+(pl.not||"")+'</textarea></div>'+
+      '<div class="arac" style="margin-top:8px"><button class="btn" id="dPlan">Plana ekle / güncelle</button><a class="btn" target="_blank" rel="noopener" href="hisse.html?t='+encodeURIComponent(x.t)+'">Hisse detayını aç ↗</a></div>'+
+      '<div class="uyariKucuk">Model çıktısıdır; yatırım tavsiyesi değildir. Stop/hedef ATR tabanlıdır.</div>';
+    $("drawerIcerik").innerHTML=h;$("drawer").classList.add("acik");
+    function hesap(){
+      var e=parseFloat($("dEntry").value),st=parseFloat($("dStop").value),ta=parseFloat($("dTarget").value);
+      var par=CAP*RISK/100, birs=Math.max(0,e-st), adet=birs?Math.floor(par/birs):0;
+      var mal=adet*e, maxMal=CAP*MAKS/100;
+      if(mal>maxMal){adet=Math.floor(maxMal/e);mal=adet*e;}
+      var pot=ta&&e?((ta/e-1)*100):null, rr=(e&&st&&ta)?((ta-e)/(e-st)):null;
+      $("dHesap").innerHTML='Risk tutarı: '+fmt(par,0)+' ₺ · <b>'+adet+' adet</b> · pozisyon '+fmt(mal,0)+' ₺ ('+fmt(mal/CAP*100,1,true)+') · pot '+fmt(pot,1,true)+' · R/R '+(rr?fmt(rr,1)+":1":"—");
+    }
+    ["dEntry","dStop","dTarget"].forEach(function(id){$(id).oninput=hesap;});hesap();
+    $("dPlan").onclick=function(){
+      PLAN[x.t]={t:x.t,status:$("dStatus").value,not:$("dNot").value,entry:parseFloat($("dEntry").value)||x.fiyat,stop:parseFloat($("dStop").value)||x.stop,target:parseFloat($("dTarget").value)||x.hedef};
+      if(PLAN_ORDER.indexOf(x.t)<0)PLAN_ORDER.push(x.t);planKaydet();planCiz();ciz();$("drawer").classList.remove("acik");
+    };
+  }
+  function labAdaylar(){
+    var rows=PLAN_ORDER.map(function(t){var x=tumArr().filter(function(a){return a.t===t;})[0];return x;}).filter(Boolean);
+    if(!rows.length)rows=tumArr().filter(function(x){return x.aksiyon==="Güçlü Al"||x.aksiyon==="Al";}).sort(function(a,b){return (b.puan||0)-(a.puan||0);}).slice(0,8);
+    return rows.slice(0,12);
+  }
+  function gauss(){var u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+  function labHesapla(){
+    var rows=labAdaylar();if(!rows.length){$("labSonuc").innerHTML='<div class="mini">Aday yok.</div>';return;}
+    var yontem=$("labYontem").value, getiriTip=$("labGetiri").value, sektorCap=(+$("labSektor").value||30)/100;
+    var raw=rows.map(function(x){
+      var pot=x.potansiyel!=null?x.potansiyel/100:0.12;
+      var gec=x.r1y!=null?x.r1y/100:pot;
+      var mu=Math.max(-0.2,Math.min(0.6,getiriTip==="gecmis"?gec:pot));
+      var vol=(x.vol30||30)/100; if(vol<0.08)vol=0.08; if(vol>1.2)vol=1.2;
+      var beta=x.beta!=null?Math.max(0.1,Math.min(2.5,x.beta)):1;
+      return {x:x,mu:mu,vol:vol,beta:beta,w:1};
+    });
+    function normalize(){
+      var top=raw.reduce(function(s,o){return s+o.w;},0)||1;raw.forEach(function(o){o.w=o.w/top;});
+    }
+    if(yontem==="esit"){raw.forEach(function(o){o.w=1;});}
+    else if(yontem==="puan"){raw.forEach(function(o){o.w=Math.max(0.2,(o.x.puan||40)/100);});}
+    else {raw.forEach(function(o){o.w=1/o.vol;});}
+    normalize();
+    // maks pozisyon ve sektör sınırı; kalan nakit olarak tutulur
+    var maxPoz=MAKS/100;
+    raw.forEach(function(o){if(o.w>maxPoz)o.w=maxPoz;});
+    var sektop={};raw.forEach(function(o){sektop[o.x.sektor]=(sektop[o.x.sektor]||0)+o.w;});
+    Object.keys(sektop).forEach(function(sk){
+      if(sektop[sk]>sektorCap){
+        var oran=sektorCap/sektop[sk];
+        raw.forEach(function(o){if(o.x.sektor===sk)o.w*=oran;});
+      }
+    });
+    var invested=raw.reduce(function(a,o){return a+o.w;},0);
+    var cash=Math.max(0,1-invested);
+    // Monte Carlo: piyasa faktörü + idiyosinkratik
+    var N=1600,mVol=0.16,paths=[];
+    for(var i=0;i<N;i++){
+      var rm=gauss()*mVol, rp=0;
+      raw.forEach(function(o){
+        var idio=Math.sqrt(Math.max(0.0025,o.vol*o.vol-o.beta*o.beta*mVol*mVol));
+        rp+=o.w*(o.mu+o.beta*rm+idio*gauss());
+      });
+      paths.push(rp);
+    }
+    paths.sort(function(a,b){return a-b;});
+    var mean=paths.reduce(function(a,b){return a+b;},0)/N;
+    var p5=paths[Math.floor(N*0.05)],p50=paths[Math.floor(N*0.5)],p95=paths[Math.floor(N*0.95)];
+    var var95=-p5, kayip=paths.filter(function(v){return v<0;}).length/N;
+    var beta=raw.reduce(function(s,o){return s+o.w*o.beta;},0);
+    var vol=raw.reduce(function(s,o){return s+o.w*o.vol;},0)*invested;
+    var ozet=raw.map(function(o){return {t:o.x.t,w:o.w,mu:o.mu,vol:o.vol,beta:o.beta,sektor:o.x.sektor,ad:o.x.ad};}).sort(function(a,b){return b.w-a.w;});
+    var sektorler={};ozet.forEach(function(o){sektorler[o.sektor]=(sektorler[o.sektor]||0)+o.w;});
+    var hhi=ozet.reduce(function(s,o){return s+o.w*o.w;},0);
+    $("labSonuc").innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-bottom:7px">'+
+      [['Beklenen getiri',fmt(mean*100,1,true),'#34d399'],['Volatilite',fmt(vol*100,1,true),'#fbbf24'],['Portföy beta',fmt(beta,2),'#7dd3fc'],['VaR %95',fmt(-var95*100,1,true),'#f87171'],['Zarar olasılığı',fmt(kayip*100,1,true),'#fca5a5'],['Yatırım / nakit',fmt(invested*100,1,true)+' / '+fmt(cash*100,1,true),'#a78bfa']]
+      .map(function(k){return '<div class="planKutu" style="padding:7px"><div class="mini">'+k[0]+'</div><div style="font-size:17px;font-weight:800;color:'+k[2]+'">'+k[1]+'</div></div>';}).join("")+'</div>'+
+      '<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px"><div><div class="mini" style="margin-bottom:3px"><b>Ağırlıklar</b></div>'+ozet.map(function(o){return '<div class="plan-row">'+hLink(o.t)+'<span>%'+fmt(o.w*100,1)+'</span><span style="color:#7f93b2">'+o.sektor+'</span><span style="flex:1;color:#63748f">β '+fmt(o.beta,2)+' · μ '+fmt(o.mu*100,1,true)+'</span></div>';}).join("")+(cash>0.001?'<div class="plan-row"><b>NAKİT</b><span>%'+fmt(cash*100,1)+'</span><span style="color:#7f93b2;flex:1">risksiz / beklemede</span></div>':"")+'</div><div><div class="mini" style="margin-bottom:3px"><b>Sektör dağılımı</b></div>'+Object.keys(sektorler).sort(function(a,b){return sektorler[b]-sektorler[a];}).map(function(k){return '<div class="skorBar"><span>'+k+'</span><span class="bar"><i style="width:'+Math.min(100,sektorler[k]*100)+'%;background:'+(sektorler[k]>sektorCap?"#f87171":"#38bdf8")+'"></i></span><b>%'+fmt(sektorler[k]*100,0)+'</b></div>';}).join("")+'<div class="uyariKucuk">Dağılım: %5 '+fmt(p5*100,1)+' · medyan '+fmt(p50*100,1)+' · %95 '+fmt(p95*100,1)+'. Simülasyon beta faktörü + idiyosinkratik oynaklık varsayımıyla yapılır.</div></div></div>';
+    $("labDurum").textContent=raw.length+' aday · '+yontem;
+  }
+  function trSatirlar(){
+    var rows=[];
+    PLAN_ORDER.forEach(function(t){
+      var x=tumArr().filter(function(a){return a.t===t;})[0]; if(!x)return;
+      var p=PLAN[t]||{}; var entry=p.entry||x.giris_alt||x.fiyat; var stop=p.stop||x.stop; var target=p.target||x.hedef;
+      var risk=Math.abs(entry-stop), adet=risk>0?Math.floor((CAP*RISK/100)/risk):0;
+      var mal=adet*entry; var cap=CAP*MAKS/100; if(mal>cap){adet=Math.floor(cap/entry);mal=adet*entry;}
+      rows.push({x:x,p:p,entry:entry,stop:stop,target:target,adet:adet,mal:mal});
+    });
+    return rows;
+  }
+  function trCiz(){
+    var rows=trSatirlar();
+    if(!rows.length){$("trIcerik").innerHTML='<div class="mini" style="padding:20px 0">Önce plana aday ekle.</div>';return;}
+    var html='<table><thead><tr><th>✓</th><th>Hisse</th><th>Şirket</th><th>Yön</th><th>Adet</th><th>Limit</th><th>Stop</th><th>Hedef</th><th>Risk</th><th>Durum/Not</th></tr></thead><tbody>';
+    rows.forEach(function(o){var u=!!o.p.uygulandi;html+='<tr class="'+(u?'uygulandi':'')+'"><td><input type="checkbox" class="chk" data-tr="'+o.x.t+'" '+(u?'checked':'')+'></td><td>'+hLink(o.x.t)+'</td><td>'+o.x.ad+'</td><td><span class="rozet r-a">AL</span></td><td><b>'+o.adet+'</b></td><td>'+fmt(o.entry,2)+'</td><td>'+fmt(o.stop,2)+'</td><td>'+fmt(o.target,2)+'</td><td>'+(o.x.risk!=null?fmt(o.x.risk,1,true):"—")+'</td><td>'+((o.p.status||"Takip")+(o.p.not?" · "+o.p.not:""))+'</td></tr>';});
+    html+='</tbody></table>';
+    $("trIcerik").innerHTML=html;
+    $("trIcerik").querySelectorAll("input[data-tr]").forEach(function(cb){cb.onchange=function(){var t=cb.getAttribute("data-tr");if(!PLAN[t])return;PLAN[t].uygulandi=cb.checked;planKaydet();trCiz();planCiz();};});
+  }
+  function trAc(){$("trFis").classList.add("acik");trCiz();}
+  function trMetin(){var rows=trSatirlar();var out=["UZUN VADE — TR EMİR FİŞİ","Tarih: "+new Date().toLocaleString("tr-TR"),""];
+    rows.forEach(function(o){out.push((o.p.uygulandi?"[x]":"[ ]")+" AL "+o.x.t+" | "+o.adet+" adet | limit "+fmt(o.entry,2)+" | stop "+fmt(o.stop,2)+" | hedef "+fmt(o.target,2)+" | "+(o.p.status||"Takip"));});
+    out.push("","Not: Bu liste manuel uygulama içindir; Trade Republic’e otomatik gönderim yapılmaz.");return out.join("\n");}
+  function planCiz(){
+    var rows=PLAN_ORDER.map(function(t){return {t:t,p:PLAN[t],x:tumArr().filter(function(a){return a.t===t;})[0]};}).filter(function(o){return o.x;});
+    var toplam=rows.reduce(function(s,o){return s+((o.x.pozisyon||0));},0);
+    var pot=rows.length?rows.reduce(function(s,o){return s+(o.x.potansiyel||0);},0)/rows.length:0;
+    var riskli=rows.length?rows.reduce(function(s,o){return s+(o.x.risk||0);},0)/rows.length:0;
+    var sekt={};rows.forEach(function(o){sekt[o.x.sektor]=(sekt[o.x.sektor]||0)+1;});
+    var sektorStr=Object.keys(sekt).sort(function(a,b){return sekt[b]-sekt[a];}).slice(0,4).map(function(k){return k+" ("+sekt[k]+")";}).join(", ");
+    var beta=toplam?rows.reduce(function(s,o){return s+(o.x.beta||0)*(o.x.pozisyon||0);},0)/toplam:0;
+    var shock=toplam*beta*-10/100;
+    var stress=' · tahmini -10% piyasa şoku: <b style="color:#fca5a5">%'+fmt(shock,1)+'</b> (beta '+fmt(beta,2)+')';
+    $("planOzet").innerHTML=rows.length+' aday · toplam önerilen pozisyon <b style="color:#7dd3fc">%'+fmt(toplam,1)+'</b> · ort. potansiyel <b style="color:#34d399">'+fmt(pot,1,true)+'</b> · ort. risk <b style="color:#fbbf24">'+fmt(riskli,1,true)+'</b>'+stress+'<br><span style="color:#63748f">sektörler: '+(sektorStr||"—")+' · durum: '+rows.map(function(o){return o.p.status;}).filter(function(v,i,a){return a.indexOf(v)===i;}).join("/")+'</span>';
+    if($("labSonuc"))labHesapla();
+    $("planListe").innerHTML=rows.length?rows.map(function(o){
+      var e=o.p.entry||o.x.giris_alt||o.x.fiyat, st=o.p.stop||o.x.stop, adet=Math.floor((CAP*RISK/100)/Math.max(0.01,e-st));
+      var mal=adet*e; if(mal>CAP*MAKS/100){adet=Math.floor(CAP*MAKS/100/e);mal=adet*e;}
+      return '<div class="plan-row">'+hLink(o.x.t)+'<span>'+o.p.status+'</span><span>%'+fmt(o.x.pozisyon,1)+'</span><span style="color:#7f93b2">'+adet+' adet · '+fmt(mal,0)+' ₺</span><span style="flex:1;color:#63748f">'+(o.p.not||"")+'</span></div>';
+    }).join(""):'<div class="mini" style="color:#63748f">Henüz plan yok.</div>';
+  }
+  function csv(rows){
+    var kol=["aksiyon","ticker","ad","sektor","puan","guven","giris_alt","giris_ust","stop","hedef","potansiyel","risk","rr","pozisyon","rsi","1a","3a","tez"];
+    return [kol.join(";")].concat(rows.map(function(x){return [x.aksiyon,x.t,x.ad,x.sektor,x.puan,x.guven,x.giris_alt||"",x.giris_ust||"",x.stop||"",x.hedef||"",x.potansiyel||"",x.risk||"",x.rr||"",x.pozisyon||"",x.rsi||"",x.r1a||"",x.r3a||"",(x.tez||[]).join(" | ")].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(";");})).join("\r\n");
+  }
+  function indir(ad,ic){var b=new Blob(["\ufeff"+ic],{type:"text/csv;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=ad;a.click();}
+  $("ara").oninput=function(){ARAMA=this.value.trim();ciz();};
+  $("aksiyonSec").onchange=function(){AKSIYON=this.value;ciz();};
+  $("sektorSec").onchange=function(){SEKTOR=this.value;ciz();};
+  $("guvenSec").onchange=function(){GUVEN=this.value;ciz();};
+  $("haftalikSec").onchange=function(){HAFTALIK=this.value;ciz();};
+  $("siralaSec").onchange=function(){SIRA=this.value;ciz();};
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.onclick=function(){
+    var p=b.getAttribute("data-preset"); AKSIYON="";GUVEN="";SEKTOR="";ARAMA="";$("ara").value="";$("sektorSec").value="";$("aksiyonSec").value="";$("guvenSec").value="";
+    if(p==="guclu"){AKSIYON="Güçlü Al";GUVEN="Yüksek";$("aksiyonSec").value="Güçlü Al";$("guvenSec").value="Yüksek";}
+    if(p==="dusukrisk"){SIRA="rr";$("siralaSec").value="rr";}
+    ciz();
+  };});
+  $("csv").onclick=function(){indir("firsat-terminali-"+new Date().toISOString().slice(0,10)+".csv",csv(arr()));};
+  $("labCalistir").onclick=function(){labHesapla();};
+  $("trFisBtn").onclick=trAc;
+  $("trKapat").onclick=function(){$("trFis").classList.remove("acik");};
+  $("trKopyala").onclick=function(){var m=trMetin();if(navigator.clipboard){navigator.clipboard.writeText(m).then(function(){alert("Emir fişi kopyalandı.");},function(){alert(m);});}else alert(m);};
+  $("trYazdir").onclick=function(){window.print();};
+  $("trTum").onclick=function(){PLAN_ORDER.forEach(function(t){if(PLAN[t])PLAN[t].uygulandi=true;});planKaydet();trCiz();planCiz();};
+  $("trSifirla").onclick=function(){PLAN_ORDER.forEach(function(t){if(PLAN[t])PLAN[t].uygulandi=false;});planKaydet();trCiz();planCiz();};
+  $("planCsv").onclick=function(){indir("aksiyon-planim.csv",csv(PLAN_ORDER.map(function(t){return tumArr().filter(function(x){return x.t===t;})[0];}).filter(Boolean)));};
+  $("planTemizle").onclick=function(){if(confirm("Plan temizlensin mi?")){PLAN={};PLAN_ORDER=[];planKaydet();planCiz();ciz();}};
+  ["sermaye","riskYuzde","maksPoz"].forEach(function(id){$(id).onchange=function(){CAP=+$("sermaye").value||1000000;RISK=+$("riskYuzde").value||1;MAKS=+$("maksPoz").value||8;$("riskOzet").textContent="İşlem başına risk: "+fmt(CAP*RISK/100,0)+" ₺ · tek pozisyon üst sınırı: "+fmt(CAP*MAKS/100,0)+" ₺";planCiz();if($("drawer").classList.contains("acik"))detay($("drawer").getAttribute("data-t")||"");};});
+  $("riskOzet").textContent="İşlem başına risk: "+fmt(CAP*RISK/100,0)+" ₺ · tek pozisyon üst sınırı: "+fmt(CAP*MAKS/100,0)+" ₺";
+  $("sutunBtn").onclick=function(){var p=$("sutunPanel");p.style.display=p.style.display==="none"?"flex":"none";if(p.style.display==="flex"){p.innerHTML=TUM_SUTUNLAR.map(function(x){return '<label class="mini" style="display:flex;align-items:center;gap:4px"><input type="checkbox" data-s="'+x[0]+'" '+(sutunVar(x[0])?"checked":"")+'>'+x[1]+'</label>';}).join("");p.querySelectorAll("input[data-s]").forEach(function(cb){cb.onchange=function(){var k=cb.getAttribute("data-s"),i=SECILI_SUTUN.indexOf(k);if(cb.checked&&i<0)SECILI_SUTUN.push(k);if(!cb.checked&&i>=0)SECILI_SUTUN.splice(i,1);if(!SECILI_SUTUN.length)SECILI_SUTUN=["hisse"];try{localStorage.setItem(SUTUN_KEY,JSON.stringify(SECILI_SUTUN));}catch(e){}ciz();};});}};
+  $("drawer").querySelector(".kapat").onclick=function(){$("drawer").classList.remove("acik");};
+  $("drawer").addEventListener("click",function(e){if(e.target===$("drawer"))$("drawer").classList.remove("acik");});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")$("drawer").classList.remove("acik");if(e.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){e.preventDefault();$("ara").focus();}});
+
+  /* ===== bölüm sekmeleri ===== */
+  function anaKur(){
+    function sp(el,k){if(!el)return;el.classList.add("sekPanel");el.setAttribute("data-ana",k);}
+    sp(document.getElementById("topPanel"),"firsat");
+    sp(document.getElementById("gorselPanel"),"analiz");
+    var rp=$("riskOzet")&&$("riskOzet").closest(".panel");sp(rp,"firsat");
+    sp($("tablo")&&$("tablo").closest(".panel"),"firsat");
+    sp(document.getElementById("stratejiPanel"),"portfoy");
+    sp(document.getElementById("labPanel"),"portfoy");
+    sp($("planOzet")&&$("planOzet").closest(".panel"),"portfoy");
+    sp(document.getElementById("haftalikPanel"),"haftalik");
+    sp(document.getElementById("perfPanel"),"performans");
+    sp(document.getElementById("asistanPanel"),"asistan");
+    function goster(k){
+      document.querySelectorAll(".sekPanel").forEach(function(e){e.classList.toggle("aktif",e.getAttribute("data-ana")===k);});
+      document.querySelectorAll("#anaSekler button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-ana")===k);});
+    }
+    document.querySelectorAll("#anaSekler button").forEach(function(b){b.onclick=function(){goster(b.getAttribute("data-ana"));};});
+    goster("firsat");
+  }
+  anaKur();
+})();
+
+</script>
+</body>
+</html>
+<script>
+if (location.search.indexOf("embed=1") >= 0) {
+  var st = document.createElement("style");
+  st.textContent = "header{display:none!important}.wrap{padding-top:8px!important}body{background:#08111f!important}";
+  document.head.appendChild(st);
+}
+</script>

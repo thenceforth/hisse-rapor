@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Uzun Vade · Yönetim</title>
+<style>
+:root{
+  --bg:#060b14; --panel:#0b1424; --panel2:#0e1a2e; --line:#1b2b46; --line2:#24395c;
+  --txt:#e6eefb; --dim:#8ca3c2; --muted:#5f7695; --accent:#38bdf8; --accent2:#22d3ee;
+  --green:#34d399; --red:#fb7185; --amber:#fbbf24; --violet:#a78bfa;
+  --r:14px; --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 600px at 80% -10%,#0d2038 0,transparent 60%),var(--bg);color:var(--txt);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.hidden{display:none!important}
+button,input,select{font:inherit}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(440px,100%);background:linear-gradient(180deg,#0d1a2e,#08111f);border:1px solid var(--line2);
+  border-radius:22px;padding:34px;box-shadow:var(--shadow);text-align:center}
+.login-logo{width:56px;height:56px;margin:0 auto 16px;border-radius:16px;background:linear-gradient(135deg,#0ea5e9,#22d3ee);
+  display:grid;place-items:center;font-weight:900;color:#04101e;font-size:22px;letter-spacing:-1px}
+.login h1{font-size:22px;margin:0 0 8px}
+.login p{color:var(--dim);margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#101d32;color:var(--txt);
+  padding:9px 14px;border-radius:10px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{background:#152641;border-color:#33507c;text-decoration:none}
+.btn.primary{background:linear-gradient(180deg,#0ea5e9,#0284c7);border-color:#38bdf8;color:#04101e;font-weight:700}
+.btn.danger{color:#fecdd3;border-color:#7f1d1d;background:#2a1018}
+.btn.sm{padding:6px 10px;border-radius:8px;font-size:12px}
+
+/* shell */
+.app{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#08111f,#060b14);border-right:1px solid var(--line);
+  padding:22px 14px;display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.brand-badge{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#22d3ee);display:grid;place-items:center;
+  color:#04101e;font-weight:900;font-size:13px}
+.brand b{display:block;font-size:14px;line-height:1.1}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid transparent;
+  background:transparent;color:var(--dim);border-radius:10px;cursor:pointer}
+.nav button:hover{background:#0c1829;color:var(--txt)}
+.nav button.active{background:linear-gradient(90deg,rgba(56,189,248,.16),rgba(56,189,248,.04));border-color:#1d3a5c;color:#e0f2fe}
+.nav .ico{width:20px;text-align:center}
+.side-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+
+.main{min-width:0;padding:22px 26px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:22px;margin:0;letter-spacing:-.3px}
+.top .sub{color:var(--dim);font-size:12px;margin-top:3px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.user{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{font-size:13px;color:var(--dim);font-weight:600;margin:0 0 12px;letter-spacing:.2px;display:flex;justify-content:space-between;gap:10px}
+.card h2 .right{color:var(--muted);font-weight:400;font-size:11px}
+.kpi{grid-column:span 2;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.kpi .label{color:var(--dim);font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+.kpi .value{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.kpi .foot{color:var(--muted);font-size:11px}
+.kpi.good .value{color:var(--green)} .kpi.bad .value{color:var(--red)} .kpi.warn .value{color:var(--amber)}
+.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.span5{grid-column:span 5}.span7{grid-column:span 7}.span3{grid-column:span 3}.span9{grid-column:span 9}
+
+/* alerts */
+.alert{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:10px;border:1px solid;margin-bottom:8px;font-size:12.5px}
+.alert b{display:block;margin-bottom:2px}
+.alert.crit{background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.35);color:#fecdd3}
+.alert.warn{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.3);color:#fde68a}
+.alert.ok{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.3);color:#bbf7d0}
+.alert .ico{font-size:16px;line-height:1.2}
+
+/* pipeline */
+.pipe{display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:#0a1526}
+.step .n{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#122540;color:var(--accent);font-size:11px;font-weight:700}
+.step .t{min-width:0}
+.step .t b{display:block;font-size:12.5px}
+.step .t small{color:var(--muted);font-size:11px}
+.step .v{font-weight:700;font-size:12px;color:var(--txt)}
+.step.bad .v{color:var(--red)} .step.warn .v{color:var(--amber)} .step.good .v{color:var(--green)}
+
+/* tables */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.input,select.input{background:#0a1526;border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:8px 10px;min-width:0}
+.input:focus,select.input:focus{outline:none;border-color:#3b82f6}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:#0a1526;color:var(--dim);border-radius:999px;padding:6px 11px;cursor:pointer;font-size:12px}
+.chip.active{color:#e0f2fe;border-color:#0ea5e9;background:rgba(14,165,233,.16)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.table-wrap.compact table{min-width:0}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:12px;white-space:nowrap}
+th{position:sticky;top:0;background:#0c1a2d;color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.6px;z-index:1}
+tr:hover td{background:#0c192c}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.2px}
+.b-AL{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+.b-IZLE{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}
+.b-BEKLE{background:rgba(251,191,36,.12);color:#fde68a;border:1px solid rgba(251,191,36,.3)}
+.b-GEC{background:rgba(251,113,133,.12);color:#fecdd3;border:1px solid rgba(251,113,133,.3)}
+.muted{color:var(--muted)} .dim{color:var(--dim)} .good{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--amber)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted);font-size:12px}
+
+/* detail */
+.drawer{position:fixed;inset:0;background:rgba(2,6,12,.6);backdrop-filter:blur(4px);display:flex;justify-content:flex-end;z-index:50}
+.drawer-card{width:min(520px,100%);height:100%;overflow:auto;background:#08111f;border-left:1px solid var(--line2);padding:22px}
+.drawer-card h2{margin:0 0 4px;font-size:20px}
+.drawer-card .sub{color:var(--dim);margin-bottom:16px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.kv b{font-weight:600;color:var(--dim)}
+.kv span{text-align:right;font-variant-numeric:tabular-nums}
+
+/* misc */
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#0b1a2e;border:1px solid #24507a;
+  color:#e0f2fe;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:80;font-size:12.5px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.frame{width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:14px;background:#08111f}
+.nav{overflow:auto}
+@media(max-width:820px){.frame{height:calc(100vh - 210px)}}
+.skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,#0e1a2c,#16263f,#0e1a2c);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media(max-width:1100px){.kpi{grid-column:span 4}.span6,.span4,.span8,.span5,.span7,.span3,.span9{grid-column:span 12}}
+@media(max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;overflow:auto;padding:12px;gap:6px}
+  .brand{border:0;padding:0 10px 0 0;margin:0}
+  .nav{flex-direction:row;gap:4px}
+  .nav button{padding:8px 10px}
+  .nav .lbl{display:none}
+  .side-foot{display:none}
+  .main{padding:16px}
+  .kpi{grid-column:span 6}
+}
+</style>
+</head>
+<body>
+
+<!-- GİRİŞ -->
+<div id="login" class="login hidden">
+  <div class="login-card">
+    <div class="login-logo">UV</div>
+    <h1>Yönetim Paneli</h1>
+    <p>Bu sayfa yalnızca yönetici hesabı içindir.</p>
+    <a class="btn primary" href="giris.html">Giriş yap</a>
+    <div class="muted" style="margin-top:14px;font-size:11px">noindex · uzunvade.net</div>
+  </div>
+</div>
+
+<!-- UYGULAMA -->
+<div id="app" class="app hidden">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-badge">UV</div>
+      <div><b>Uzun Vade</b><small>yönetim</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-tab="genel" class="active"><span class="ico">◈</span><span class="lbl">Genel Bakış</span></button>
+      <button data-tab="veri"><span class="ico">▦</span><span class="lbl">Veri Hattı</span></button>
+      <button data-tab="hisseler"><span class="ico">⌕</span><span class="lbl">Hisse Tarayıcı</span></button>
+      <button data-tab="kisa"><span class="ico">★</span><span class="lbl">Kısa Liste</span></button>
+      <button data-tab="icerik"><span class="ico">▤</span><span class="lbl">İçerik & SEO</span></button>
+      <button data-tab="uyeler"><span class="ico">◉</span><span class="lbl">Üyeler</span></button>
+      <button data-tab="bekleme"><span class="ico">⏳</span><span class="lbl">Bekleme</span></button>
+      <button data-tab="gelir"><span class="ico">₺</span><span class="lbl">Gelir</span></button>
+      <button data-tab="olaylar"><span class="ico">▥</span><span class="lbl">Olaylar</span></button>
+      <button data-tab="firsatlar"><span class="ico">◎</span><span class="lbl">Fırsatlar</span></button>
+      <button data-tab="performans"><span class="ico">↗</span><span class="lbl">Performans</span></button>
+      <button data-tab="sistem"><span class="ico">⚙</span><span class="lbl">Sistem</span></button>
+    </nav>
+    <div class="side-foot">
+      <div>uzunvade.net</div>
+      <div id="sideTime">—</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1 id="pageTitle">Genel Bakış</h1>
+        <div class="sub" id="pageSub">Veri kalitesi, tarama ve yayın durumu</div>
+      </div>
+      <div class="top-actions">
+        <span class="user"><span class="dot"></span><span id="kim">—</span></span>
+        <button class="btn sm" id="refresh" type="button">↻ Yenile</button>
+        <a class="btn sm" href="#uyeler">Üyeler</a>
+        <a class="btn sm" href="index.html" target="_blank" rel="noopener">Site ↗</a>
+        <button class="btn sm danger" id="logout" type="button">Çıkış</button>
+      </div>
+    </div>
+
+    <!-- GENEL -->
+    <section id="tab-genel">
+      <div class="grid" id="kpis"></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card span8">
+          <h2>Kritik uyarılar <span class="right" id="alertTime">—</span></h2>
+          <div id="alerts"><div class="skeleton" style="margin:6px 0"></div><div class="skeleton" style="margin:6px 0;width:80%"></div></div>
+          <h2 style="margin-top:18px">Veri hattı özeti <span class="right">son tarama</span></h2>
+          <div class="pipe" id="pipeMini"></div>
+        </div>
+        <div class="card span4">
+          <h2>Veri tazeliği</h2>
+          <div id="fresh"></div>
+          <h2 style="margin-top:18px">Hızlı erişim</h2>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn sm" href="rapor.html">Ana rapor</a>
+            <a class="btn sm" href="bist.html">BIST</a>
+            <a class="btn sm" href="etf.html">ETF</a>
+            <a class="btn sm" href="temettu.html">Temettü</a>
+            <a class="btn sm" href="podcast.html">Podcast</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERİ -->
+    <section id="tab-veri" class="hidden">
+      <div class="grid">
+        <div class="card span7">
+          <h2>Tarama hattı <span class="right">adım adım</span></h2>
+          <div class="pipe" id="pipeFull"></div>
+        </div>
+        <div class="card span5">
+          <h2>Dosya durumu</h2>
+          <div class="table-wrap compact"><table><thead><tr><th>Dosya</th><th>Satır</th><th>Durum</th><th>Güncelleme</th></tr></thead><tbody id="files"></tbody></table></div>
+        </div>
+      </div>
+      <div class="card span12" style="margin-top:14px">
+        <h2>Otomasyon <span class="right">GitHub Actions</span></h2>
+        <div class="grid">
+          <div class="span6">
+            <div class="dim" style="font-size:12px;margin-bottom:8px">Tarama ve yayın işleri GitHub Actions / yerel görev ile çalışır. Bu sayfa yalnızca durumu gösterir; tarayıcıdan Python çalıştırmaz.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn sm" href="https://github.com/thenceforth/Hisse-Tarayici/actions" target="_blank" rel="noopener">Actions ↗</a>
+              <a class="btn sm" href="https://github.com/thenceforth/hisse-rapor" target="_blank" rel="noopener">Yayın deposu ↗</a>
+            </div>
+          </div>
+          <div class="span6">
+            <div class="kv"><b>Yayın</b><span>GitHub Pages · uzunvade.net</span></div>
+            <div class="kv"><b>Canlı fiyat</b><span>canli.yml · 15 dk</span></div>
+            <div class="kv"><b>Tam tarama</b><span>yerel görev · günde birkaç kez</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HİSSELER -->
+    <section id="tab-hisseler" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <input id="q" class="input" type="search" placeholder="Ticker / şirket / sektör ara…" style="flex:1;min-width:220px">
+          <select id="sector" class="input"><option value="">Tüm sektörler</option></select>
+          <select id="sort" class="input">
+            <option value="skor">Sırala: fırsat</option>
+            <option value="rsi">RSI (düşük)</option>
+            <option value="dipten">Dipten % (yüksek)</option>
+            <option value="piotroski">Piotroski</option>
+            <option value="roic">ROIC</option>
+            <option value="fk">F/K yüzdelik</option>
+          </select>
+          <button class="btn sm" id="csv" type="button">⬇ CSV</button>
+        </div>
+        <div class="chips" id="chips" style="margin-bottom:10px">
+          <button class="chip active" data-et="">Tümü</button>
+          <button class="chip" data-et="AL">AL</button>
+          <button class="chip" data-et="IZLE">İZLE</button>
+          <button class="chip" data-et="BEKLE">BEKLE</button>
+          <button class="chip" data-et="GEC">GEÇ</button>
+          <button class="chip" data-et="ucuz">Sadece ucuz</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr>
+            <th>Ticker</th><th>Şirket</th><th>Sektör</th><th class="num">Fiyat</th><th class="num">RSI</th>
+            <th class="num">Dipten %</th><th>Etiket</th><th class="num">Piotroski</th><th class="num">ROIC</th>
+            <th class="num">F/K yüzd.</th><th>Beneish</th><th>Ucuz</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <div class="pager"><span id="count">—</span><span><button class="btn sm" id="prev">←</button> <button class="btn sm" id="next">→</button></span></div>
+      </div>
+    </section>
+
+    <!-- KISA LİSTE -->
+    <section id="tab-kisa" class="hidden">
+      <div class="grid">
+        <div class="card span8">
+          <h2>Kısa liste <span class="right" id="kisaNot">—</span></h2>
+          <div id="kisaBody"></div>
+        </div>
+        <div class="card span4">
+          <h2>Seçim mantığı</h2>
+          <div class="dim" style="font-size:12px;line-height:1.7">
+            <p style="margin:0 0 8px"><b>1.</b> Sadece <b>AL</b> etiketi.</p>
+            <p style="margin:0 0 8px"><b>2.</b> <b>ucuz</b> = kendi 5 yıllık F/K dağılımının alt %50’si.</p>
+            <p style="margin:0 0 8px"><b>3.</b> Beneish <b>riskli</b> değil.</p>
+            <p style="margin:0 0 8px"><b>4.</b> Sektör başına en fazla 2, toplam 15.</p>
+            <p style="margin:0">Skor: kalite %40, değer %35, nakit %10, teknik %15.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İÇERİK -->
+    <section id="tab-icerik" class="hidden">
+      <div class="grid" id="contentKpis"></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card span6">
+          <h2>Sayfalar</h2>
+          <div class="table-wrap compact"><table><thead><tr><th>Sayfa</th><th>Durum</th><th>Link</th></tr></thead><tbody id="pages"></tbody></table></div>
+        </div>
+        <div class="card span6">
+          <h2>SEO / feed</h2>
+          <div class="kv"><b>Sitemap URL</b><span id="sitemapN">—</span></div>
+          <div class="kv"><b>Podcast bölümü</b><span id="podcastN">—</span></div>
+          <div class="kv"><b>IndexNow anahtarı</b><span id="indexNow">—</span></div>
+          <div class="kv"><b>robots.txt</b><span><a href="robots.txt" target="_blank" rel="noopener">aç</a></span></div>
+          <div class="kv"><b>sitemap.xml</b><span><a href="sitemap.xml" target="_blank" rel="noopener">aç</a></span></div>
+          <div class="kv"><b>podcast.xml</b><span><a href="podcast.xml" target="_blank" rel="noopener">aç</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜYELER -->
+    <section id="tab-uyeler" class="hidden">
+      <div class="grid" id="memberKpis"></div>
+      <div class="card span12" style="margin-top:14px">
+        <h2>Son üyeler <span class="right">admin_istatistik</span></h2>
+        <div class="table-wrap compact"><table><thead><tr><th>E-posta</th><th>Kayıt</th><th>Doğrulanmış</th></tr></thead><tbody id="members"></tbody></table></div>
+        <div class="dim" style="font-size:11px;margin-top:8px">Tüm liste: <a href="https://supabase.com/dashboard/project/hcopdbjklpjjmbisbfnl/auth/users" target="_blank" rel="noopener">Supabase Auth ↗</a></div>
+      </div>
+    </section>
+
+    <!-- BEKLEME -->
+    <section id="tab-bekleme" class="hidden">
+      <div class="card">
+        <div class="toolbar">
+          <input id="beklemeQ" class="input" type="search" placeholder="E-posta / kaynak ara…" style="flex:1;min-width:220px">
+          <button class="btn sm" id="beklemeCsv" type="button">⬇ CSV</button>
+        </div>
+        <div class="table-wrap compact"><table><thead><tr><th>E-posta</th><th>Kaynak</th><th>Tarih</th></tr></thead><tbody id="beklemeRows"></tbody></table></div>
+        <div class="dim" style="font-size:11px;margin-top:8px">Supabase <code>bekleme</code> tablosu; en son 500 kayıt.</div>
+      </div>
+    </section>
+
+    <!-- GELİR -->
+    <section id="tab-gelir" class="hidden">
+      <div class="grid" id="gelirKpis"></div>
+      <div class="card span12" style="margin-top:14px">
+        <h2>Abonelikler <span class="right" id="abonelikNot">—</span></h2>
+        <div class="table-wrap compact"><table><thead><tr><th>Plan</th><th>Durum</th><th class="num">Tutar</th><th>Başlangıç</th><th>Bitiş</th><th>Kaynak</th></tr></thead><tbody id="abonelikRows"></tbody></table></div>
+        <div style="margin-top:10px"><button class="btn sm" id="abonelikCsv" type="button">⬇ CSV</button></div>
+      </div>
+    </section>
+
+    <!-- OLAYLAR -->
+    <section id="tab-olaylar" class="hidden">
+      <div class="grid" id="olayKpis"></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card span5">
+          <h2>En çok görüntülenen <span class="right">son 30 gün</span></h2>
+          <div id="olayTop"></div>
+        </div>
+        <div class="card span7">
+          <h2>Son olaylar <span class="right" id="olayNot">—</span></h2>
+          <div class="toolbar"><input id="olayQ" class="input" type="search" placeholder="Sayfa / tür ara…" style="flex:1"></div>
+          <div class="table-wrap compact"><table><thead><tr><th>Zaman</th><th>Olay</th><th>Sayfa</th><th>Üye</th></tr></thead><tbody id="olayRows"></tbody></table></div>
+          <div style="margin-top:10px"><button class="btn sm" id="olayCsv" type="button">⬇ CSV</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIRSATLAR -->
+    <section id="tab-firsatlar" class="hidden">
+      <iframe id="frameFirsat" class="frame" title="Fırsat terminali" loading="lazy"></iframe>
+    </section>
+
+    <!-- PERFORMANS -->
+    <section id="tab-performans" class="hidden">
+      <iframe id="framePerf" class="frame" title="Strateji performansı" loading="lazy"></iframe>
+    </section>
+
+    <!-- SİSTEM -->
+    <section id="tab-sistem" class="hidden">
+      <div class="grid">
+        <div class="card span6">
+          <h2>Bağlantılar</h2>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn sm" href="https://github.com/thenceforth/Hisse-Tarayici" target="_blank" rel="noopener">Kaynak repo ↗</a>
+            <a class="btn sm" href="https://github.com/thenceforth/hisse-rapor" target="_blank" rel="noopener">Yayın repo ↗</a>
+            <a class="btn sm" href="https://github.com/thenceforth/Hisse-Tarayici/actions" target="_blank" rel="noopener">GitHub Actions ↗</a>
+            <a class="btn sm" href="https://supabase.com/dashboard/project/hcopdbjklpjjmbisbfnl" target="_blank" rel="noopener">Supabase ↗</a>
+            <a class="btn sm" href="#uyeler">Üye yönetimi</a>
+          </div>
+        </div>
+        <div class="card span6">
+          <h2>Ortam</h2>
+          <div class="kv"><b>Site</b><span>uzunvade.net</span></div>
+          <div class="kv"><b>Yayın</b><span>GitHub Pages</span></div>
+          <div class="kv"><b>Auth</b><span>Supabase · admin_mi</span></div>
+          <div class="kv"><b>Veri</b><span>fin/data.db + CSV</span></div>
+          <div class="kv"><b>Son kontrol</b><span id="sysTime">—</span></div>
+        </div>
+      </div>
+      <div class="card span12" style="margin-top:14px">
+        <h2>Notlar</h2>
+        <div class="dim" style="font-size:12px;line-height:1.7">
+          Bu sayfa statik GitHub Pages üzerinde çalışır; Python/tarama başlatmaz. Tarama ve deploy yerel görev veya GitHub Actions ile yapılır.
+          Veri kalitesi uyarıları, CSV’lerdeki kapsama oranlarından hesaplanır.
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="drawer" class="drawer hidden"></div>
+<div id="toast" class="toast"></div>
+
+<script src="uyelik.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var A = window.HT_UYELIK_AYAR || window.HT_AYAR || {};
+  var S = { token:null, email:null, rows:[], filtered:[], page:0, per:30, et:"", sector:"", q:"", sort:"skor",
+            data:{}, canli:null, coverage:{}, kisa:[], stats:null,
+            bekleme:[], abonelikler:[], olaylar:[], beklemeQ:"", olayQ:"" };
+
+  var TITLES = {
+    genel:["Genel Bakış","Veri kalitesi, tarama ve yayın durumu"],
+    veri:["Veri Hattı","Kalite → değerleme → analiz → teknik → skor"],
+    hisseler:["Hisse Tarayıcı","Evrendeki hisseleri filtrele ve incele"],
+    kisa:["Kısa Liste","Seçilen fırsatlar ve seçim mantığı"],
+    icerik:["İçerik & SEO","Sayfalar, sitemap ve podcast"],
+    uyeler:["Üyeler","Supabase üye özeti"],
+    bekleme:["Bekleme Listesi","Kayıt bekleyen e-postalar"],
+    gelir:["Gelir","Abonelikler ve MRR"],
+    olaylar:["Olaylar","Site trafiği ve etkileşim"],
+    firsatlar:["Fırsatlar","Yatırım fırsatları analiz terminali"],
+    performans:["Performans","Strateji performans raporu"],
+    sistem:["Sistem","Bağlantılar ve ortam"]
+  };
+
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function num(n,d){ if(n==null||n===""||isNaN(Number(n))) return "—"; return Number(n).toLocaleString("tr-TR",{maximumFractionDigits:d==null?2:d});}
+  function pct(n,d){ if(n==null||isNaN(Number(n))) return "—"; return "%"+Number(n).toLocaleString("tr-TR",{maximumFractionDigits:d==null?1:d});}
+  function money(n){ if(n==null||isNaN(Number(n))) return "—"; return "$"+Number(n).toLocaleString("tr-TR",{maximumFractionDigits:1});}
+  function date(t){ if(!t) return "—"; try{return new Date(t).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});}catch(e){return "—";} }
+  function toast(m){var el=$("toast");el.textContent=m;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove("show");},2500);}
+  function ageMin(t){ if(!t) return null; var d=new Date(t).getTime(); if(isNaN(d)) return null; return Math.max(0,Math.round((Date.now()-d)/60000)); }
+
+  async function getJSON(url){ try{var r=await fetch(url,{cache:"no-store"}); if(!r.ok) throw 0; return await r.json();}catch(e){return null;} }
+  async function getText(url){ try{var r=await fetch(url,{cache:"no-store"}); if(!r.ok) throw 0; return await r.text();}catch(e){return null;} }
+  async function api(path){
+    if(!A.SUPABASE_URL || !S.token) return [];
+    try{
+      var r=await fetch(String(A.SUPABASE_URL).replace(/\/$/,"")+"/rest/v1/"+path,{
+        headers:{apikey:A.SUPABASE_KEY,Authorization:"Bearer "+S.token,"Content-Type":"application/json"}
+      });
+      if(!r.ok) return [];
+      var j=await r.json();
+      return Array.isArray(j)?j:[];
+    }catch(e){return [];}
+  }
+  async function rpc(name, args){
+    if(!A.SUPABASE_URL || !S.token) return [];
+    try{
+      var r=await fetch(String(A.SUPABASE_URL).replace(/\/$/,"")+"/rest/v1/rpc/"+name,{
+        method:"POST",
+        headers:{apikey:A.SUPABASE_KEY,Authorization:"Bearer "+S.token,"Content-Type":"application/json"},
+        body:JSON.stringify(args || {})
+      });
+      if(!r.ok) return [];
+      var j=await r.json();
+      return Array.isArray(j)?j:(j?[j]:[]);
+    }catch(e){return [];}
+  }
+  function parseCSV(text){
+    if(!text) return [];
+    var rows=[], row=[], cur="", q=false;
+    for(var i=0;i<text.length;i++){
+      var ch=text[i], nx=text[i+1];
+      if(q){ if(ch==='"' && nx==='"'){cur+='"';i++;} else if(ch==='"'){q=false;} else cur+=ch; }
+      else if(ch==='"'){q=true;}
+      else if(ch===','){row.push(cur);cur="";}
+      else if(ch==='\n'){row.push(cur); if(row.length>1||row[0]!=="") rows.push(row); row=[];cur="";}
+      else if(ch!=='\r'){cur+=ch;}
+    }
+    if(cur!==""||row.length){row.push(cur);rows.push(row);}
+    if(!rows.length) return [];
+    var head=rows[0].map(function(h){return h.trim();});
+    return rows.slice(1).filter(function(r){return r.length===head.length;}).map(function(r){
+      var o={}; head.forEach(function(h,i){o[h]=r[i];}); return o;
+    });
+  }
+
+  function currentTab(){ var h=(location.hash||"").replace("#",""); return TITLES[h]?h:"genel"; }
+  function showTab(tab){
+    if(!TITLES[tab]) tab="genel";
+    document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("active",b.dataset.tab===tab);});
+    Object.keys(TITLES).forEach(function(k){var el=$("tab-"+k); if(el) el.classList.toggle("hidden",k!==tab);});
+    $("pageTitle").textContent=TITLES[tab][0]; $("pageSub").textContent=TITLES[tab][1];
+    if(tab==="hisseler") renderTable(); if(tab==="veri") renderPipeline(); if(tab==="kisa") renderKisa();
+    if(tab==="icerik") renderContent(); if(tab==="uyeler") renderMembers();
+    if(tab==="bekleme") renderBekleme(); if(tab==="gelir") renderGelir(); if(tab==="olaylar") renderOlaylar();
+    if(tab==="firsatlar" && !$("frameFirsat").getAttribute("src")) $("frameFirsat").src="admin-firsatlar.html?embed=1";
+    if(tab==="performans" && !$("framePerf").getAttribute("src")) $("framePerf").src="admin-performans.html?embed=1";
+    if(tab==="sistem") $("sysTime").textContent=date(new Date());
+  }
+
+  /* ---------- auth ---------- */
+  function session(){ try{return JSON.parse(localStorage.getItem("ht_oturum")||"null");}catch(e){return null;} }
+  async function adminMi(token){
+    if(!A.SUPABASE_URL||!A.SUPABASE_KEY) return false;
+    try{
+      var r=await fetch(String(A.SUPABASE_URL).replace(/\/$/,"")+"/rest/v1/rpc/admin_mi",{
+        method:"POST",headers:{apikey:A.SUPABASE_KEY,Authorization:"Bearer "+token,"Content-Type":"application/json"},body:"{}"
+      });
+      return r.ok ? (await r.json())===true : false;
+    }catch(e){return false;}
+  }
+  async function boot(){
+    var s=session();
+    if(!s||!s.access_token){ $("login").classList.remove("hidden"); return; }
+    var ok=await adminMi(s.access_token);
+    if(!ok){ $("login").classList.remove("hidden"); return; }
+    S.token=s.access_token; S.email=s.email||s.user&&s.user.email||"—";
+    $("kim").textContent=S.email;
+    $("app").classList.remove("hidden");
+    await loadAll();
+    showTab(currentTab());
+  }
+
+  /* ---------- load ---------- */
+  async function loadAll(){
+    var v="?v="+Date.now();
+    var urls={
+      canli:"canli.json"+v, izleme:"izleme_listesi.csv"+v, teknik:"teknik.csv"+v, degerleme:"degerleme.csv"+v,
+      analiz:"analiz.csv"+v, kisa:"kisa_liste.csv"+v, gorev:"gorev_durum.json"+v, dilim:"dilim_durum.json"+v,
+      sitemap:"sitemap.xml"+v, podcast:"podcast.xml"+v
+    };
+    var jobs=Object.keys(urls).map(async function(k){
+      if(k==="sitemap"||k==="podcast") S.data[k]=await getText(urls[k]);
+      else if(k==="canli"||k==="gorev"||k==="dilim") S.data[k]=await getJSON(urls[k]);
+      else S.data[k]=parseCSV(await getText(urls[k]));
+    });
+    var apiJobs=[
+      rpc("admin_bekleme", {lim:500}).then(function(j){S.bekleme=j||[];}),
+      rpc("admin_abonelikler", {lim:500}).then(function(j){S.abonelikler=j||[];}),
+      rpc("admin_olaylar", {lim:2000}).then(function(j){S.olaylar=j||[];})
+    ];
+    await Promise.all(jobs.concat(apiJobs));
+    S.canli=S.data.canli; S.kisa=S.data.kisa||[];
+    buildRows(); computeCoverage(); fillSectors(); renderAll();
+    $("sideTime").textContent=date(new Date());
+  }
+
+  function buildRows(){
+    var map={};
+    function ensure(t){ if(!map[t]) map[t]={ticker:t,ad:"",sektor:"",fiyat:null,rsi:null,dipten:null,zirveden:null,etiket:"",sart:null,
+      piotroski:null,beneish:"",epv:null,rdcf:null,roic:null,roicStab:null,borc:null,fcfPoz:null,seyreltme:null,cfoNi:null,
+      fk:null,ucuz:null,piyasa:null}; return map[t]; }
+    (S.data.izleme||[]).forEach(function(r){var o=ensure(r.ticker);o.ad=r.ad||o.ad;o.sektor=r.sektor||o.sektor;o.piyasa=r.piyasa_degeri;o.roic=r.roic_ort;o.roicStab=r.roic_stabilite;o.borc=r.net_borc_favok;o.fcfPoz=r.fcf_pozitif_yil;o.seyreltme=r.seyreltme;o.cfoNi=r.cfo_ni;});
+    (S.data.teknik||[]).forEach(function(r){var o=ensure(r.ticker);o.fiyat=r.fiyat;o.rsi=r.rsi;o.dipten=r["dipten_%"];o.zirveden=r["zirveden_%"];o.etiket=r.etiket;o.sart=r.sart_sayisi;o.fk=r.pe_yuzdelik;o.ucuz=r.ucuz;});
+    (S.data.degerleme||[]).forEach(function(r){var o=ensure(r.ticker);o.fk=r.pe_yuzdelik;o.ucuz=r.ucuz;o.peSimdi=r.pe_simdi;});
+    (S.data.analiz||[]).forEach(function(r){var o=ensure(r.ticker);o.piotroski=r.piotroski;o.beneish=r.beneish_durum;o.epv=r.epv_iskonto;o.rdcf=r.rdcf_g;});
+    S.rows=Object.keys(map).map(function(k){
+      var o=map[k];
+      var cheap=(o.ucuz===true||o.ucuz==="True"||o.ucuz==="true");
+      var fk=o.fk===""||o.fk==null?null:Number(o.fk);
+      var score=(o.piotroski!=null?Number(o.piotroski)*3:0)+(o.roic!=null?Number(o.roic)*100*1.2:0)+(cheap?18:0)+(o.rsi!=null?Math.max(0,(55-Number(o.rsi)))*0.25:0);
+      o.cheap=cheap; o.score=score; o.fkNum=fk;
+      return o;
+    }).sort(function(a,b){return b.score-a.score;});
+  }
+
+  function computeCoverage(){
+    var u=(S.data.izleme||[]).length, t=(S.data.teknik||[]).length, a=(S.data.analiz||[]).length;
+    var d=(S.data.degerleme||[]).filter(function(r){return r.pe_yuzdelik!==""&&r.pe_yuzdelik!=null&&!isNaN(Number(r.pe_yuzdelik));}).length;
+    var al=(S.data.teknik||[]).filter(function(r){return r.etiket==="AL";}).length;
+    S.coverage={universe:u,teknik:t,analiz:a,degerleme:d,al:al,kisa:S.kisa.length};
+  }
+
+  /* ---------- render ---------- */
+  function renderAll(){ renderKpis(); renderAlerts(); renderFresh(); renderPipeline(); renderFiles(); renderTable(); renderKisa(); renderContent(); renderMembers(); renderBekleme(); renderGelir(); renderOlaylar(); }
+
+  function renderKpis(){
+    var c=S.coverage;
+    var valPct=c.universe?c.degerleme/c.universe*100:0;
+    var cards=[
+      {l:"Evren",v:c.universe,f:"izleme_listesi.csv",cls:""},
+      {l:"AL sinyali",v:c.al,f:"teknik.csv · "+c.teknik+" satır",cls:c.al?"good":""},
+      {l:"Kısa liste",v:c.kisa,f:"skor + ucuz + Beneish",cls:c.kisa?"good":"bad"},
+      {l:"Değerleme kapsamı",v:pct(valPct),f:c.degerleme+"/"+c.universe+" hissede F/K",cls:valPct<50?"bad":valPct<80?"warn":"good"},
+      {l:"Analiz kapsamı",v:pct(c.universe?c.analiz/c.universe*100:0),f:c.analiz+" / "+c.universe,cls:c.analiz>=c.universe?"good":"warn"},
+      {l:"Veri yaşı",v:(ageMin(S.canli&&S.canli.guncelleme)==null?"—":ageMin(S.canli&&S.canli.guncelleme)+" dk"),f:S.canli&&S.canli.guncelleme?date(S.canli.guncelleme):"—",cls:(ageMin(S.canli&&S.canli.guncelleme)||0)>60?"warn":"good"}
+    ];
+    $("kpis").innerHTML=cards.map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
+  }
+
+  function renderAlerts(){
+    var c=S.coverage, out=[];
+    var valPct=c.universe?c.degerleme/c.universe*100:0;
+    if(valPct<50) out.push(["crit","Değerleme katmanı boş","Yalnızca "+c.degerleme+"/"+c.universe+" hissede F/K geçmişi var. `ucuz` alanı boş kaldığı için kısa liste üretilemiyor."]);
+    if(c.kisa===0) out.push(["crit","Kısa liste 0","AL + ucuz + Beneish filtresi sonucu hiç hisse kalmıyor. Önce değerleme/`ucuz` akışını düzeltin."]);
+    if(c.teknik<c.universe) out.push(["warn","Teknik evren eksik",(c.universe-c.teknik)+" hisse teknik.csv’de yok; merge sırasında düşüyor."]);
+    if(c.analiz<c.universe) out.push(["warn","Analiz kapsamı eksik",c.analiz+"/"+c.universe+" hisse."]);
+    var age=ageMin(S.canli&&S.canli.guncelleme);
+    if(age!=null&&age>60) out.push(["warn","Canlı fiyat eski","Son güncelleme "+age+" dk önce."]);
+    if(!out.length) out.push(["ok","Kritik uyarı yok","Veri kapsamı ve tazelik normal görünüyor."]);
+    $("alerts").innerHTML=out.map(function(a){return '<div class="alert '+a[0]+'"><span class="ico">'+(a[0]==="crit"?"⛔":a[0]==="warn"?"⚠️":"✅")+'</span><div><b>'+esc(a[1])+'</b>'+esc(a[2])+'</div></div>';}).join("");
+    $("alertTime").textContent=date(new Date());
+  }
+
+  function renderFresh(){
+    var age=ageMin(S.canli&&S.canli.guncelleme);
+    var cls=age==null?"":age>60?"bad":age>30?"warn":"good";
+    $("fresh").innerHTML='<div class="kv"><b>Canlı JSON</b><span class="'+cls+'">'+(age==null?"—":age+" dk")+'</span></div>'+
+      '<div class="kv"><b>Son güncelleme</b><span>'+date(S.canli&&S.canli.guncelleme)+'</span></div>'+
+      '<div class="kv"><b>Fiyat sayısı</b><span>'+num(S.canli&&S.canli.adet,0)+'</span></div>'+
+      '<div class="kv"><b>Kaynak</b><span>'+esc(S.canli&&S.canli.kaynak||"—")+'</span></div>'+
+      '<div class="kv"><b>Tarama durumu</b><span>'+esc((S.data.gorev&&S.data.gorev.durum)||"—")+'</span></div>';
+  }
+
+  function pipeline(){
+    var c=S.coverage;
+    return [
+      {n:1,t:"Kalite",s:"ROIC, borç, seyreltme, CFO/NI",v:c.universe+" hisse",cls:c.universe?"good":"bad"},
+      {n:2,t:"Değerleme",s:"5y F/K yüzdelik → ucuz",v:c.degerleme+"/"+c.universe,cls:c.degerleme/c.universe<0.5?"bad":c.degerleme<c.universe?"warn":"good"},
+      {n:3,t:"Analiz",s:"Piotroski, Beneish, EPV, rDCF",v:c.analiz+"/"+c.universe,cls:c.analiz>=c.universe?"good":"warn"},
+      {n:4,t:"Teknik",s:"MA200/MA50, dipten %, RSI, etiket",v:c.teknik+"/"+c.universe,cls:c.teknik>=c.universe?"good":"warn"},
+      {n:5,t:"Skor",s:"Sektör içi yüzdelik + filtreler",v:c.kisa+" seçim",cls:c.kisa?"good":"bad"},
+      {n:6,t:"Rapor",s:"rapor.html + yayın",v:"GitHub Pages",cls:"good"}
+    ];
+  }
+  function pipeHTML(list,mini){
+    return list.map(function(s){return '<div class="step '+s.cls+'"><div class="n">'+s.n+'</div><div class="t"><b>'+esc(s.t)+'</b><small>'+esc(s.s)+'</small></div><div class="v">'+esc(s.v)+'</div></div>';}).join("");
+  }
+  function renderPipeline(){ $("pipeMini").innerHTML=pipeHTML(pipeline().slice(0,4),true); $("pipeFull").innerHTML=pipeHTML(pipeline(),false); }
+
+  function fileRow(name,rows,cls,note){return '<tr><td>'+esc(name)+'</td><td class="num">'+num(rows,0)+'</td><td><span class="badge '+(cls==="bad"?"b-GEC":cls==="warn"?"b-BEKLE":"b-AL")+'">'+(cls==="bad"?"kritik":cls==="warn"?"eksik":"ok")+'</span></td><td class="muted">'+esc(note||"—")+'</td></tr>';}
+  function renderFiles(){
+    var c=S.coverage;
+    $("files").innerHTML=[
+      fileRow("izleme_listesi.csv",c.universe,"good","evren"),
+      fileRow("degerleme.csv",c.degerleme,c.degerleme/c.universe<0.5?"bad":"warn","F/K kapsamı"),
+      fileRow("analiz.csv",c.analiz,c.analiz>=c.universe?"good":"warn","Piotroski/Beneish"),
+      fileRow("teknik.csv",c.teknik,c.teknik>=c.universe?"good":"warn","MA/RSI"),
+      fileRow("kisa_liste.csv",c.kisa,c.kisa?"good":"bad","seçim"),
+      fileRow("canli.json",S.canli?S.canli.adet:0,"good","fiyat")
+    ].join("");
+  }
+
+  function renderTable(){
+    var q=S.q.toLowerCase(), et=S.et, sec=S.sector;
+    var arr=S.rows.filter(function(r){
+      if(et==="ucuz"){ if(!r.cheap) return false; }
+      else if(et && r.etiket!==et) return false;
+      if(sec && r.sektor!==sec) return false;
+      if(q){ var h=(r.ticker+" "+(r.ad||"")+" "+(r.sektor||"")).toLowerCase(); if(h.indexOf(q)<0) return false; }
+      return true;
+    });
+    arr.sort(function(a,b){
+      if(S.sort==="rsi") return (a.rsi==null?999:a.rsi)-(b.rsi==null?999:b.rsi);
+      if(S.sort==="dipten") return (b.dipten||0)-(a.dipten||0);
+      if(S.sort==="piotroski") return (b.piotroski||0)-(a.piotroski||0);
+      if(S.sort==="roic") return (b.roic||0)-(a.roic||0);
+      if(S.sort==="fk") return (a.fkNum==null?999:a.fkNum)-(b.fkNum==null?999:b.fkNum);
+      return b.score-a.score;
+    });
+    S.filtered=arr;
+    var total=arr.length, start=S.page*S.per, slice=arr.slice(start,start+S.per);
+    $("rows").innerHTML=slice.map(function(r){
+      return '<tr data-t="'+esc(r.ticker)+'"><td><b>'+esc(r.ticker)+'</b></td><td>'+esc(r.ad||"—")+'</td><td class="dim">'+esc(r.sektor||"—")+'</td>'+
+        '<td class="num">'+num(r.fiyat,2)+'</td><td class="num">'+num(r.rsi,0)+'</td><td class="num">'+num(r.dipten,1)+'</td>'+
+        '<td><span class="badge b-'+esc(r.etiket||"BEKLE")+'">'+esc(r.etiket||"—")+'</span></td>'+
+        '<td class="num">'+num(r.piotroski,0)+'</td><td class="num">'+(r.roic==null?"—":pct(r.roic*100,1))+'</td>'+
+        '<td class="num">'+num(r.fkNum,0)+'</td><td class="dim">'+esc(r.beneish||"—")+'</td><td>'+(r.cheap?'<span class="good">✓</span>':'<span class="muted">—</span>')+'</td></tr>';
+    }).join("") || '<tr><td colspan="12" class="empty">Filtreye uygun hisse yok.</td></tr>';
+    var end=Math.min(start+S.per,total);
+    $("count").textContent=total?((start+1)+"–"+end+" / "+total):"0 kayıt";
+    $("prev").disabled=S.page<=0; $("next").disabled=end>=total;
+    document.querySelectorAll("#rows tr[data-t]").forEach(function(tr){tr.onclick=function(){openDetail(tr.dataset.t);};});
+  }
+
+  function openDetail(t){
+    var r=S.rows.filter(function(x){return x.ticker===t;})[0]; if(!r) return;
+    var rows=[
+      ["Fiyat",num(r.fiyat,2)],["RSI",num(r.rsi,0)],["Dipten",num(r.dipten,1)+"%"],["Zirveden",num(r.zirveden,1)+"%"],
+      ["Etiket",r.etiket||"—"],["Şart sayısı",num(r.sart,0)],["Piotroski",num(r.piotroski,0)],["Beneish",r.beneish||"—"],
+      ["ROIC",r.roic==null?"—":pct(r.roic*100,1)],["ROIC istikrar",r.roicStab==null?"—":num(r.roicStab,2)],
+      ["Net borç/FAVÖK",num(r.borc,2)],["FCF pozitif yıl",num(r.fcfPoz,0)],["Seyreltme",num(r.seyreltme,2)],["CFO/NI",num(r.cfoNi,2)],
+      ["F/K şimdi",num(r.peSimdi,1)],["F/K yüzdelik",num(r.fkNum,0)],["Ucuz",r.cheap?"evet":"hayır"],
+      ["EPV iskonto",r.epv==null?"—":pct(r.epv*100,1)],["rDCF g",r.rdcf==null?"—":pct(r.rdcf*100,1)],["Piyasa değeri",money(r.piyasa)]
+    ];
+    $("drawer").innerHTML='<div class="drawer-card"><button class="btn sm" id="closeDrawer" style="margin-bottom:14px">← Kapat</button>'+
+      '<h2>'+esc(r.ticker)+'</h2><div class="sub">'+esc(r.ad||"")+' · '+esc(r.sektor||"")+'</div>'+
+      '<div style="margin-bottom:14px"><span class="badge b-'+esc(r.etiket||"BEKLE")+'">'+esc(r.etiket||"—")+'</span> '+
+      (r.cheap?'<span class="badge b-AL">ucuz</span>':'')+'</div>'+
+      rows.map(function(x){return '<div class="kv"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></div>';}).join("")+
+      '</div>';
+    $("drawer").classList.remove("hidden");
+    $("closeDrawer").onclick=function(){ $("drawer").classList.add("hidden"); };
+  }
+
+  function renderKisa(){
+    $("kisaNot").textContent=(S.kisa.length?S.kisa.length+" hisse":"0 hisse");
+    if(!S.kisa.length){
+      $("kisaBody").innerHTML='<div class="alert crit"><span class="ico">⛔</span><div><b>Kısa liste boş</b>'+
+        'Sebep: değerleme katmanında `pe_yuzdelik`/`ucuz` neredeyse tamamen boş. '+
+        'AL + ucuz filtresi hiçbir hisseyi geçirmiyor.</div></div>'+
+        '<div class="empty">Düzeltme: <code>degerleme.py</code> çıktısını ve <code>teknik.py</code>’deki NaN davranışını kontrol edin.</div>';
+      return;
+    }
+    $("kisaBody").innerHTML='<div class="table-wrap"><table><thead><tr><th>#</th><th>Ticker</th><th>Şirket</th><th>Sektör</th><th class="num">Skor</th><th class="num">ROIC</th><th class="num">Piotroski</th><th>Beneish</th></tr></thead><tbody>'+
+      S.kisa.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td><b>'+esc(r.ticker)+'</b></td><td>'+esc(r.ad||"")+'</td><td class="dim">'+esc(r.sektor||"")+'</td><td class="num">'+num(r.skor,1)+'</td><td class="num">'+num(r.roic_ort,3)+'</td><td class="num">'+num(r.piotroski,0)+'</td><td>'+esc(r.beneish_durum||"")+'</td></tr>';}).join("")+'</tbody></table></div>';
+  }
+
+  function countMatches(text,re){ if(!text) return 0; var m=text.match(re); return m?m.length:0; }
+  function renderContent(){
+    var sm=countMatches(S.data.sitemap,/<loc>/g), pc=countMatches(S.data.podcast,/<item>/g);
+    var c=S.coverage;
+    $("contentKpis").innerHTML=[
+      {l:"Sitemap URL",v:sm,f:"sitemap.xml",cls:""},
+      {l:"Podcast bölümü",v:pc,f:"podcast.xml",cls:""},
+      {l:"Evren",v:c.universe,f:"hisse",cls:""},
+      {l:"Kısa liste",v:c.kisa,f:"seçim",cls:c.kisa?"good":"bad"}
+    ].map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
+    $("sitemapN").textContent=sm; $("podcastN").textContent=pc;
+    $("indexNow").textContent="uzunvade2026indexnow.txt";
+    var pages=[["Ana rapor","rapor.html"],["BIST","bist.html"],["ETF","etf.html"],["Temettü","temettu.html"],["Hafta","hafta.html"],["Takvim","takvim.html"],["Metodoloji","metodoloji.html"],["Podcast","podcast.html"]];
+    $("pages").innerHTML=pages.map(function(p){return '<tr><td>'+p[0]+'</td><td><span class="badge b-AL">yayında</span></td><td><a href="'+p[1]+'" target="_blank" rel="noopener">aç ↗</a></td></tr>';}).join("");
+  }
+
+  async function stats(){
+    if(S.stats) return S.stats;
+    try{
+      var r=await fetch(String(A.SUPABASE_URL).replace(/\/$/,"")+"/rest/v1/rpc/admin_istatistik",{
+        method:"POST",headers:{apikey:A.SUPABASE_KEY,Authorization:"Bearer "+S.token,"Content-Type":"application/json"},body:"{}"
+      });
+      if(!r.ok) return null;
+      S.stats=await r.json(); return S.stats;
+    }catch(e){return null;}
+  }
+  async function renderMembers(){
+    if(!A.SUPABASE_URL){ $("memberKpis").innerHTML='<div class="card span12 empty">Supabase yapılandırması yok.</div>'; return; }
+    var st=await stats();
+    if(!st){ $("memberKpis").innerHTML='<div class="card span12 empty">admin_istatistik RPC erişilemedi.</div>'; return; }
+    var cards=[
+      {l:"Toplam üye",v:num(st.toplam,0),f:"kayıtlı",cls:""},
+      {l:"Son 7 gün",v:num(st.son7,0),f:"yeni kayıt",cls:""},
+      {l:"Ücretli",v:num(st.ucretli,0),f:"aktif abonelik",cls:st.ucretli?"good":""},
+      {l:"MRR",v:(Number(st.mrr)||0).toLocaleString("tr-TR")+" ₺",f:"aylık",cls:""}
+    ];
+    $("memberKpis").innerHTML=cards.map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
+    var son=(st.son_uyeler||[]).map(function(u){return '<tr><td>'+esc(u.e||"—")+'</td><td class="dim">'+date(u.t)+'</td><td>'+(u.d?'<span class="good">✓</span>':'<span class="muted">—</span>')+'</td></tr>';}).join("");
+    $("members").innerHTML=son||'<tr><td colspan="3" class="empty">Kayıt yok.</td></tr>';
+  }
+
+  function csvIndir(ad, cols, rows){
+    var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';};
+    var txt=[cols.join(";")].concat(rows.map(function(r){return cols.map(function(c){return q(r[c]);}).join(";");})).join("\r\n");
+    var blob=new Blob(["\ufeff"+txt],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=ad; document.body.appendChild(a); a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400); toast("CSV indirildi");
+  }
+
+  function renderBekleme(){
+    var q=S.beklemeQ.toLowerCase();
+    var arr=(S.bekleme||[]).filter(function(r){ if(!q) return true; return JSON.stringify(r).toLowerCase().indexOf(q)>=0; });
+    $("beklemeRows").innerHTML=arr.length?arr.map(function(r){
+      var mail=r.email||r.eposta||r["e-posta"]||"—";
+      return '<tr><td>'+esc(mail)+'</td><td class="dim">'+esc(r.kaynak||r.source||"—")+'</td><td class="dim">'+date(r.created_at)+'</td></tr>';
+    }).join(""):'<tr><td colspan="3" class="empty">Bekleme kaydı yok.</td></tr>';
+    $("beklemeCsv").onclick=function(){ csvIndir("uzunvade-bekleme.csv",["email","kaynak","created_at"],arr.map(function(r){return {email:r.email||r.eposta||"",kaynak:r.kaynak||"",created_at:r.created_at||""};})); };
+  }
+
+  function renderGelir(){
+    var ab=S.abonelikler||[];
+    var aktif=ab.filter(function(x){return x.durum==="aktif";});
+    var deneme=ab.filter(function(x){return x.durum==="deneme";});
+    var mrr=aktif.reduce(function(s,x){return s+(Number(x.tutar_tl)||0);},0);
+    var cards=[
+      {l:"Aktif abonelik",v:num(aktif.length,0),f:"abonelikler",cls:aktif.length?"good":""},
+      {l:"Deneme",v:num(deneme.length,0),f:"deneme",cls:""},
+      {l:"MRR",v:mrr.toLocaleString("tr-TR")+" ₺",f:"aktif toplam",cls:mrr?"good":""},
+      {l:"ARR",v:(mrr*12).toLocaleString("tr-TR")+" ₺",f:"MRR × 12",cls:""}
+    ];
+    $("gelirKpis").innerHTML=cards.map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
+    $("abonelikNot").textContent=ab.length+" kayıt";
+    $("abonelikRows").innerHTML=ab.length?ab.map(function(r){
+      return '<tr><td>'+esc(r.plan||"—")+'</td><td>'+esc(r.durum||"—")+'</td><td class="num">'+num(r.tutar_tl,2)+' ₺</td><td class="dim">'+(r.baslangic||"—")+'</td><td class="dim">'+(r.bitis||"—")+'</td><td class="dim">'+esc(r.kaynak||"—")+'</td></tr>';
+    }).join(""):'<tr><td colspan="6" class="empty">Abonelik kaydı yok. Ödeme sağlayıcısı bağlı değil.</td></tr>';
+    $("abonelikCsv").onclick=function(){ csvIndir("uzunvade-abonelikler.csv",["plan","durum","tutar_tl","baslangic","bitis","kaynak"],ab); };
+  }
+
+  function renderOlaylar(){
+    var hepsi=S.olaylar||[];
+    var q=S.olayQ.toLowerCase();
+    var arr=hepsi.filter(function(r){ if(!q) return true; return JSON.stringify(r).toLowerCase().indexOf(q)>=0; });
+    var son7=hepsi.filter(function(r){ var t=new Date(r.created_at).getTime(); return !isNaN(t)&&Date.now()-t<7*86400000; });
+    var sayfalar={}; hepsi.forEach(function(r){ if(r.sayfa) sayfalar[r.sayfa]=(sayfalar[r.sayfa]||0)+1; });
+    var top=Object.keys(sayfalar).sort(function(a,b){return sayfalar[b]-sayfalar[a];}).slice(0,8);
+    var cards=[
+      {l:"Toplam olay",v:num(hepsi.length,0),f:"örneklem",cls:""},
+      {l:"Son 7 gün",v:num(son7.length,0),f:"olay",cls:""},
+      {l:"Farklı sayfa",v:num(Object.keys(sayfalar).length,0),f:"sayfa",cls:""},
+      {l:"Üye olayı",v:num(hepsi.filter(function(r){return r.uye;}).length,0),f:"girişli",cls:""}
+    ];
+    $("olayKpis").innerHTML=cards.map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
+    $("olayTop").innerHTML=top.length?top.map(function(s){return '<div class="kv"><b>'+esc(s)+'</b><span>'+sayfalar[s]+'</span></div>';}).join(""):'<div class="empty">Veri yok.</div>';
+    $("olayNot").textContent=arr.length+" / "+hepsi.length;
+    $("olayRows").innerHTML=arr.length?arr.slice(0,200).map(function(r){
+      return '<tr><td class="dim">'+date(r.created_at)+'</td><td>'+esc(r.ad||"—")+'</td><td class="dim">'+esc(r.sayfa||"—")+'</td><td>'+(r.uye?'<span class="good">✓</span>':'<span class="muted">—</span>')+'</td></tr>';
+    }).join(""):'<tr><td colspan="4" class="empty">Olay yok.</td></tr>';
+    $("olayCsv").onclick=function(){ csvIndir("uzunvade-olaylar.csv",["created_at","ad","sayfa","uye"],hepsi); };
+  }
+
+  /* ---------- events ---------- */
+  $("nav").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]"); if(!b) return; location.hash=b.dataset.tab; showTab(b.dataset.tab);});
+  window.addEventListener("hashchange",function(){showTab(currentTab());});
+  $("refresh").onclick=async function(){ S.stats=null; await loadAll(); toast("Yenilendi"); };
+  $("logout").onclick=function(){ localStorage.removeItem("ht_oturum"); location.href="index.html"; };
+  $("q").addEventListener("input",function(e){S.q=e.target.value;S.page=0;renderTable();});
+  $("sector").addEventListener("change",function(e){S.sector=e.target.value;S.page=0;renderTable();});
+  $("sort").addEventListener("change",function(e){S.sort=e.target.value;S.page=0;renderTable();});
+  $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip"); if(!b) return;
+    document.querySelectorAll("#chips .chip").forEach(function(x){x.classList.remove("active");}); b.classList.add("active");
+    S.et=b.dataset.et; S.page=0; renderTable();});
+  $("prev").onclick=function(){ if(S.page>0){S.page--;renderTable();} };
+  $("next").onclick=function(){ if((S.page+1)*S.per<S.filtered.length){S.page++;renderTable();} };
+  $("csv").onclick=function(){
+    var cols=["ticker","ad","sektor","fiyat","rsi","dipten","etiket","piotroski","roic","fkNum","beneish","cheap"];
+    var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';};
+    var txt=[cols.join(";")].concat(S.filtered.map(function(r){return cols.map(function(c){return q(r[c]);}).join(";");})).join("\r\n");
+    var blob=new Blob(["\ufeff"+txt],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="uzunvade_hisseler.csv";document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400); toast("CSV indirildi");
+  };
+  $("drawer").addEventListener("click",function(e){if(e.target===$("drawer")) $("drawer").classList.add("hidden");});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape") $("drawer").classList.add("hidden");});
+
+  function fillSectors(){
+    var set={}; (S.data.izleme||[]).forEach(function(r){if(r.sektor)set[r.sektor]=1;});
+    var sel=$("sector"); if(!sel) return;
+    Object.keys(set).sort().forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;sel.appendChild(o);});
+  }
+
+  $("beklemeQ").addEventListener("input",function(e){S.beklemeQ=e.target.value;renderBekleme();});
+  $("olayQ").addEventListener("input",function(e){S.olayQ=e.target.value;renderOlaylar();});
+
+  boot();
+})();
+</script>
+</body>
+</html>
