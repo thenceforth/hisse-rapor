@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-firsatlar.html
+Disallow: /admin-performans.html
+Disallow: /hesap.html
+Disallow: /giris.html
+
+Sitemap: https://uzunvade.net/sitemap.xml
+
