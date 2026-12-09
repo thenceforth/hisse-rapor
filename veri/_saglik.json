@@ -1,1 +1,1 @@
-{"guncelleme":"2026-12-09T09:30:03","site":200,"tazelik":{"_endeks.json":123.3,"_liste.json":123.4,"haberler.json":123.5,"_hafta.json":15.3},"yedek_saat":0.1,"kilitler":{"piyasa.lock":0.1,"arkaplan.lock":0.1},"sorunlar":["_endeks.json 123 saat eski (limit 14)","_liste.json 123 saat eski (limit 26)","haberler.json 124 saat eski (limit 26)"],"durum":"sorunlu"}
+{"guncelleme":"2026-12-10T09:30:02","site":200,"tazelik":{"_endeks.json":0.7,"_liste.json":0.7,"haberler.json":1.0,"_hafta.json":0.7},"yedek_saat":1.4,"kilitler":{},"sorunlar":[],"durum":"iyi"}
