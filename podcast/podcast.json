@@ -1,6 +1,28 @@
 {
- "guncelleme": "2026-12-10T08:49:04",
+ "guncelleme": "2026-12-11T09:55:34",
  "bolumler": [
+  {
+   "slug": "20261211-haftalik",
+   "tur": "haftalik",
+   "baslik": "Haftalık değerlendirme · 11 Aralık",
+   "tarih": "2026-12-11T09:55:34",
+   "dosya": "20261211-haftalik.mp3",
+   "boyut": 920880,
+   "sure_dk": 2.6,
+   "kelime": 369,
+   "aciklama": "Merhaba, 11 Aralık 2026, cuma haftalık değerlendirmesine hoş geldiniz. Bu bölümde haftanın piyasa özetini, takip listesindeki değişimleri, tez kırılma uyarılarını ve haber akışını konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 2,91 geriledi, Nasdaq 100 yüzde 3,25 geriledi, DAX y"
+  },
+  {
+   "slug": "20261211-gunluk",
+   "tur": "gunluk",
+   "baslik": "Günlük piyasa bülteni · 11 Aralık",
+   "tarih": "2026-12-11T09:55:09",
+   "dosya": "20261211-gunluk.mp3",
+   "boyut": 962928,
+   "sure_dk": 2.7,
+   "kelime": 388,
+   "aciklama": "Merhaba, 11 Aralık 2026, cuma tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 2,91 geriledi, Nasdaq 100 yüzde 3,25 geriledi, DAX yüzd"
+  },
   {
    "slug": "20261210-gunluk",
    "tur": "gunluk",
@@ -198,28 +220,6 @@
    "sure_dk": 3.7,
    "kelime": 532,
    "aciklama": "Merhaba, 26 Kasım 2026, perşembe haftalık değerlendirmesine hoş geldiniz. Bu bölümde haftanın piyasa özetini, takip listesindeki değişimleri, tez kırılma uyarılarını ve haftanın haberlerini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 0,25 geriledi, Nasdaq 100 yüzde 0,64 geril"
-  },
-  {
-   "slug": "20261126-gunluk",
-   "tur": "gunluk",
-   "baslik": "Günlük piyasa bülteni · 26 Kasım",
-   "tarih": "2026-11-26T08:35:42",
-   "dosya": "20261126-gunluk.mp3",
-   "boyut": 1213632,
-   "sure_dk": 3.4,
-   "kelime": 490,
-   "aciklama": "Merhaba, 26 Kasım 2026, perşembe tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 0,25 geriledi, Nasdaq 100 yüzde 0,64 geriledi, DAX y"
-  },
-  {
-   "slug": "20261125-aylik",
-   "tur": "aylik",
-   "baslik": "Aylık derin bölüm · 25 Kasım",
-   "tarih": "2026-11-25T12:01:34",
-   "dosya": "20261125-aylik.mp3",
-   "boyut": 1733184,
-   "sure_dk": 4.8,
-   "kelime": 681,
-   "aciklama": "Merhaba, 25 Kasım 2026, çarşamba aylık derin bölümümüze hoş geldiniz. Bu bölümde ayın bilançosunu çıkarıyoruz: piyasa nereden nereye geldi, sinyaller ne kadar işe yaradı ve bu ay hangi dersi öğrendik.  Haftalık özetle başlayalım. 25 Kasım 2026, çarşamba haftalık değerlendirmesine"
   }
  ]
 }
