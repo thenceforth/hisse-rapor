@@ -1034,6 +1034,13 @@ html body{margin:0 !important;padding-top:0 !important;padding-left:0 !important
   .uv-sayfa-bas .uv-guven{display:none}
 }
 
+/* tarihsel degerleme olcegi: acik temada isaretci gorunur olsun */
+html:not(.tema-koyu) .olcek .imlec{
+  background:#0e1726 !important;width:5px !important;height:24px !important;top:-6px !important;
+  border:2px solid #ffffff !important;border-radius:3px !important;
+  box-shadow:0 1px 4px rgba(16,24,40,.45) !important;
+}
+
 /* yazdırma */
 @media print{
   .uv-nav,.site-alt,#ht-nav,#ht-yazi,#ht-yenile-rozet,.uv-yukari,.uv-tema{display:none !important}
