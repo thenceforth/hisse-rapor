@@ -1,6 +1,17 @@
 {
- "guncelleme": "2026-12-15T13:31:03",
+ "guncelleme": "2026-12-16T10:04:58",
  "bolumler": [
+  {
+   "slug": "20261216-gunluk",
+   "tur": "gunluk",
+   "baslik": "Günlük piyasa bülteni · 16 Aralık",
+   "tarih": "2026-12-16T10:04:58",
+   "dosya": "20261216-gunluk.mp3",
+   "boyut": 967968,
+   "sure_dk": 2.7,
+   "kelime": 387,
+   "aciklama": "Merhaba, 16 Aralık 2026, çarşamba tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 1,15 geriledi, Nasdaq 100 yüzde 1,37 geriledi, DAX "
+  },
   {
    "slug": "20261215-gunluk",
    "tur": "gunluk",
@@ -209,17 +220,6 @@
    "sure_dk": 2.7,
    "kelime": 384,
    "aciklama": "Merhaba, 30 Kasım 2026, pazartesi tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 1,60 yükseldi, Nasdaq 100 yüzde 2,61 yükseldi, DAX "
-  },
-  {
-   "slug": "20261129-gunluk",
-   "tur": "gunluk",
-   "baslik": "Günlük piyasa bülteni · 29 Kasım",
-   "tarih": "2026-11-29T09:24:57",
-   "dosya": "20261129-gunluk.mp3",
-   "boyut": 959904,
-   "sure_dk": 2.7,
-   "kelime": 383,
-   "aciklama": "Merhaba, 29 Kasım 2026, pazar tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 1,60 yükseldi, Nasdaq 100 yüzde 2,61 yükseldi, DAX yüzd"
   }
  ]
 }
