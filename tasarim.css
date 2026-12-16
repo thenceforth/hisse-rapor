@@ -1041,6 +1041,17 @@ html:not(.tema-koyu) .olcek .imlec{
   box-shadow:0 1px 4px rgba(16,24,40,.45) !important;
 }
 
+/* giris uygunlugu skor cubuklari */
+.uv-skor{display:flex;align-items:center;gap:12px}
+.uv-skor-ray{flex:0 0 160px;height:8px;border-radius:99px;background:var(--uv-line);overflow:hidden}
+.uv-skor-dolgu{height:100%;border-radius:99px;background:var(--sk)}
+.uv-skor-say{min-width:30px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sk)}
+.uv-skor.iyi{--sk:#0d7a54}.uv-skor.orta{--sk:#a5670a}.uv-skor.zayif{--sk:#c0352e}
+html.tema-koyu .uv-skor.iyi{--sk:#34c08e}html.tema-koyu .uv-skor.orta{--sk:#e3aa3d}html.tema-koyu .uv-skor.zayif{--sk:#f07070}
+@media (max-width:640px){.uv-skor-ray{flex-basis:110px}}
+.uv-deg-ust{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--uv-muted);margin-bottom:8px}
+.uv-deg-ust b{color:var(--uv-text)}
+
 /* yazdırma */
 @media print{
   .uv-nav,.site-alt,#ht-nav,#ht-yazi,#ht-yenile-rozet,.uv-yukari,.uv-tema{display:none !important}

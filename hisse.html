@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#080d18">
 <link rel="apple-touch-icon" href="ikon-192.png">
-  <link rel="stylesheet" href="tasarim.css?v=20">
+  <link rel="stylesheet" href="tasarim.css?v=21">
 </head>
 <body>
 
@@ -239,7 +239,7 @@ const fmt = (v, b=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).
     'ROIC (5 yıl ortalama)': 'Yatırılan sermayenin getirisi: NOPAT / (özkaynak + borç). %15 üzeri kaliteli sayılır.',
     'ROIC istikrarı (std/ort)': 'ROIC oynaklığı: standart sapma / ortalama. 0.35 altı istikrarlı, üzeri dalgalı kârlılık.',
     'FCF − SBC marjı': 'Serbest nakit akışından hisse bazlı ödemeler (SBC) düşüldükten sonra ciroya oranı. Teknoloji şirketlerinde SBC gerçek bir maliyettir; bu satır olmadan nakit akışı olduğundan iyi görünür.',
-    'Büyüme açığı': 'Fiyatın ima ettiği büyüme eksi gerçekleşen 5 yıllık ciro büyümesi (puan). Pozitif = piyasa geçmişten daha fazlasını fiyatlıyor (pahalı); negatif = geçmişin altında fiyatlıyor.',
+    'Büyüme açığı': 'Fiyatın ima ettiği büyüme eksi gerçekleşen 3-4 yıllık ciro büyümesi (puan). Pozitif = piyasa geçmişten daha fazlasını fiyatlıyor (pahalı); negatif = geçmişin altında fiyatlıyor.',
     'ROIC değişimi': 'Son yılın ROIC’i ile 3 yıl öncekinin farkı (puan). Pozitif = kârlılık güçleniyor; kapi eşiği hep aynı kalsa da yön önemli.',
     'Nakit/Kâr değişimi': 'CFO/NI oranının 3 yıl öncesine göre değişimi. Pozitif = kârın nakde dönüşümü iyileşiyor.',
     'Net Borç / FAVÖK': 'Net borcun FAVÖK’e oranı. 1.5 altı sağlıklı, negatif değer net nakit demek.',
@@ -813,12 +813,11 @@ function girisCiz(d){
     const m = p.match(/^(.*?)\s+(\d+(?:\.\d+)?)$/);
     if (!m) return '';
     const ad = m[1], v = parseFloat(m[2]);
-    const c = v >= 70 ? '#10b981' : v >= 45 ? '#eab308' : '#ef4444';
+    const sinif = v >= 70 ? 'iyi' : v >= 40 ? 'orta' : 'zayif';
     return `<tr><td class="pk" style="width:170px">${ad}</td>
       <td class="pv" style="text-align:left;font-weight:400">
-        <div style="display:flex;align-items:center;gap:10px">
-          <div class="mb" style="width:120px"><div style="width:${Math.max(2,v)}%;background:${c}"></div></div>
-          <span style="color:${c};font-weight:700;min-width:32px">${v.toFixed(0)}</span></div></td></tr>`;
+        <div class="uv-skor ${sinif}"><div class="uv-skor-ray"><div class="uv-skor-dolgu" style="width:${Math.max(2,Math.min(100,v))}%"></div></div>
+          <span class="uv-skor-say">${v.toFixed(0)}</span></div></td></tr>`;
   }).join('');
 
   const sat = (a, b) => `<div class="kut"><div class="k">${a}</div><div class="v">${b}</div></div>`;
@@ -835,9 +834,9 @@ function girisCiz(d){
     <div class="cubuk"><div style="width:${Math.max(2,Math.min(100,sk))}%;background:linear-gradient(90deg,${renk},${renk}88)"></div></div>
     <table class="pine">${parcalar}</table>
     <div class="izgara" style="margin-top:12px">
-      ${sat('FCF verimi', z.fcf_verim!=null ? '%'+Number(z.fcf_verim).toFixed(1) : '—')}
+      ${sat('FCF verimi', z.fcf_verim!=null ? '%'+Number(z.fcf_verim).toFixed(1)+(z.kaynak==='ttm'?' · son 12 ay':z.kaynak==='ttm_kontrol'?' · son 12 ay (kontrol)':z.kaynak==='yillik'?' · yıllık':'') : '—')}
       ${sat('EV/EBIT', z.ev_ebit!=null ? Number(z.ev_ebit).toFixed(1) : '—')}
-      ${sat('WMA250 uzaklığı', z.wma250_mesafe!=null ? (z.wma250_mesafe>0?'+':'')+Number(z.wma250_mesafe).toFixed(1)+'%' : '—')}
+      ${sat('250 hf. ort. uzaklığı', z.wma250_mesafe!=null ? (z.wma250_mesafe>0?'+':'')+Number(z.wma250_mesafe).toFixed(1)+'%' : '—')}
       ${sat('Temettü verimi', z.temettu!=null ? Number(z.temettu).toFixed(2)+'%' : '—')}
       ${sat('SBC / ciro', z.sbc_ciro!=null ? Number(z.sbc_ciro).toFixed(1)+'%' : '—')}
       ${sat('Sonraki bilanço', z.sonraki_bilanco
@@ -898,20 +897,27 @@ function derinCiz(d){
 
   // --- tarihsel degerleme ---
   let degHtml = '';
-  if (m.pe_yuzdelik!=null){
-    const y = Math.max(0, Math.min(100, m.pe_yuzdelik));
+  const bistDeg = m.bist_deger === true;
+  const anaYuz = (m.pe_yuzdelik!=null) ? m.pe_yuzdelik : (bistDeg ? m.pddd_yuzdelik : null);
+  if (anaYuz!=null){
+    const y = Math.max(0, Math.min(100, anaYuz));
+    const olcu = (m.pe_yuzdelik!=null) ? 'F/K' : 'PD/DD';
     const etiket = y<=20 ? 'tarihine göre çok ucuz' : y<=40 ? 'ucuz bölgede' : y<=60 ? 'normal aralıkta'
                   : y<=80 ? 'pahalı bölgede' : 'tarihine göre çok pahalı';
+    const pencere = bistDeg ? 'Nisan 2024’ten beri (TMS 29 dönemi)' : '5 yıllık aralıkta';
+    const kartlar = bistDeg
+      ? riskKart('F/K', m.fk_simdi!=null ? okr(m.fk_simdi,1) : '—', m.banka ? 'bankada PD/DD esas alınır' : (m.fk_simdi==null ? 'son yıl zarar' : (m.pe_yuzdelik!=null ? 'yüzdelik %'+okr(m.pe_yuzdelik,0) : 'geçmiş yetersiz')))
+        + riskKart('PD/DD', m.pddd_simdi!=null ? okr(m.pddd_simdi,2) : '—', m.pddd_yuzdelik!=null ? 'yüzdelik %'+okr(m.pddd_yuzdelik,0) : '—')
+        + riskKart('Raporlama', m.mali_para || 'TRY', m.banka ? 'banka: yalnız PD/DD' : 'fiyat aynı birime çevrildi')
+      : riskKart('F/K yüzdeliği', '%'+okr(y,0), pencere)
+        + riskKart('EPV iskontosu', m.epv!=null?'%'+okr(m.epv*100,0):'—', 'büyümesiz değere göre')
+        + riskKart('İma edilen büyüme', m.ima_buyume!=null?'%'+okr(m.ima_buyume*100):'—', 'fiyatın varsaydığı');
     degHtml = `
     <div class="panel"><h2>Tarihsel değerleme</h2>
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:#8497b3">
-        <span>ucuz</span><span>F/K yüzdeliği: <b style="color:#e6edf7">%${okr(y,0)}</b> — ${etiket}</span><span>pahalı</span></div>
+      <div class="uv-deg-ust"><span>ucuz</span><span>${olcu} yüzdeliği: <b>%${okr(y,0)}</b> — ${etiket}</span><span>pahalı</span></div>
       <div class="olcek"><div class="imlec" style="left:calc(${y}% - 2px)"></div></div>
-      <div class="izgara" style="margin-top:12px">
-        ${riskKart('F/K yüzdeliği', '%'+okr(y,0), '5 yıllık aralıkta')}
-        ${riskKart('EPV iskontosu', m.epv!=null?'%'+okr(m.epv*100,0):'—', 'büyümesiz değere göre')}
-        ${riskKart('İma edilen büyüme', m.ima_buyume!=null?'%'+okr(m.ima_buyume*100):'—', 'fiyatın varsaydığı')}
-      </div>
+      <div class="izgara" style="margin-top:12px">${kartlar}</div>
+      ${bistDeg ? '<div class="aciklama" style="margin-top:10px">Türkiye’de yüksek enflasyon ve TMS 29 (enflasyon muhasebesi) nedeniyle karşılaştırma yalnızca Nisan 2024’ten beri yapılır. Yeniden değerlenen özkaynak her yıl büyüdüğü için PD/DD yüzdeliği düşük çıkma eğilimindedir; F/K’yı ana ölçü alın.</div>' : ''}
     </div>`;
   }
 
