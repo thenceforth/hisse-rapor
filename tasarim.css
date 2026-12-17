@@ -1052,6 +1052,32 @@ html.tema-koyu .uv-skor.iyi{--sk:#34c08e}html.tema-koyu .uv-skor.orta{--sk:#e3aa
 .uv-deg-ust{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--uv-muted);margin-bottom:8px}
 .uv-deg-ust b{color:var(--uv-text)}
 
+/* site ince ayar v22 */
+.uv-kisi{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;vertical-align:-3px;margin-right:6px}
+/* yuzen kontroller: tek tip, kucuk, tabloyu kapatmayan */
+#ht-yenile-rozet{display:none!important}
+#ht-yazi,.uv-yukari{width:36px!important;height:36px!important;border-radius:50%!important;display:grid!important;place-items:center!important;
+  background:var(--uv-surface)!important;border:1px solid var(--uv-line)!important;color:var(--uv-muted)!important;
+  box-shadow:0 2px 8px rgba(14,23,38,.10)!important;font:600 12px/1 Inter,system-ui,sans-serif!important;padding:0!important;cursor:pointer}
+#ht-yazi:hover,.uv-yukari:hover{color:var(--uv-text)!important;border-color:var(--uv-muted)!important}
+/* guven satiri: dugme gibi degil, sade bilgi satiri */
+.uv-guven{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 18px!important}
+.uv-guven>span,.uv-guven>a{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;
+  font-size:13px!important;font-weight:500!important;color:var(--uv-muted)!important;display:inline-flex;align-items:center;gap:7px}
+.uv-guven>a{color:var(--uv-accent)!important}
+.uv-guven>a:hover{text-decoration:underline}
+/* menu oku: metin karakteri yerine ince chevron */
+.uv-alt-ok{font-size:0!important;width:10px;height:10px;display:inline-block;margin-left:5px;vertical-align:1px;background:currentColor;opacity:.7;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.uv-sayfa-bas{flex-wrap:wrap!important}
+.uv-guven{flex-basis:100%;justify-content:flex-start!important;margin-top:14px!important}
+/* arac cubugu: tum kontroller ayni yukseklik, arama esnek */
+.uv-arac{gap:8px!important;align-items:center}
+.uv-arac>.fbtn,.uv-arac>.ara{height:36px!important}
+.uv-arac>.ara{flex:1 1 220px!important;min-width:180px!important}
+.uv-arac>.fbtn{padding:0 12px!important}
+
 /* yazdırma */
 @media print{
   .uv-nav,.site-alt,#ht-nav,#ht-yazi,#ht-yenile-rozet,.uv-yukari,.uv-tema{display:none !important}

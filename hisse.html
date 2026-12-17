@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#080d18">
 <link rel="apple-touch-icon" href="ikon-192.png">
-  <link rel="stylesheet" href="tasarim.css?v=21">
+  <link rel="stylesheet" href="tasarim.css?v=23">
 </head>
 <body>
 
@@ -236,7 +236,7 @@ const fmt = (v, b=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).
     'Zirveden': 'Fiyatın son 52 haftanın en yükseğinden yüzde kaç aşağıda olduğu (negatif değer).',
     '52 hafta yüksek': 'Son 252 işlem gününün en yüksek fiyatı.',
     '52 hafta düşük': 'Son 252 işlem gününün en düşük fiyatı.',
-    'ROIC (5 yıl ortalama)': 'Yatırılan sermayenin getirisi: NOPAT / (özkaynak + borç). %15 üzeri kaliteli sayılır.',
+    'ROIC (mevcut yılların ortalaması)': 'Yatırılan sermayenin getirisi: NOPAT / (özkaynak + borç). %15 üzeri kaliteli sayılır.',
     'ROIC istikrarı (std/ort)': 'ROIC oynaklığı: standart sapma / ortalama. 0.35 altı istikrarlı, üzeri dalgalı kârlılık.',
     'FCF − SBC marjı': 'Serbest nakit akışından hisse bazlı ödemeler (SBC) düşüldükten sonra ciroya oranı. Teknoloji şirketlerinde SBC gerçek bir maliyettir; bu satır olmadan nakit akışı olduğundan iyi görünür.',
     'Büyüme açığı': 'Fiyatın ima ettiği büyüme eksi gerçekleşen 3-4 yıllık ciro büyümesi (puan). Pozitif = piyasa geçmişten daha fazlasını fiyatlıyor (pahalı); negatif = geçmişin altında fiyatlıyor.',
@@ -244,7 +244,7 @@ const fmt = (v, b=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).
     'Nakit/Kâr değişimi': 'CFO/NI oranının 3 yıl öncesine göre değişimi. Pozitif = kârın nakde dönüşümü iyileşiyor.',
     'Net Borç / FAVÖK': 'Net borcun FAVÖK’e oranı. 1.5 altı sağlıklı, negatif değer net nakit demek.',
     'Nakit / Kâr (CFO/NI)': 'Faaliyet nakit akışı / net kâr. 1.0 üzeri kârın nakde dönüştüğünü gösterir; düşükse muhasebe riski.',
-    'FCF pozitif yıl': 'Son 5 yılda serbest nakit akışının pozitif olduğu yıl sayısı.',
+    'FCF pozitif yıl': 'Son yıllarda serbest nakit akışının pozitif olduğu yıl sayısı.',
     'Seyreltme (yıllık)': 'Hisse sayısındaki yıllık değişim. Pozitif = sulandırma, negatif = geri alım.',
     'Piyasa değeri': 'Şirketin borsadaki toplam değeri.',
     'F/K (güncel)': 'Fiyat / son 12 aylık hisse başı kâr. Düşük = kâra göre ucuz; sektöre göre kıyaslanmalı.',
@@ -465,7 +465,7 @@ function ciz(d){
       <tr><td>${bl('Nakit/Kâr değişimi')}</td><td>${(d.zengin&&d.zengin.cfo_ni_delta!=null)?`<span style="color:${d.zengin.cfo_ni_delta>0?'#10b981':'#ef4444'}">${d.zengin.cfo_ni_delta>0?'+':''}${fmt(d.zengin.cfo_ni_delta,2)}</span>`:'—'}</td></tr>
       <tr><td>${bl('Net Borç / FAVÖK')}</td><td>${fmt(m.net_borc_favok)}</td></tr>
       <tr><td>${bl('Nakit / Kâr (CFO/NI)')}</td><td>${fmt(m.cfo_ni)}</td></tr>
-      <tr><td>${bl('FCF pozitif yıl')}</td><td>${m.fcf_yil!=null?Math.round(m.fcf_yil)+'/5':'—'}</td></tr>
+      <tr><td>${bl('FCF pozitif yıl')}</td><td>${m.fcf_yil!=null?Math.round(m.fcf_yil)+'/'+(m.fcf_yil_toplam||5)+' yıl pozitif':'—'}</td></tr>
       <tr><td>${bl('Seyreltme (yıllık)')}</td><td>${m.seyreltme!=null?fmt(m.seyreltme*100,2)+'%':'—'}</td></tr>
       <tr><td>${bl('Piyasa değeri')}</td><td>${m.piyasa_degeri!=null?(m.piyasa_degeri>=1e12?fmt(m.piyasa_degeri/1e12,2)+' trilyon $':fmt(m.piyasa_degeri/1e9,0)+' mlr $'):'—'}</td></tr>
       <tr><td>${bl('F/K (güncel)')}</td><td>${(d.bilgi&&d.bilgi.fk_guncel!=null)?fmt(d.bilgi.fk_guncel,1):'—'}</td></tr>

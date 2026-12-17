@@ -12,6 +12,7 @@ MEDP,33.7,69.0,False,48,ttm,33.7,ttm
 AUTO.L,15.8,26.0,True,42,turetilmis,,yillik
 ADP,26.7,38.0,True,42,ttm,26.7,ttm
 TPL,30.6,19.0,True,48,ttm,30.6,ttm
+LII,15.2,4.0,True,48,ttm,15.2,ttm
 ASML.AS,35.1,31.0,True,48,ttm,35.1,ttm
 SCT.L,24.3,26.0,True,38,turetilmis,,yillik
 KLAC,34.9,57.0,False,42,ttm,34.9,ttm
@@ -34,6 +35,7 @@ ADBE,10.8,2.0,True,49,ttm,10.8,ttm
 EVD.DE,23.5,35.0,True,48,ttm,23.5,ttm
 ODFL,28.9,23.0,True,48,ttm,28.9,ttm
 ULTA,21.9,85.0,False,47,ttm,21.9,ttm
+ANET,54.3,85.0,False,48,ttm,54.3,ttm
 BKE,9.2,34.0,True,47,ttm,9.2,ttm
 MSFT,22.0,5.0,True,42,ttm,22.0,ttm
 FAST,41.5,77.0,False,48,ttm,41.5,ttm
@@ -49,12 +51,14 @@ MCK,25.4,82.0,False,45,ttm,25.4,ttm
 FIX,24.9,38.0,True,48,ttm,24.9,ttm
 IT,15.8,15.0,True,48,ttm,15.8,ttm
 PAYC,20.9,29.0,True,48,ttm,20.9,ttm
+CHKP,19.6,50.0,True,48,ttm,19.6,ttm
 GOOGL,13.9,2.0,True,48,ttm,13.9,ttm
 EME,18.6,29.0,True,48,ttm,18.6,ttm
 KNEBV.HE,31.0,83.0,False,48,ttm,31.0,ttm
 EVO.ST,13.6,50.0,True,48,ttm,13.6,ttm
 EMSN.SW,39.3,89.0,False,45,turetilmis,,yillik
 POWL,26.1,74.0,False,39,ttm,26.1,ttm
+BEAN.SW,52.0,49.0,True,45,turetilmis,,yillik
 IDT,22.2,93.0,False,41,ttm,22.2,ttm
 LOPE,11.2,2.0,True,48,ttm,11.2,ttm
 NXT.L,19.6,70.0,False,44,turetilmis,,yillik
@@ -89,9 +93,10 @@ FTDR,21.0,81.0,False,48,ttm,21.0,ttm
 VLTO,27.8,55.0,False,38,ttm,27.8,ttm
 GGG,21.3,4.0,True,48,ttm,21.3,ttm
 ROP.SW,24.0,69.0,False,45,turetilmis,,yillik
+JKHY,19.9,10.0,True,42,ttm,19.9,ttm
 CDNS,61.1,8.0,True,48,ttm,61.1,ttm
 TT,27.1,25.0,True,48,ttm,27.1,ttm
-JKHY,19.9,10.0,True,42,ttm,19.9,ttm
+KBX.DE,25.0,46.0,True,48,ttm,25.0,ttm
 AWI,22.8,52.0,False,48,ttm,22.8,ttm
 ATCO-A.ST,33.8,69.0,False,45,turetilmis,,yillik
 EOG,10.1,33.0,True,48,ttm,10.1,ttm
@@ -99,6 +104,7 @@ TER,32.3,38.0,True,48,ttm,32.3,ttm
 ACLN.SW,31.1,38.0,True,45,turetilmis,,yillik
 MYCR.ST,29.0,67.0,False,48,ttm,29.0,ttm
 BESI.AS,36.9,17.0,True,48,ttm,36.9,ttm
+MNST,39.6,65.0,False,48,ttm,39.6,ttm
 GIC,18.1,67.0,False,48,ttm,18.1,ttm
 IRMD,45.3,77.0,False,48,ttm,45.3,ttm
 HRMY,11.6,27.0,True,48,ttm,11.6,ttm
@@ -116,6 +122,7 @@ PG,25.5,57.0,False,42,ttm,25.5,ttm
 ALSN,17.2,90.0,False,48,ttm,17.2,ttm
 IMO,12.1,62.0,False,48,ttm,12.1,ttm
 CSCO,32.2,92.0,False,53,ttm,32.2,ttm
+BMI,35.3,23.0,True,48,ttm,35.3,ttm
 ABNB,33.5,88.0,False,48,ttm,33.5,ttm
 PLAB,6.8,2.0,True,50,ttm,6.8,ttm
 DFIN,14.7,15.0,True,48,ttm,14.7,ttm
@@ -137,7 +144,6 @@ TXRH,28.0,50.0,True,48,ttm,28.0,ttm
 WST,41.7,46.0,True,48,ttm,41.7,ttm
 PCTY,32.5,20.0,True,54,ttm,32.5,ttm
 RYA.IR,15.1,93.0,False,45,ttm,15.1,ttm
-XOM,14.8,60.0,False,48,ttm,14.8,ttm
 ROR.L,35.6,100.0,False,45,turetilmis,,yillik
 KOG.OL,48.3,92.0,False,48,ttm,48.3,ttm
 ADDT-B.ST,38.3,24.0,True,45,ttm,38.3,ttm
@@ -152,6 +158,7 @@ CPRT,20.5,17.0,True,41,ttm,20.5,ttm
 RDY,40.9,100.0,False,45,ttm,40.9,ttm
 WFRD,13.6,35.0,True,48,ttm,13.6,ttm
 CSL,21.6,96.0,False,48,ttm,21.6,ttm
+GNTX,10.1,2.0,True,48,ttm,10.1,ttm
 WTS,25.7,56.0,False,48,ttm,25.7,ttm
 SNA,17.1,65.0,False,48,ttm,17.1,ttm
 FCX,20.0,12.0,True,48,ttm,20.0,ttm
@@ -172,6 +179,7 @@ CBT,15.7,77.0,False,39,ttm,15.7,ttm
 REY.MI,23.0,56.0,False,48,ttm,23.0,ttm
 MCRI,15.9,19.0,True,48,ttm,15.9,ttm
 KYIV,7.7,4.0,True,24,ttm,7.7,ttm
+XOM,14.8,60.0,False,48,ttm,14.8,ttm
 NKE,16.1,2.0,True,43,ttm,16.1,ttm
 ANDR.VI,16.4,88.0,False,48,ttm,16.4,ttm
 SSD,19.3,21.0,True,48,ttm,19.3,ttm
@@ -184,3 +192,4 @@ CTSH,10.0,4.0,True,48,ttm,10.0,ttm
 PUIG.MC,20.8,97.0,False,31,karma,,yillik
 VC,20.0,79.0,False,48,ttm,20.0,ttm
 EPAC,18.8,2.0,True,52,ttm,18.8,ttm
+FPE3.DE,15.3,6.0,True,48,ttm,15.3,ttm

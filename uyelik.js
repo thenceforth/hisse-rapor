@@ -288,16 +288,16 @@ window.HT_UYELIK_AYAR = {
     if (!AKTIF) {
       kap.innerHTML = '<a href="giris.html" title="' +
         (window.HT_ANAHTAR_HATASI ? "Üyelik yapılandırma hatası" : "Üyelik kurulumu bekliyor") +
-        '">👤 Giriş</a>';
+        '"><svg class="uv-kisi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg>Giriş</a>';
       return;
     }
     HT.oturum().then(function (s) {
       if (s && s.email) {
         hosgeldin(s.email);
-        kap.innerHTML = '<a href="hesap.html" title="Hesabım">👤 ' +
+        kap.innerHTML = '<a href="hesap.html" title="Hesabım"><svg class="uv-kisi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg>' +
           s.email.replace(/</g, "&lt;") + '</a>';
       } else {
-        kap.innerHTML = '<a href="giris.html">👤 Giriş</a>';
+        kap.innerHTML = '<a href="giris.html"><svg class="uv-kisi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg>Giriş</a>';
       }
     });
   });
