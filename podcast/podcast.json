@@ -1,6 +1,28 @@
 {
- "guncelleme": "2026-12-17T00:16:07",
+ "guncelleme": "2026-12-18T09:19:32",
  "bolumler": [
+  {
+   "slug": "20261218-haftalik",
+   "tur": "haftalik",
+   "baslik": "Haftalık değerlendirme · 18 Aralık",
+   "tarih": "2026-12-18T09:19:32",
+   "dosya": "20261218-haftalik.mp3",
+   "boyut": 1021104,
+   "sure_dk": 2.8,
+   "kelime": 392,
+   "aciklama": "Merhaba, 18 Aralık 2026, cuma haftalık değerlendirmesine hoş geldiniz. Bu bölümde haftanın piyasa özetini, takip listesindeki değişimleri, tez kırılma uyarılarını ve haber akışını konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 3,19 yükseldi, Nasdaq 100 yüzde 4,39 yükseldi, DAX y"
+  },
+  {
+   "slug": "20261218-gunluk",
+   "tur": "gunluk",
+   "baslik": "Günlük piyasa bülteni · 18 Aralık",
+   "tarih": "2026-12-18T09:19:00",
+   "dosya": "20261218-gunluk.mp3",
+   "boyut": 983808,
+   "sure_dk": 2.7,
+   "kelime": 385,
+   "aciklama": "Merhaba, 18 Aralık 2026, cuma tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 3,19 yükseldi, Nasdaq 100 yüzde 4,39 yükseldi, DAX yüzd"
+  },
   {
    "slug": "20261217-gunluk",
    "tur": "gunluk",
@@ -198,28 +220,6 @@
    "sure_dk": 2.7,
    "kelime": 384,
    "aciklama": "Merhaba, 2 Aralık 2026, çarşamba tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 0,81 yükseldi, Nasdaq 100 yüzde 1,69 yükseldi, DAX y"
-  },
-  {
-   "slug": "20261201-gunluk",
-   "tur": "gunluk",
-   "baslik": "Günlük piyasa bülteni · 1 Aralık",
-   "tarih": "2026-12-01T09:17:14",
-   "dosya": "20261201-gunluk.mp3",
-   "boyut": 980064,
-   "sure_dk": 2.7,
-   "kelime": 391,
-   "aciklama": "Merhaba, 1 Aralık 2026, salı tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 0,65 yükseldi, Nasdaq 100 yüzde 1,27 yükseldi, DAX yüzde"
-  },
-  {
-   "slug": "20261130-aylik",
-   "tur": "aylik",
-   "baslik": "Aylık derin bölüm · 30 Kasım",
-   "tarih": "2026-11-30T08:29:21",
-   "dosya": "20261130-aylik.mp3",
-   "boyut": 831600,
-   "sure_dk": 2.3,
-   "kelime": 348,
-   "aciklama": "Merhaba, 30 Kasım 2026, pazartesi aylık derin bölümümüze hoş geldiniz. Bu bölümde ayın piyasa tablosunu, listenin aylık değişimini, tez kırılma uyarılarını, ölçüm durumumuzu ve ayın dersini konuşacağız.  Ayın piyasa tablosu: S&P 500 son bir ayda yüzde 5,8 geriledi, Nasdaq 100 son"
   }
  ]
 }
