@@ -1,530 +1,430 @@
-ticker,pe_simdi,pe_yuzdelik,ucuz,nokta,eps_kaynak,pe_ttm,eps_tur,anlamsiz,deger_not
-A,35.9,98.0,False,51,ttm,35.9,ttm,False,
-AAPL,35.9,80.0,False,40,ttm,35.9,ttm,False,
-ABBN.SW,28.7,81.0,False,48,ttm,28.7,ttm,False,
-ABNB,33.5,94.0,False,49,ttm,33.5,ttm,False,
-ACLN.SW,32.4,38.0,True,45,turetilmis,,yillik,False,
-ACN,15.7,22.0,True,41,ttm,15.7,ttm,False,
-ACP.WA,15.1,73.0,False,48,ttm,15.1,ttm,False,
-ADBE,10.8,2.0,True,50,ttm,10.8,ttm,False,
-ADDT-B.ST,39.7,29.0,True,45,ttm,39.7,ttm,False,
-ADMA,15.3,23.0,True,35,ttm,15.3,ttm,False,
-ADP,26.7,40.0,True,43,ttm,26.7,ttm,False,
-ADSK,27.6,2.0,True,48,ttm,27.6,ttm,False,
-ADYEN.AS,24.0,2.0,True,45,turetilmis,,yillik,False,
-AEFES.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-AEM,13.5,14.0,True,49,ttm,13.5,ttm,False,
-AFRM,,,,0,fiyat gecmisi kisa,,yok,False,
-AIR.PA,25.3,27.0,True,48,ttm,25.3,ttm,False,
-AIT,24.5,67.0,False,43,ttm,24.5,ttm,False,
-AKBNK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-AKSA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-AKSEN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ALAB,78.6,14.0,True,21,ttm,78.6,ttm,False,
-ALFA.ST,26.7,24.0,True,45,turetilmis,,yillik,False,
-ALLE,22.1,84.0,False,49,ttm,22.1,ttm,False,
-ALNY,8.4,11.0,True,19,ttm,8.4,ttm,False,
-ALSN,17.2,88.0,False,49,ttm,17.2,ttm,False,
-ALV,13.0,41.0,True,49,ttm,13.0,ttm,False,
-AMAT,34.6,77.0,False,48,karma,,yillik,False,
-AME,32.5,73.0,False,49,ttm,32.5,ttm,False,
-AMS.MC,19.2,23.0,True,48,ttm,19.2,ttm,False,
-ANDR.VI,17.0,94.0,False,48,ttm,17.0,ttm,False,
-ANET,54.3,88.0,False,49,ttm,54.3,ttm,False,
-ANGX,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-ANT,,,,0,fiyat gecmisi kisa,,yok,False,
-AOS,16.7,12.0,True,49,ttm,16.7,ttm,False,
-APO,,,,0,fiyat gecmisi kisa,,yok,False,
-APP,29.6,18.0,True,44,ttm,29.6,ttm,False,
-APPF,41.9,22.0,True,37,ttm,41.9,ttm,False,
-ARCLK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ARGX.BR,,,,0,fiyat gecmisi kisa,,yok,False,
-ARXS,,,,0,fiyat gecmisi kisa,,yok,False,
-ASELS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ASM.AS,32.0,17.0,True,48,ttm,32.0,ttm,False,
-ASML.AS,37.6,42.0,True,48,ttm,37.6,ttm,False,
-ASND,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-ASO,9.1,77.0,False,48,ttm,9.1,ttm,False,
-ASUZU.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ATCO-A.ST,35.1,84.0,False,45,turetilmis,,yillik,False,
-ATEN,59.6,98.0,False,49,ttm,59.6,ttm,False,
-AUPH,6.4,12.0,True,25,ttm,6.4,ttm,False,
-AUTO.L,15.8,26.0,True,42,turetilmis,,yillik,False,
-AVGO,45.0,37.0,True,51,ttm,45.0,ttm,False,
-AWI,22.8,57.0,False,49,ttm,22.8,ttm,False,
-AYGAZ.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-AYI,17.2,20.0,True,41,ttm,17.2,ttm,False,
-BAGFS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-BBY,15.4,67.0,False,48,ttm,15.4,ttm,False,
-BCRX,65.2,92.0,False,12,ttm,65.2,ttm,False,
-BEAN.SW,55.6,64.0,False,45,turetilmis,,yillik,False,
-BELA.AT,11.4,38.0,True,45,turetilmis,,yillik,False,
-BERA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-BESI.AS,,,,0,fiyat gecmisi kisa,,yok,False,
-BIMAS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-BIPC,,,,0,fiyat gecmisi kisa,,yok,False,
-BJ,20.4,50.0,True,48,ttm,20.4,ttm,False,
-BKE,9.2,33.0,True,48,ttm,9.2,ttm,False,
-BKNG,15.2,2.0,True,49,ttm,15.2,ttm,False,
-BMI,35.3,20.0,True,49,ttm,35.3,ttm,False,
-BPT.L,,,,0,fiyat gecmisi kisa,,yok,False,
-BR,20.5,23.0,True,43,ttm,20.5,ttm,False,
-BRC,17.9,55.0,False,42,ttm,17.9,ttm,False,
-BRISA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-BRSAN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-BRYAT.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-BVI.PA,24.3,67.0,False,45,turetilmis,,yillik,False,
-BWXT,31.4,35.0,True,49,ttm,31.4,ttm,False,
-BYD,10.4,80.0,False,49,ttm,10.4,ttm,False,
-BZ,9.1,8.0,True,49,ttm,9.1,ttm,False,
-CAH,33.6,74.0,False,43,ttm,33.6,ttm,False,
-CAI,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-CALM,52.7,95.0,False,44,ttm,52.7,ttm,False,
-CARG,15.4,14.0,True,49,ttm,15.4,ttm,False,
-CAT,21.1,67.0,False,49,ttm,21.1,ttm,False,
-CBT,15.7,75.0,False,40,ttm,15.7,ttm,False,
-CCC.L,33.0,93.0,False,45,turetilmis,,yillik,False,
-CCOLA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-CDNS,61.1,8.0,True,49,ttm,61.1,ttm,False,
-CELH,37.3,7.0,True,42,ttm,37.3,ttm,False,
-CF,7.2,20.0,True,49,ttm,7.2,ttm,False,
-CHE,26.1,33.0,True,49,ttm,26.1,ttm,False,
-CHKP,19.6,49.0,True,49,ttm,19.6,ttm,False,
-CHRW,24.8,43.0,True,49,ttm,24.8,ttm,False,
-CIMSA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-CL,36.5,92.0,False,49,ttm,36.5,ttm,False,
-CLEBI.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-CMG,32.6,22.0,True,49,ttm,32.6,ttm,False,
-CNQ,8.9,20.0,True,49,ttm,8.9,ttm,False,
-COKE,24.2,94.0,False,49,ttm,24.2,ttm,False,
-COP,12.7,37.0,True,49,ttm,12.7,ttm,False,
-COR,19.5,6.0,True,49,karma,,yillik,False,
-CORT,52.0,65.0,False,49,ttm,52.0,ttm,False,
-COST,48.7,39.0,True,41,ttm,48.7,ttm,False,
-CPRT,20.5,19.0,True,42,ttm,20.5,ttm,False,
-CRUS,13.0,4.0,True,46,ttm,13.0,ttm,False,
-CRWD,4118.0,,,20,ttm,4118.0,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-CSCO,31.6,91.0,False,54,ttm,31.6,ttm,False,
-CSL,21.6,96.0,False,49,ttm,21.6,ttm,False,
-CSQR,,,,0,fiyat gecmisi kisa,,yok,False,
-CSTL,46.2,75.0,False,12,turetilmis,,yillik,False,
-CTAS,42.3,52.0,False,44,ttm,42.3,ttm,False,
-CTSH,10.0,4.0,True,49,ttm,10.0,ttm,False,
-CURB,,,,0,fiyat gecmisi kisa,,yok,False,
-CVC.AS,,,,0,fiyat gecmisi kisa,,yok,False,
-CVCO,26.2,96.0,False,46,ttm,26.2,ttm,False,
-CWK.L,17.0,10.0,True,42,turetilmis,,yillik,False,
-DASH,68.1,4.0,True,27,ttm,68.1,ttm,False,
-DAVE,,,,0,fiyat gecmisi kisa,,yok,False,
-DCI,21.9,57.0,False,54,ttm,21.9,ttm,False,
-DDOG,256.7,,,42,ttm,256.7,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-DDS,10.4,52.0,False,48,ttm,10.4,ttm,False,
-DECK,9.3,2.0,True,46,ttm,9.3,ttm,False,
-DEVA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-DFIN,14.7,16.0,True,49,ttm,14.7,ttm,False,
-DKNG,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-DOAS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-DOCS,36.4,46.0,True,46,ttm,36.4,ttm,False,
-DOHOL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-DOX,10.1,4.0,True,52,ttm,10.1,ttm,False,
-DRI,21.9,80.0,False,44,ttm,21.9,ttm,False,
-DT,88.6,65.0,False,46,ttm,88.6,ttm,False,
-DUOL,53.1,44.0,True,39,ttm,53.1,ttm,False,
-DXCM,29.3,8.0,True,49,ttm,29.3,ttm,False,
-ECILC.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ECZYT.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-EDEN.PA,11.2,24.0,True,45,turetilmis,,yillik,False,
-EDV.L,,,,0,fiyat gecmisi kisa,,yok,False,
-EGEEN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-EHC,19.1,24.0,True,49,ttm,19.1,ttm,False,
-EKGYO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ELF,74.5,37.0,True,46,ttm,74.5,ttm,False,
-ELISA.HE,17.2,12.0,True,48,ttm,17.2,ttm,False,
-EME,18.6,37.0,True,49,ttm,18.6,ttm,False,
-EMSN.SW,39.2,89.0,False,45,turetilmis,,yillik,False,
-ENI.MI,,,,0,fiyat gecmisi kisa,,yok,False,
-ENJSA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ENKAI.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ENVA,,,,0,fiyat gecmisi kisa,,yok,False,
-EOG,10.1,33.0,True,49,ttm,10.1,ttm,False,
-EPAC,18.8,4.0,True,53,ttm,18.8,ttm,False,
-EPI-A.ST,30.3,77.0,False,48,ttm,30.3,ttm,False,
-EQNR.OL,7.4,31.0,True,48,ttm,7.4,ttm,False,
-ERBOS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-EREGL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ETN,30.0,31.0,True,49,ttm,30.0,ttm,False,
-EUREN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-EVD.DE,23.6,35.0,True,48,ttm,23.6,ttm,False,
-EVO.ST,13.7,50.0,True,48,ttm,13.7,ttm,False,
-EXEL,18.7,55.0,False,49,ttm,18.7,ttm,False,
-EXLS,24.6,18.0,True,49,ttm,24.6,ttm,False,
-EXP,13.5,15.0,True,46,ttm,13.5,ttm,False,
-EXPD,24.5,88.0,False,49,ttm,24.5,ttm,False,
-EXPN.L,23.6,12.0,True,42,turetilmis,,yillik,False,
-EXPO,38.3,47.0,True,49,ttm,38.3,ttm,False,
-FAST,41.5,82.0,False,49,ttm,41.5,ttm,False,
-FCX,20.0,14.0,True,49,ttm,20.0,ttm,False,
-FDS,20.0,32.0,True,41,ttm,20.0,ttm,False,
-FELE,21.8,8.0,True,49,ttm,21.8,ttm,False,
-FERG,19.4,46.0,True,54,ttm,19.4,ttm,False,
-FFIV,34.4,98.0,False,40,ttm,34.4,ttm,False,
-FIG,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-FIX,24.9,45.0,True,49,ttm,24.9,ttm,False,
-FIZZ,18.4,24.0,True,45,ttm,18.4,ttm,False,
-FLYW,35.3,7.0,True,27,ttm,35.3,ttm,False,
-FPE3.DE,15.4,6.0,True,48,ttm,15.4,ttm,False,
-FPH,,,,0,fiyat gecmisi kisa,,yok,False,
-FRES.L,,,,0,fiyat gecmisi kisa,,yok,False,
-FROTO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-FSLR,8.1,2.0,True,48,ttm,8.1,ttm,False,
-FSS,24.1,16.0,True,49,ttm,24.1,ttm,False,
-FTDR,21.0,82.0,False,49,ttm,21.0,ttm,False,
-FTNT,56.0,86.0,False,49,ttm,56.0,ttm,False,
-G,11.8,41.0,True,49,ttm,11.8,ttm,False,
-G1A.DE,25.8,98.0,False,48,ttm,25.8,ttm,False,
-GALP.LS,12.8,77.0,False,48,ttm,12.8,ttm,False,
-GARAN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-GAW.L,23.1,5.0,True,40,turetilmis,,yillik,False,
-GD,20.8,45.0,True,49,ttm,20.8,ttm,False,
-GEBN.SW,31.4,69.0,False,45,turetilmis,,yillik,False,
-GESAN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-GGG,21.3,4.0,True,49,ttm,21.3,ttm,False,
-GIB,13.4,28.0,True,40,ttm,13.4,ttm,False,
-GIC,18.1,65.0,False,49,ttm,18.1,ttm,False,
-GLBE,41.2,17.0,True,18,ttm,41.2,ttm,False,
-GMAB.CO,44.3,96.0,False,48,ttm,44.3,ttm,False,
-GNTX,10.1,2.0,True,49,ttm,10.1,ttm,False,
-GOLTS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-GOODY.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-GOOGL,13.9,2.0,True,49,ttm,13.9,ttm,False,
-GRG.L,18.5,51.0,False,45,turetilmis,,yillik,False,
-GRND,52.5,83.0,False,18,ttm,52.5,ttm,False,
-GSK.L,17.4,79.0,False,48,ttm,17.4,ttm,False,
-GSL,3.7,90.0,False,49,ttm,3.7,ttm,False,
-GTLB,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-GTT.PA,17.9,29.0,True,45,turetilmis,,yillik,False,
-GUBRF.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-GWW,30.2,84.0,False,49,ttm,30.2,ttm,False,
-HALKB.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-HALO,23.6,78.0,False,49,ttm,23.6,ttm,False,
-HD,22.9,40.0,True,48,ttm,22.9,ttm,False,
-HEKTS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-HILS.L,29.4,98.0,False,45,turetilmis,,yillik,False,
-HIMS,196.3,,,26,ttm,196.3,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-HL,27.9,21.0,True,28,ttm,27.9,ttm,False,
-HLMA.L,36.5,36.0,True,42,turetilmis,,yillik,False,
-HMY,5.3,8.0,True,40,turetilmis,,yillik,False,
-HNGE,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-HONA,,,,0,fiyat gecmisi kisa,,yok,False,
-HRB,8.4,26.0,True,43,ttm,8.4,ttm,False,
-HRMY,11.6,27.0,True,49,ttm,11.6,ttm,False,
-HTO.AT,16.0,98.0,False,45,turetilmis,,yillik,False,
-HUBB,24.5,27.0,True,49,ttm,24.5,ttm,False,
-HUBS,37.2,4.0,True,25,ttm,37.2,ttm,False,
-HURN,27.6,80.0,False,49,ttm,27.6,ttm,False,
-HWDN.L,15.9,38.0,True,45,turetilmis,,yillik,False,
-HWKN,34.4,72.0,False,46,ttm,34.4,ttm,False,
-HWM,45.5,61.0,False,49,ttm,45.5,ttm,False,
-IBP,23.7,55.0,False,49,ttm,23.7,ttm,False,
-IDCC,21.7,81.0,False,48,ttm,21.7,ttm,False,
-IDT,22.2,93.0,False,42,ttm,22.2,ttm,False,
-IDXX,46.6,49.0,True,49,ttm,46.6,ttm,False,
-IFCN.SW,49.4,87.0,False,45,turetilmis,,yillik,False,
-IMI.L,24.0,82.0,False,45,turetilmis,,yillik,False,
-IMO,12.1,63.0,False,49,ttm,12.1,ttm,False,
-INDT.ST,34.5,60.0,False,48,ttm,34.5,ttm,False,
-INF.L,,,,0,fiyat gecmisi kisa,,yok,False,
-INSW,4.4,22.0,True,49,ttm,4.4,ttm,False,
-INTU,15.0,2.0,True,42,ttm,15.0,ttm,False,
-IOT,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-IPN.PA,32.4,93.0,False,45,turetilmis,,yillik,False,
-IRMD,45.3,78.0,False,49,ttm,45.3,ttm,False,
-ISCTR.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ISDMR.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ISFIN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ISGYO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ISMEN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-IT,15.8,12.0,True,49,ttm,15.8,ttm,False,
-ITRK.L,26.4,80.0,False,45,turetilmis,,yillik,False,
-ITRN,15.6,86.0,False,49,ttm,15.6,ttm,False,
-ITW,23.6,53.0,False,49,ttm,23.6,ttm,False,
-ITX.MC,29.0,96.0,False,47,ttm,29.0,ttm,False,
-JBL,28.8,61.0,False,41,ttm,28.8,ttm,False,
-JCAP,,,,0,fiyat gecmisi kisa,,yok,False,
-JKHY,19.9,7.0,True,43,ttm,19.9,ttm,False,
-JNJ,37.9,96.0,False,49,ttm,37.9,ttm,False,
-JOE,,,,0,fiyat gecmisi kisa,,yok,False,
-KAI,27.0,24.0,True,49,ttm,27.0,ttm,False,
-KARO,29.7,87.0,False,47,ttm,29.7,ttm,False,
-KARSN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KARTN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KAYSE.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KBX.DE,,,,0,fiyat gecmisi kisa,,yok,False,
-KCHOL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KEYS,63.4,90.0,False,48,karma,,yillik,False,
-KGC,6.7,2.0,True,41,ttm,6.7,ttm,False,
-KGS,26.4,5.0,True,43,ttm,26.4,ttm,False,
-KLAC,34.9,60.0,False,43,ttm,34.9,ttm,False,
-KMB,19.1,2.0,True,49,ttm,19.1,ttm,False,
-KMPUR.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KNEBV.HE,31.0,83.0,False,48,ttm,31.0,ttm,False,
-KNIN.SW,26.1,90.0,False,48,ttm,26.1,ttm,False,
-KNSA,74.6,74.0,False,35,ttm,74.6,ttm,False,
-KOG.OL,47.0,92.0,False,48,ttm,47.0,ttm,False,
-KONTR.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KONYA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KORDS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KRDMD.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-KSPI,0.0,44.0,True,36,ttm,0.0,ttm,False,
-KTY.WA,15.9,69.0,False,48,ttm,15.9,ttm,False,
-KYIV,7.7,4.0,True,25,ttm,7.7,ttm,False,
-LAGR-B.ST,37.0,40.0,True,45,ttm,37.0,ttm,False,
-LAUR,11.6,29.0,True,49,ttm,11.6,ttm,False,
-LECO,23.7,57.0,False,49,ttm,23.7,ttm,False,
-LIFCO-B.ST,34.7,21.0,True,48,ttm,34.7,ttm,False,
-LIFE,,,,0,fiyat gecmisi kisa,,yok,False,
-LII,15.2,2.0,True,49,ttm,15.2,ttm,False,
-LLY,43.0,27.0,True,49,ttm,43.0,ttm,False,
-LNG,20.3,92.0,False,49,ttm,20.3,ttm,False,
-LOAR,121.1,,,33,ttm,121.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-LOGN.SW,16.6,9.0,True,45,ttm,16.6,ttm,False,
-LOGO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-LOPE,11.2,2.0,True,49,ttm,11.2,ttm,False,
-LRCX,27.4,53.0,False,43,ttm,27.4,ttm,False,
-LRN,10.1,19.0,True,43,ttm,10.1,ttm,False,
-LSTR,30.4,59.0,False,49,ttm,30.4,ttm,False,
-LULU,7.5,2.0,True,48,ttm,7.5,ttm,False,
-LVS,13.8,2.0,True,49,ttm,13.8,ttm,False,
-MA,33.1,24.0,True,49,ttm,33.1,ttm,False,
-MANH,63.8,47.0,True,49,ttm,63.8,ttm,False,
-MAS,16.1,39.0,True,49,ttm,16.1,ttm,False,
-MATX,13.2,86.0,False,49,ttm,13.2,ttm,False,
-MAVI.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-MC.PA,16.7,2.0,True,45,turetilmis,,yillik,False,
-MCK,25.4,89.0,False,46,ttm,25.4,ttm,False,
-MCO,27.8,4.0,True,49,ttm,27.8,ttm,False,
-MCRI,15.9,20.0,True,49,ttm,15.9,ttm,False,
-MDB,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-MDLN,,,,0,EPS 1 donem (en az 2),,yok,False,
-MEDP,33.7,76.0,False,49,ttm,33.7,ttm,False,
-MELI,38.0,2.0,True,49,ttm,38.0,ttm,False,
-META,23.0,35.0,True,49,ttm,23.0,ttm,False,
-METSO.HE,26.0,67.0,False,48,ttm,26.0,ttm,False,
-MGROS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-MGY,13.2,82.0,False,49,ttm,13.2,ttm,False,
-MLI,12.8,43.0,True,49,ttm,12.8,ttm,False,
-MNDY,18.7,3.0,True,36,ttm,18.7,ttm,False,
-MNST,39.6,63.0,False,49,ttm,39.6,ttm,False,
-MNTN,7.6,17.0,True,12,ttm,7.6,ttm,False,
-MO,15.4,90.0,False,49,ttm,15.4,ttm,False,
-MOH.AT,4.8,48.0,True,48,ttm,4.8,ttm,False,
-MONC.MI,15.2,2.0,True,45,turetilmis,,yillik,False,
-MONY.L,14.9,60.0,False,45,turetilmis,,yillik,False,
-MPARK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-MSA,24.2,35.0,True,49,ttm,24.2,ttm,False,
-MSFT,22.0,5.0,True,43,ttm,22.0,ttm,False,
-MSI,43.1,86.0,False,49,ttm,43.1,ttm,False,
-MSM,28.4,83.0,False,41,ttm,28.4,ttm,False,
-MTD,35.4,78.0,False,49,ttm,35.4,ttm,False,
-MTO.L,,,,0,fiyat gecmisi kisa,,yok,False,
-MTSI,56.5,9.0,True,34,ttm,56.5,ttm,False,
-MU,10.7,20.0,True,30,ttm,10.7,ttm,False,
-MWA,15.1,2.0,True,52,ttm,15.1,ttm,False,
-MYCR.ST,31.1,77.0,False,48,ttm,31.1,ttm,False,
-MZTI,16.9,14.0,True,43,ttm,16.9,ttm,False,
-NBIX,23.1,10.0,True,49,ttm,23.1,ttm,False,
-NEM.DE,25.7,2.0,True,48,ttm,25.7,ttm,False,
-NET,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-NETAS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-NEU,14.0,59.0,False,49,ttm,14.0,ttm,False,
-NKE,16.1,2.0,True,44,ttm,16.1,ttm,False,
-NOC,17.1,24.0,True,49,ttm,17.1,ttm,False,
-NOVO-B.CO,11.0,12.0,True,48,ttm,11.0,ttm,False,
-NOW,54.5,2.0,True,49,ttm,54.5,ttm,False,
-NP,,,,0,fiyat gecmisi kisa,,yok,False,
-NSSC,24.1,14.0,True,43,ttm,24.1,ttm,False,
-NTAP,24.6,84.0,False,45,ttm,24.6,ttm,False,
-NTHOL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-NVDA,15.4,2.0,True,48,ttm,15.4,ttm,False,
-NXT.L,19.6,68.0,False,44,turetilmis,,yillik,False,
-NYT,29.2,29.0,True,49,ttm,29.2,ttm,False,
-ODAS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ODD,37.0,74.0,False,42,ttm,37.0,ttm,False,
-ODFL,28.9,20.0,True,49,ttm,28.9,ttm,False,
-OGC,5.5,2.0,True,49,ttm,5.5,ttm,False,
-OMDA,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-ONON,18.9,2.0,True,49,ttm,18.9,ttm,False,
-OR,24.9,21.0,True,28,ttm,24.9,ttm,False,
-OR.PA,39.2,82.0,False,45,turetilmis,,yillik,False,
-ORLY,25.5,37.0,True,49,ttm,25.5,ttm,False,
-OSTIM.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-OTIS,16.8,4.0,True,49,ttm,16.8,ttm,False,
-OTKAR.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-PAF.L,,,,0,fiyat gecmisi kisa,,yok,False,
-PAPIL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-PARSN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-PAYC,20.9,31.0,True,49,ttm,20.9,ttm,False,
-PAYP,,,,0,fiyat gecmisi kisa,,yok,False,
-PAYX,21.1,14.0,True,44,ttm,21.1,ttm,False,
-PBT,22.1,60.0,False,48,ttm,22.1,ttm,False,
-PCTY,32.5,25.0,True,55,ttm,32.5,ttm,False,
-PEP,17.0,4.0,True,49,ttm,17.0,ttm,False,
-PETKM.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-PG,25.5,63.0,False,43,ttm,25.5,ttm,False,
-PGSUS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-PH,30.9,77.0,False,43,ttm,30.9,ttm,False,
-PLAB,6.8,2.0,True,51,ttm,6.8,ttm,False,
-PLTR,120.1,,,41,ttm,120.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-PM,25.8,61.0,False,49,ttm,25.8,ttm,False,
-PNDORA.CO,13.2,52.0,False,48,ttm,13.2,ttm,False,
-PNR,16.9,12.0,True,49,ttm,16.9,ttm,False,
-PODD,22.5,4.0,True,49,ttm,22.5,ttm,False,
-POOL,18.3,12.0,True,49,ttm,18.3,ttm,False,
-POWL,26.1,75.0,False,40,ttm,26.1,ttm,False,
-PRDO,9.2,31.0,True,49,ttm,9.2,ttm,False,
-PRKME.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-PRM,88.3,81.0,False,26,ttm,88.3,ttm,False,
-PTCT,782.2,,,15,ttm,782.2,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-PUIG.MC,20.6,97.0,False,31,karma,,yillik,False,
-PYPL,9.5,16.0,True,49,ttm,9.5,ttm,False,
-QCOM,12.3,2.0,True,40,ttm,12.3,ttm,False,
-QLYS,36.7,67.0,False,49,ttm,36.7,ttm,False,
-RAA.DE,25.3,4.0,True,48,ttm,25.3,ttm,False,
-RACE.MI,38.0,25.0,True,48,ttm,38.0,ttm,False,
-RBREW.CO,13.8,15.0,True,48,ttm,13.8,ttm,False,
-RBRK,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-RDY,41.0,98.0,False,46,ttm,41.0,ttm,False,
-REL.L,28.3,27.0,True,45,turetilmis,,yillik,False,
-REY.MI,24.2,69.0,False,48,ttm,24.2,ttm,False,
-RIGL,2.2,41.0,True,29,ttm,2.2,ttm,False,
-RIO.L,12.5,80.0,False,45,turetilmis,,yillik,False,
-RKT.L,11.0,18.0,True,45,turetilmis,,yillik,False,
-RL,21.1,63.0,False,46,ttm,21.1,ttm,False,
-RMD,21.0,16.0,True,43,ttm,21.0,ttm,False,
-RMS.PA,27.1,2.0,True,45,turetilmis,,yillik,False,
-RMV.L,18.8,24.0,True,45,turetilmis,,yillik,False,
-ROK,29.7,30.0,True,40,ttm,29.7,ttm,False,
-ROL,33.1,8.0,True,49,ttm,33.1,ttm,False,
-ROP.SW,24.5,69.0,False,45,turetilmis,,yillik,False,
-ROR.L,35.7,100.0,False,45,turetilmis,,yillik,False,
-ROST,23.8,42.0,True,48,ttm,23.8,ttm,False,
-RPM,18.4,5.0,True,44,ttm,18.4,ttm,False,
-RTALB.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-RYA.IR,15.2,93.0,False,45,ttm,15.2,ttm,False,
-SAHOL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SANEL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SASA.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SCCO,20.2,14.0,True,49,ttm,20.2,ttm,False,
-SCHP.SW,32.5,90.0,False,48,ttm,32.5,ttm,False,
-SCT.L,25.7,34.0,True,38,turetilmis,,yillik,False,
-SECT-B.ST,128.3,100.0,False,44,ttm,128.3,ttm,False,
-SEKFK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SELEC.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SFM,8.7,2.0,True,49,ttm,8.7,ttm,False,
-SFSN.SW,26.2,100.0,False,45,turetilmis,,yillik,False,
-SGE.L,29.9,25.0,True,48,turetilmis,,yillik,False,
-SGSN.SW,30.2,78.0,False,45,turetilmis,,yillik,False,
-SHOP,101.8,,,37,ttm,101.8,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-SHW,30.2,24.0,True,49,ttm,30.2,ttm,False,
-SISE.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SKBNK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SKY,26.9,74.0,False,46,ttm,26.9,ttm,False,
-SNA,17.1,65.0,False,49,ttm,17.1,ttm,False,
-SNDK,5.3,6.0,True,17,ttm,5.3,ttm,False,
-SNGYO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SNOW,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-SOKM.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-SOLS,34.1,40.0,True,15,ttm,34.1,ttm,False,
-SOON.SW,42.7,100.0,False,42,turetilmis,,yillik,False,
-SPCX,,,,0,fiyat gecmisi kisa,,yok,False,
-SPHR,224.7,,,21,ttm,224.7,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-SSD,19.3,24.0,True,49,ttm,19.3,ttm,False,
-STMN.SW,51.9,67.0,False,45,turetilmis,,yillik,False,
-STRL,16.5,33.0,True,49,ttm,16.5,ttm,False,
-SU,9.4,45.0,True,49,ttm,9.4,ttm,False,
-SWEC-B.ST,22.2,25.0,True,48,ttm,22.2,ttm,False,
-TATGD.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TAVHL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TCELL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TDC,6.4,6.0,True,49,ttm,6.4,ttm,False,
-TE.PA,21.3,100.0,False,48,ttm,21.3,ttm,False,
-TEAM,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-TEL,18.0,38.0,True,40,ttm,18.0,ttm,False,
-TEMN.SW,16.9,4.0,True,48,ttm,16.9,ttm,False,
-TEN.MI,15.0,98.0,False,48,ttm,15.0,ttm,False,
-TER,32.3,43.0,True,49,ttm,32.3,ttm,False,
-THYAO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TJX,25.4,38.0,True,48,ttm,25.4,ttm,False,
-TK,11.0,91.0,False,46,turetilmis,,yillik,False,
-TKFEN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TKO,136.1,,,39,ttm,136.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-TMDX,21.7,29.0,True,31,ttm,21.7,ttm,False,
-TMSN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TNK,4.2,59.0,False,49,ttm,4.2,ttm,False,
-TOASO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TPL,32.2,29.0,True,48,ttm,32.2,ttm,False,
-TRGYO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TSCO,18.4,14.0,True,49,ttm,18.4,ttm,False,
-TSKB.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TSM,22.6,39.0,True,49,ttm,22.6,ttm,False,
-TT,27.1,27.0,True,49,ttm,27.1,ttm,False,
-TTC,25.0,47.0,True,51,ttm,25.0,ttm,False,
-TTD,20.5,8.0,True,49,ttm,20.5,ttm,False,
-TTE.PA,8.1,38.0,True,48,ttm,8.1,ttm,False,
-TTEK,19.9,8.0,True,40,ttm,19.9,ttm,False,
-TTKOM.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TTRAK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TUKAS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TUPRS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-TXN,35.3,63.0,False,49,ttm,35.3,ttm,False,
-TXRH,28.0,51.0,False,49,ttm,28.0,ttm,False,
-UFPI,17.5,65.0,False,49,ttm,17.5,ttm,False,
-UFPT,33.2,73.0,False,49,ttm,33.2,ttm,False,
-ULAS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ULKER.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ULS,30.8,24.0,True,33,ttm,30.8,ttm,False,
-ULTA,21.9,88.0,False,48,ttm,21.9,ttm,False,
-ULUUN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ULVR.L,13.7,20.0,True,45,turetilmis,,yillik,False,
-UMG.AS,20.9,27.0,True,45,turetilmis,,yillik,False,
-UNP,21.5,57.0,False,49,ttm,21.5,ttm,False,
-V,33.7,81.0,False,52,ttm,33.7,ttm,False,
-VACN.SW,68.1,64.0,False,45,turetilmis,,yillik,False,
-VAKBN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-VAR.OL,7.3,4.0,True,48,ttm,7.3,ttm,False,
-VC,20.0,80.0,False,49,ttm,20.0,ttm,False,
-VCYT,21.0,7.0,True,27,ttm,21.0,ttm,False,
-VER.VI,24.9,100.0,False,48,ttm,24.9,ttm,False,
-VERUS.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-VESBE.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-VESTL.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-VIK,31.6,46.0,True,26,ttm,31.6,ttm,False,
-VLTO,27.8,56.0,False,39,ttm,27.8,ttm,False,
-VNT,16.3,94.0,False,49,ttm,16.3,ttm,False,
-VRSN,34.6,100.0,False,49,ttm,34.6,ttm,False,
-VSNT,6.9,69.0,False,13,ttm,6.9,ttm,False,
-WAT,1586.2,,,49,ttm,1586.2,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız
-WDC,13.1,48.0,True,27,ttm,13.1,ttm,False,
-WDFC,36.3,36.0,True,53,ttm,36.3,ttm,False,
-WFRD,13.6,33.0,True,49,ttm,13.6,ttm,False,
-WING,34.5,14.0,True,49,ttm,34.5,ttm,False,
-WISE.L,23.7,43.0,True,42,turetilmis,,yillik,False,
-WIT,14.2,7.0,True,46,ttm,14.2,ttm,False,
-WKL.AS,16.3,24.0,True,45,turetilmis,,yillik,False,
-WLTH,,,,0,fiyat gecmisi kisa,,yok,False,
-WMT,43.0,88.0,False,48,ttm,43.0,ttm,False,
-WPM,28.6,14.0,True,49,ttm,28.6,ttm,False,
-WSM,18.2,50.0,True,48,ttm,18.2,ttm,False,
-WST,41.7,49.0,True,49,ttm,41.7,ttm,False,
-WTS,25.7,55.0,False,49,ttm,25.7,ttm,False,
-WWD,36.1,75.0,False,40,ttm,36.1,ttm,False,
-XOM,14.8,59.0,False,49,ttm,14.8,ttm,False,
-YEOTK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-YETI,13.2,2.0,True,49,ttm,13.2,ttm,False,
-YKBNK.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-YOU,46.4,60.0,False,40,ttm,46.4,ttm,False,
-ZOREN.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ZRGYO.IS,,,,0,fiyat gecmisi kisa,,yok,False,
-ZS,,,,0,F/K noktasi 0 (en az 12),,yok,False,
-ZTS,12.5,12.0,True,49,ttm,12.5,ttm,False,
-haberler,,,,0,fiyat gecmisi kisa,,yok,False,
+ticker,pe_simdi,pe_yuzdelik,ucuz,nokta,eps_kaynak,pe_ttm,eps_tur,anlamsiz,deger_not,gecmis_kaynak,gecmis_yil
+A,35.9,79.0,False,168,ttm,35.9,ttm,False,,edgar,13.9
+AAPL,35.9,93.0,False,168,ttm,35.9,ttm,False,,edgar,13.9
+ABBN.SW,28.8,71.0,False,48,ttm,28.8,ttm,False,,yahoo,3.9
+ABNB,33.5,76.0,False,58,ttm,33.5,ttm,False,,edgar,4.8
+ACLN.SW,32.3,38.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+ACN,15.7,5.0,True,168,ttm,15.7,ttm,False,,edgar,13.9
+ACP.WA,15.1,73.0,False,48,ttm,15.1,ttm,False,,yahoo,3.9
+ADBE,10.8,1.0,True,168,ttm,10.8,ttm,False,,edgar,13.9
+ADDT-B.ST,39.7,29.0,True,45,ttm,39.7,ttm,False,,yahoo,3.7
+ADMA,15.3,23.0,True,35,ttm,15.3,ttm,False,,edgar,2.8
+ADP,26.7,34.0,True,168,ttm,26.7,ttm,False,,edgar,13.9
+ADSK,27.6,1.0,True,119,ttm,27.6,ttm,False,,edgar,13.9
+ADYEN.AS,24.1,2.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+AEM,13.5,14.0,True,49,ttm,13.5,ttm,False,,yahoo,4.0
+AFRM,11.7,11.0,True,19,ttm,11.7,ttm,False,,yahoo,1.5
+AIR.PA,25.4,29.0,True,48,ttm,25.4,ttm,False,,yahoo,3.9
+AIT,24.5,70.0,False,168,ttm,24.5,ttm,False,,edgar,13.9
+ALAB,78.6,14.0,True,21,ttm,78.6,ttm,False,,yahoo,1.7
+ALFA.ST,26.7,24.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+ALLE,22.1,40.0,True,158,ttm,22.1,ttm,False,,edgar,13.1
+ALNY,8.4,11.0,True,19,ttm,8.4,ttm,False,,edgar,1.5
+ALSN,17.2,70.0,False,168,ttm,17.2,ttm,False,,edgar,13.9
+ALV,13.0,18.0,True,168,ttm,13.0,ttm,False,,edgar,13.9
+AMAT,35.2,74.0,False,168,karma,,yillik,False,,edgar,13.9
+AME,32.5,88.0,False,168,ttm,32.5,ttm,False,,edgar,13.9
+AMS.MC,19.2,23.0,True,48,ttm,19.2,ttm,False,,yahoo,3.9
+ANDR.VI,17.1,94.0,False,48,ttm,17.1,ttm,False,,yahoo,3.9
+ANET,54.3,89.0,False,151,ttm,54.3,ttm,False,,edgar,12.5
+ANGX,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+ANT,,,,0,fiyat gecmisi kisa,,yok,False,,,
+AOS,16.7,4.0,True,168,ttm,16.7,ttm,False,,edgar,13.9
+APO,146.9,,,38,ttm,146.9,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,yahoo,3.1
+APP,29.6,15.0,True,48,ttm,29.6,ttm,False,,edgar,5.1
+APPF,41.9,13.0,True,92,ttm,41.9,ttm,False,,edgar,9.5
+ARGX.BR,41.0,56.0,False,32,ttm,41.0,ttm,False,,yahoo,2.6
+ARXS,,,,0,fiyat gecmisi kisa,,yok,False,,,
+ASM.AS,31.8,17.0,True,48,ttm,31.8,ttm,False,,yahoo,3.9
+ASML.AS,37.6,42.0,True,48,ttm,37.6,ttm,False,,yahoo,3.9
+ASND,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+ASO,9.1,79.0,False,76,ttm,9.1,ttm,False,,edgar,6.3
+ATCO-A.ST,35.3,84.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+ATEN,59.6,96.0,False,78,ttm,59.6,ttm,False,,edgar,6.4
+AUPH,6.4,12.0,True,25,ttm,6.4,ttm,False,,edgar,2.0
+AUTO.L,15.8,26.0,True,42,turetilmis,,yillik,False,,yahoo,3.4
+AVGO,75.7,82.0,False,108,turetilmis,,yillik,False,,edgar,8.9
+AWI,22.8,38.0,True,160,ttm,22.8,ttm,False,,edgar,13.9
+AYI,17.2,27.0,True,168,ttm,17.2,ttm,False,,edgar,13.9
+BBY,15.4,70.0,False,162,ttm,15.4,ttm,False,,edgar,13.4
+BCRX,75.0,92.0,False,12,ttm,75.0,ttm,False,,edgar,0.9
+BEAN.SW,55.4,64.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+BELA.AT,11.4,40.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+BESI.AS,39.3,19.0,True,48,ttm,39.3,ttm,False,,yahoo,3.9
+BIPC,,,,0,fiyat gecmisi kisa,,yok,False,,,
+BJ,20.4,54.0,False,103,ttm,20.4,ttm,False,,edgar,8.5
+BKE,9.2,27.0,True,168,ttm,9.2,ttm,False,,edgar,13.9
+BKNG,15.2,2.0,True,49,ttm,15.2,ttm,False,,yahoo,4.0
+BMI,35.3,64.0,False,168,ttm,35.3,ttm,False,,edgar,13.9
+BPT.L,83.9,96.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+BR,20.5,18.0,True,168,ttm,20.5,ttm,False,,edgar,13.9
+BRC,17.9,28.0,True,138,ttm,17.9,ttm,False,,edgar,11.4
+BVI.PA,24.3,67.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+BWXT,31.4,68.0,False,168,ttm,31.4,ttm,False,,edgar,13.9
+BYD,10.4,42.0,True,130,ttm,10.4,ttm,False,,edgar,11.4
+BZ,9.1,8.0,True,49,ttm,9.1,ttm,False,,yahoo,4.0
+CAH,33.6,75.0,False,133,ttm,33.6,ttm,False,,edgar,13.9
+CAI,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+CALM,52.7,84.0,False,161,ttm,52.7,ttm,False,,edgar,13.9
+CARG,15.4,2.0,True,111,ttm,15.4,ttm,False,,edgar,9.2
+CAT,21.1,60.0,False,167,ttm,21.1,ttm,False,,edgar,13.9
+CBT,15.7,44.0,True,131,ttm,15.7,ttm,False,,edgar,13.9
+CCC.L,33.2,93.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+CDNS,61.1,65.0,False,168,ttm,61.1,ttm,False,,edgar,13.9
+CELH,37.3,7.0,True,42,ttm,37.3,ttm,False,,yahoo,3.4
+CF,7.2,15.0,True,168,ttm,7.2,ttm,False,,edgar,13.9
+CHE,26.1,43.0,True,168,ttm,26.1,ttm,False,,edgar,13.9
+CHKP,19.6,49.0,True,49,ttm,19.6,ttm,False,,yahoo,4.0
+CHRW,24.8,79.0,False,168,ttm,24.8,ttm,False,,edgar,13.9
+CL,36.5,92.0,False,168,ttm,36.5,ttm,False,,edgar,13.9
+CMG,32.6,7.0,True,168,ttm,32.6,ttm,False,,edgar,13.9
+CNQ,8.9,20.0,True,49,ttm,8.9,ttm,False,,yahoo,4.0
+COKE,24.2,94.0,False,49,ttm,24.2,ttm,False,,yahoo,4.0
+COP,12.7,37.0,True,49,ttm,12.7,ttm,False,,yahoo,4.0
+COR,19.5,26.0,True,144,karma,,yillik,False,,edgar,13.9
+CORT,52.0,80.0,False,127,ttm,52.0,ttm,False,,edgar,10.5
+COST,48.7,85.0,False,168,ttm,48.7,ttm,False,,edgar,13.9
+CPRT,20.5,11.0,True,168,ttm,20.5,ttm,False,,edgar,13.9
+CRUS,13.0,10.0,True,168,ttm,13.0,ttm,False,,edgar,13.9
+CRWD,4118.0,,,19,ttm,4118.0,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,3.2
+CSCO,31.6,88.0,False,168,ttm,31.6,ttm,False,,edgar,13.9
+CSL,21.6,65.0,False,168,ttm,21.6,ttm,False,,edgar,13.9
+CSQR,,,,0,fiyat gecmisi kisa,,yok,False,,,
+CSTL,765.7,,,15,ttm,765.7,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,5.4
+CTAS,42.3,86.0,False,168,ttm,42.3,ttm,False,,edgar,13.9
+CTSH,10.0,1.0,True,168,ttm,10.0,ttm,False,,edgar,13.9
+CURB,134.1,,,27,ttm,134.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,yahoo,2.2
+CVC.AS,12.9,19.0,True,32,turetilmis,,yillik,False,,yahoo,2.6
+CVCO,26.2,66.0,False,168,ttm,26.2,ttm,False,,edgar,13.9
+CWK.L,17.0,10.0,True,42,turetilmis,,yillik,False,,yahoo,3.4
+DASH,68.1,4.0,True,27,ttm,68.1,ttm,False,,edgar,2.2
+DAVE,16.3,27.0,True,30,ttm,16.3,ttm,False,,yahoo,2.4
+DCI,21.9,26.0,True,168,ttm,21.9,ttm,False,,edgar,13.9
+DDOG,256.7,,,42,ttm,256.7,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,3.4
+DDS,10.4,52.0,False,48,ttm,10.4,ttm,False,,yahoo,3.9
+DECK,9.3,1.0,True,168,ttm,9.3,ttm,False,,edgar,13.9
+DFIN,14.7,43.0,True,118,ttm,14.7,ttm,False,,edgar,10.3
+DKNG,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+DOCS,36.4,22.0,True,67,ttm,36.4,ttm,False,,edgar,5.5
+DOX,10.1,4.0,True,52,ttm,10.1,ttm,False,,yahoo,4.3
+DRI,21.9,71.0,False,167,ttm,21.9,ttm,False,,edgar,13.9
+DT,88.6,42.0,True,71,ttm,88.6,ttm,False,,edgar,5.8
+DUOL,53.1,44.0,True,39,ttm,53.1,ttm,False,,edgar,3.2
+DXCM,29.3,4.0,True,90,ttm,29.3,ttm,False,,edgar,7.4
+EDEN.PA,11.3,24.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+EDV.L,12.2,5.0,True,20,ttm,12.2,ttm,False,,yahoo,1.6
+EHC,19.1,52.0,False,168,ttm,19.1,ttm,False,,edgar,13.9
+ELF,74.5,60.0,False,121,ttm,74.5,ttm,False,,edgar,10.0
+ELISA.HE,17.1,10.0,True,48,ttm,17.1,ttm,False,,yahoo,3.9
+EME,18.6,48.0,True,168,ttm,18.6,ttm,False,,edgar,13.9
+EMSN.SW,39.4,89.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+ENI.MI,9.2,27.0,True,48,ttm,9.2,ttm,False,,yahoo,3.9
+ENVA,11.0,58.0,False,48,ttm,11.0,ttm,False,,yahoo,3.9
+EOG,10.1,12.0,True,141,ttm,10.1,ttm,False,,edgar,13.9
+EPAC,18.8,8.0,True,110,ttm,18.8,ttm,False,,edgar,13.9
+EPI-A.ST,30.3,77.0,False,48,ttm,30.3,ttm,False,,yahoo,3.9
+EQNR.OL,7.5,50.0,True,48,ttm,7.5,ttm,False,,yahoo,3.9
+ETN,30.0,71.0,False,168,ttm,30.0,ttm,False,,edgar,13.9
+EVD.DE,23.8,35.0,True,48,ttm,23.8,ttm,False,,yahoo,3.9
+EVO.ST,13.7,48.0,True,48,ttm,13.7,ttm,False,,yahoo,3.9
+EXEL,18.7,37.0,True,116,ttm,18.7,ttm,False,,edgar,9.6
+EXLS,24.6,17.0,True,168,ttm,24.6,ttm,False,,edgar,13.9
+EXP,13.5,10.0,True,168,ttm,13.5,ttm,False,,edgar,13.9
+EXPD,24.5,88.0,False,168,ttm,24.5,ttm,False,,edgar,13.9
+EXPN.L,23.8,7.0,True,42,turetilmis,,yillik,False,,yahoo,3.4
+EXPO,38.3,46.0,True,168,ttm,38.3,ttm,False,,edgar,13.9
+FAST,41.5,95.0,False,168,ttm,41.5,ttm,False,,edgar,13.9
+FCX,20.0,14.0,True,49,ttm,20.0,ttm,False,,yahoo,4.0
+FDS,20.0,9.0,True,168,ttm,20.0,ttm,False,,edgar,13.9
+FELE,21.8,21.0,True,168,ttm,21.8,ttm,False,,edgar,13.9
+FERG,19.4,46.0,True,54,ttm,19.4,ttm,False,,yahoo,4.4
+FFIV,34.4,90.0,False,168,ttm,34.4,ttm,False,,edgar,13.9
+FIG,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+FIX,24.9,73.0,False,168,ttm,24.9,ttm,False,,edgar,13.9
+FIZZ,18.4,20.0,True,168,ttm,18.4,ttm,False,,edgar,13.9
+FLYW,35.3,7.0,True,27,ttm,35.3,ttm,False,,edgar,2.2
+FPE3.DE,15.4,6.0,True,48,ttm,15.4,ttm,False,,yahoo,3.9
+FPH,21.4,89.0,False,45,ttm,21.4,ttm,False,,yahoo,3.7
+FRES.L,15.2,2.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+FSLR,8.1,1.0,True,133,ttm,8.1,ttm,False,,edgar,13.8
+FSS,24.1,66.0,False,167,ttm,24.1,ttm,False,,edgar,13.8
+FTDR,21.0,45.0,True,100,ttm,21.0,ttm,False,,edgar,8.3
+FTNT,56.0,42.0,True,168,ttm,56.0,ttm,False,,edgar,13.9
+G,11.8,11.0,True,168,ttm,11.8,ttm,False,,edgar,13.9
+G1A.DE,25.9,100.0,False,48,ttm,25.9,ttm,False,,yahoo,3.9
+GALP.LS,12.9,77.0,False,48,ttm,12.9,ttm,False,,yahoo,3.9
+GAW.L,23.1,5.0,True,40,turetilmis,,yillik,False,,yahoo,3.2
+GD,20.8,69.0,False,167,ttm,20.8,ttm,False,,edgar,13.8
+GEBN.SW,31.5,73.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+GGG,21.3,6.0,True,133,ttm,21.3,ttm,False,,edgar,11.0
+GIB,13.4,28.0,True,40,ttm,13.4,ttm,False,,yahoo,3.3
+GIC,18.1,72.0,False,115,ttm,18.1,ttm,False,,edgar,9.5
+GLBE,41.2,17.0,True,18,ttm,41.2,ttm,False,,yahoo,1.4
+GMAB.CO,43.9,96.0,False,48,ttm,43.9,ttm,False,,yahoo,3.9
+GNTX,10.1,1.0,True,168,ttm,10.1,ttm,False,,edgar,13.9
+GOOGL,13.9,2.0,True,49,ttm,13.9,ttm,False,,yahoo,4.0
+GRG.L,18.5,51.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+GRND,52.5,50.0,True,30,ttm,52.5,ttm,False,,edgar,5.0
+GSK.L,17.3,79.0,False,48,ttm,17.3,ttm,False,,yahoo,3.9
+GSL,3.7,90.0,False,49,ttm,3.7,ttm,False,,yahoo,4.0
+GTLB,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+GTT.PA,18.0,29.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+GWW,30.2,93.0,False,168,ttm,30.2,ttm,False,,edgar,13.9
+HALO,23.6,52.0,False,90,ttm,23.6,ttm,False,,edgar,9.3
+HD,22.9,54.0,False,168,ttm,22.9,ttm,False,,edgar,13.9
+HILS.L,29.5,98.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+HIMS,337.6,,,25,ttm,337.6,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,2.0
+HL,27.9,9.0,True,67,ttm,27.9,ttm,False,,edgar,13.9
+HLMA.L,36.4,36.0,True,42,turetilmis,,yillik,False,,yahoo,3.4
+HMY,5.4,8.0,True,40,turetilmis,,yillik,False,,yahoo,3.3
+HNGE,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+HONA,,,,0,fiyat gecmisi kisa,,yok,False,,,
+HRB,8.4,16.0,True,167,ttm,8.4,ttm,False,,edgar,13.9
+HRMY,11.6,16.0,True,64,ttm,11.6,ttm,False,,edgar,5.3
+HTO.AT,15.8,93.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+HUBB,24.5,65.0,False,168,ttm,24.5,ttm,False,,edgar,13.9
+HUBS,37.2,4.0,True,25,ttm,37.2,ttm,False,,edgar,2.0
+HURN,27.6,65.0,False,139,ttm,27.6,ttm,False,,edgar,13.9
+HWDN.L,15.8,38.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+HWKN,34.4,86.0,False,161,ttm,34.4,ttm,False,,edgar,13.9
+HWM,45.5,66.0,False,107,ttm,45.5,ttm,False,,edgar,8.8
+IBP,23.7,28.0,True,155,ttm,23.7,ttm,False,,edgar,12.8
+IDCC,22.3,83.0,False,48,ttm,22.3,ttm,False,,yahoo,3.9
+IDT,22.2,70.0,False,168,ttm,22.2,ttm,False,,edgar,13.9
+IDXX,46.6,44.0,True,168,ttm,46.6,ttm,False,,edgar,13.9
+IFCN.SW,49.3,82.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+IMI.L,24.0,82.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+IMO,12.1,63.0,False,49,ttm,12.1,ttm,False,,yahoo,4.0
+INDT.ST,34.7,60.0,False,48,ttm,34.7,ttm,False,,yahoo,3.9
+INF.L,1048.7,,,45,turetilmis,,yillik,True,Kâr çok düşük — F/K karşılaştırması anlamsız,yahoo,3.7
+INSW,4.4,18.0,True,57,ttm,4.4,ttm,False,,edgar,4.7
+INTU,15.0,1.0,True,168,ttm,15.0,ttm,False,,edgar,13.9
+IOT,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+IPN.PA,32.0,93.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+IRMD,45.3,54.0,False,150,ttm,45.3,ttm,False,,edgar,12.4
+IT,15.8,4.0,True,168,ttm,15.8,ttm,False,,edgar,13.9
+ITRK.L,26.4,80.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+ITRN,15.6,86.0,False,49,ttm,15.6,ttm,False,,yahoo,4.0
+ITW,23.6,61.0,False,168,ttm,23.6,ttm,False,,edgar,13.9
+ITX.MC,29.2,96.0,False,47,ttm,29.2,ttm,False,,yahoo,3.8
+JBL,28.8,72.0,False,168,ttm,28.8,ttm,False,,edgar,13.9
+JCAP,6.5,33.0,True,18,ttm,6.5,ttm,False,,yahoo,1.4
+JKHY,19.9,1.0,True,168,ttm,19.9,ttm,False,,edgar,13.9
+JNJ,37.9,90.0,False,168,ttm,37.9,ttm,False,,edgar,13.9
+JOE,28.5,4.0,True,48,ttm,28.5,ttm,False,,yahoo,3.9
+KAI,27.0,64.0,False,168,ttm,27.0,ttm,False,,edgar,13.9
+KARO,29.8,87.0,False,47,ttm,29.8,ttm,False,,yahoo,3.8
+KBX.DE,24.9,46.0,True,48,ttm,24.9,ttm,False,,yahoo,3.9
+KEYS,63.4,90.0,False,48,karma,,yillik,False,,yahoo,3.9
+KGC,6.7,2.0,True,41,ttm,6.7,ttm,False,,yahoo,3.3
+KGS,26.4,5.0,True,43,ttm,26.4,ttm,False,,yahoo,3.5
+KLAC,34.9,89.0,False,168,ttm,34.9,ttm,False,,edgar,13.9
+KMB,19.1,1.0,True,168,ttm,19.1,ttm,False,,edgar,13.9
+KNEBV.HE,31.0,83.0,False,48,ttm,31.0,ttm,False,,yahoo,3.9
+KNIN.SW,26.1,90.0,False,48,ttm,26.1,ttm,False,,yahoo,3.9
+KNSA,74.6,78.0,False,40,ttm,74.6,ttm,False,,edgar,4.5
+KOG.OL,47.3,92.0,False,48,ttm,47.3,ttm,False,,yahoo,3.9
+KSPI,0.0,44.0,True,36,ttm,0.0,ttm,False,,yahoo,2.9
+KTY.WA,16.0,71.0,False,48,ttm,16.0,ttm,False,,yahoo,3.9
+KYIV,7.7,4.0,True,25,ttm,7.7,ttm,False,,yahoo,2.0
+LAGR-B.ST,36.9,40.0,True,45,ttm,36.9,ttm,False,,yahoo,3.7
+LAUR,11.6,36.0,True,107,ttm,11.6,ttm,False,,edgar,9.9
+LECO,23.7,52.0,False,168,ttm,23.7,ttm,False,,edgar,13.9
+LIFCO-B.ST,34.8,25.0,True,48,ttm,34.8,ttm,False,,yahoo,3.9
+LIFE,,,,0,fiyat gecmisi kisa,,yok,False,,,
+LII,15.2,1.0,True,168,ttm,15.2,ttm,False,,edgar,13.9
+LLY,43.0,62.0,False,167,ttm,43.0,ttm,False,,edgar,13.9
+LNG,20.3,56.0,False,82,ttm,20.3,ttm,False,,edgar,8.5
+LOAR,121.1,,,33,ttm,121.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,yahoo,2.7
+LOGN.SW,16.9,4.0,True,45,ttm,16.9,ttm,False,,yahoo,3.7
+LOPE,11.2,1.0,True,168,ttm,11.2,ttm,False,,edgar,13.9
+LRCX,27.4,81.0,False,168,ttm,27.4,ttm,False,,edgar,13.9
+LRN,10.1,3.0,True,168,ttm,10.1,ttm,False,,edgar,13.9
+LSTR,30.4,86.0,False,168,ttm,30.4,ttm,False,,edgar,13.9
+LULU,7.5,1.0,True,168,ttm,7.5,ttm,False,,edgar,13.9
+LVS,13.8,1.0,True,147,ttm,13.8,ttm,False,,edgar,13.9
+MA,33.1,39.0,True,168,ttm,33.1,ttm,False,,edgar,13.9
+MANH,63.8,68.0,False,168,ttm,63.8,ttm,False,,edgar,13.9
+MAS,16.1,39.0,True,165,ttm,16.1,ttm,False,,edgar,13.7
+MATX,13.2,57.0,False,168,ttm,13.2,ttm,False,,edgar,13.9
+MC.PA,16.8,2.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+MCK,25.4,55.0,False,148,ttm,25.4,ttm,False,,edgar,13.9
+MCO,27.8,30.0,True,168,ttm,27.8,ttm,False,,edgar,13.9
+MCRI,15.9,10.0,True,133,ttm,15.9,ttm,False,,edgar,11.0
+MDB,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+MDLN,,,,0,EPS 1 donem (en az 2),,yok,False,,,
+MEDP,33.7,58.0,False,125,ttm,33.7,ttm,False,,edgar,10.3
+MELI,38.0,4.0,True,135,ttm,38.0,ttm,False,,edgar,13.9
+META,23.0,17.0,True,168,ttm,23.0,ttm,False,,edgar,13.9
+METSO.HE,25.9,67.0,False,48,ttm,25.9,ttm,False,,yahoo,3.9
+MGY,13.2,83.0,False,64,ttm,13.2,ttm,False,,edgar,7.0
+MLI,12.8,39.0,True,168,ttm,12.8,ttm,False,,edgar,13.9
+MNDY,18.7,3.0,True,36,ttm,18.7,ttm,False,,yahoo,2.9
+MNST,39.6,68.0,False,168,ttm,39.6,ttm,False,,edgar,13.9
+MNTN,7.6,17.0,True,12,ttm,7.6,ttm,False,,yahoo,0.9
+MO,15.4,71.0,False,164,ttm,15.4,ttm,False,,edgar,13.9
+MOH.AT,4.8,48.0,True,48,ttm,4.8,ttm,False,,yahoo,3.9
+MONC.MI,15.3,2.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+MONY.L,15.0,60.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+MSA,24.2,32.0,True,168,ttm,24.2,ttm,False,,edgar,13.9
+MSFT,22.0,23.0,True,168,ttm,22.0,ttm,False,,edgar,13.9
+MSI,43.1,88.0,False,164,ttm,43.1,ttm,False,,edgar,13.9
+MSM,28.4,96.0,False,168,ttm,28.4,ttm,False,,edgar,13.9
+MTD,35.4,67.0,False,168,ttm,35.4,ttm,False,,edgar,13.9
+MTO.L,32.1,100.0,False,42,turetilmis,,yillik,False,,yahoo,3.4
+MTSI,56.5,36.0,True,99,ttm,56.5,ttm,False,,edgar,13.9
+MU,10.7,36.0,True,150,ttm,10.7,ttm,False,,edgar,13.8
+MWA,15.1,2.0,True,163,ttm,15.1,ttm,False,,edgar,13.5
+MYCR.ST,30.9,75.0,False,48,ttm,30.9,ttm,False,,yahoo,3.9
+MZTI,16.9,4.0,True,168,ttm,16.9,ttm,False,,edgar,13.9
+NBIX,23.1,6.0,True,99,ttm,23.1,ttm,False,,edgar,13.9
+NEM.DE,25.9,2.0,True,48,ttm,25.9,ttm,False,,yahoo,3.9
+NET,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+NEU,14.0,21.0,True,168,ttm,14.0,ttm,False,,edgar,13.9
+NKE,16.1,1.0,True,168,ttm,16.1,ttm,False,,edgar,13.9
+NOC,17.1,45.0,True,168,ttm,17.1,ttm,False,,edgar,13.9
+NOVO-B.CO,10.5,10.0,True,48,ttm,10.5,ttm,False,,yahoo,3.9
+NOW,54.5,1.0,True,96,ttm,54.5,ttm,False,,edgar,7.9
+NP,,,,0,F/K noktasi 6 (en az 12),,yok,False,,,
+NSSC,24.1,17.0,True,168,ttm,24.1,ttm,False,,edgar,13.9
+NTAP,24.6,68.0,False,168,ttm,24.6,ttm,False,,edgar,13.9
+NVDA,15.4,2.0,True,168,ttm,15.4,ttm,False,,edgar,13.9
+NXT.L,19.7,70.0,False,44,turetilmis,,yillik,False,,yahoo,3.6
+NYT,29.2,18.0,True,168,ttm,29.2,ttm,False,,edgar,13.9
+ODD,37.0,74.0,False,42,ttm,37.0,ttm,False,,yahoo,3.4
+ODFL,28.9,63.0,False,168,ttm,28.9,ttm,False,,edgar,13.9
+OGC,5.5,2.0,True,49,ttm,5.5,ttm,False,,yahoo,4.0
+OMDA,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+ONON,18.9,2.0,True,49,ttm,18.9,ttm,False,,yahoo,4.0
+OR,24.9,21.0,True,28,ttm,24.9,ttm,False,,yahoo,2.3
+OR.PA,39.3,82.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+ORLY,25.5,64.0,False,168,ttm,25.5,ttm,False,,edgar,13.9
+OTIS,16.8,2.0,True,82,ttm,16.8,ttm,False,,edgar,6.8
+PAF.L,6.7,8.0,True,39,turetilmis,,yillik,False,,yahoo,3.2
+PAYC,20.9,10.0,True,153,ttm,20.9,ttm,False,,edgar,12.7
+PAYP,,,,0,fiyat gecmisi kisa,,yok,False,,,
+PAYX,21.1,5.0,True,168,ttm,21.1,ttm,False,,edgar,13.9
+PBT,22.4,60.0,False,48,ttm,22.4,ttm,False,,yahoo,3.9
+PCTY,32.5,9.0,True,122,ttm,32.5,ttm,False,,edgar,10.1
+PEP,17.0,7.0,True,168,ttm,17.0,ttm,False,,edgar,13.9
+PG,25.5,57.0,False,168,ttm,25.5,ttm,False,,edgar,13.9
+PH,30.9,93.0,False,168,ttm,30.9,ttm,False,,edgar,13.9
+PLAB,6.8,1.0,True,168,ttm,6.8,ttm,False,,edgar,13.9
+PLTR,120.1,,,41,ttm,120.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,3.3
+PM,25.8,83.0,False,168,ttm,25.8,ttm,False,,edgar,13.9
+PNDORA.CO,13.2,52.0,False,48,ttm,13.2,ttm,False,,yahoo,3.9
+PNR,16.9,23.0,True,161,ttm,16.9,ttm,False,,edgar,13.8
+PODD,22.5,2.0,True,98,ttm,22.5,ttm,False,,edgar,8.1
+POOL,18.3,5.0,True,168,ttm,18.3,ttm,False,,edgar,13.9
+POWL,26.1,57.0,False,146,ttm,26.1,ttm,False,,edgar,13.9
+PRDO,9.2,39.0,True,115,ttm,9.2,ttm,False,,edgar,11.2
+PRM,88.3,89.0,False,38,ttm,88.3,ttm,False,,edgar,5.1
+PTCT,1454.3,,,15,ttm,1454.3,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,1.2
+PUIG.MC,20.7,97.0,False,31,karma,,yillik,False,,yahoo,2.5
+PYPL,9.5,5.0,True,138,ttm,9.5,ttm,False,,edgar,11.4
+QCOM,12.3,5.0,True,154,ttm,12.3,ttm,False,,edgar,13.9
+QLYS,36.7,20.0,True,168,ttm,36.7,ttm,False,,edgar,13.9
+RAA.DE,25.4,4.0,True,48,ttm,25.4,ttm,False,,yahoo,3.9
+RACE.MI,38.4,25.0,True,48,ttm,38.4,ttm,False,,yahoo,3.9
+RBREW.CO,13.8,15.0,True,48,ttm,13.8,ttm,False,,yahoo,3.9
+RBRK,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+RDY,41.0,98.0,False,46,ttm,41.0,ttm,False,,yahoo,3.8
+REL.L,28.5,27.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+REY.MI,24.3,69.0,False,48,ttm,24.3,ttm,False,,yahoo,3.9
+RIGL,2.2,41.0,True,29,ttm,2.2,ttm,False,,edgar,2.3
+RIO.L,12.5,76.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+RKT.L,11.0,18.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+RL,21.1,50.0,True,156,ttm,21.1,ttm,False,,edgar,13.9
+RMD,21.0,7.0,True,168,ttm,21.0,ttm,False,,edgar,13.9
+RMS.PA,27.3,2.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+RMV.L,18.9,24.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+ROK,29.7,65.0,False,168,ttm,29.7,ttm,False,,edgar,13.9
+ROL,33.1,12.0,True,168,ttm,33.1,ttm,False,,edgar,13.9
+ROP.SW,24.6,69.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+ROR.L,35.6,100.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+ROST,23.8,64.0,False,168,ttm,23.8,ttm,False,,edgar,13.9
+RPM,18.4,2.0,True,168,ttm,18.4,ttm,False,,edgar,13.9
+RYA.IR,15.3,96.0,False,45,ttm,15.3,ttm,False,,yahoo,3.7
+SCCO,20.2,61.0,False,168,ttm,20.2,ttm,False,,edgar,13.9
+SCHP.SW,32.6,90.0,False,48,ttm,32.6,ttm,False,,yahoo,3.9
+SCT.L,26.0,34.0,True,38,turetilmis,,yillik,False,,yahoo,3.1
+SECT-B.ST,129.3,,,44,ttm,129.3,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,yahoo,3.6
+SFM,8.7,2.0,True,162,ttm,8.7,ttm,False,,edgar,13.4
+SFSN.SW,26.3,100.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+SGE.L,30.0,25.0,True,48,turetilmis,,yillik,False,,yahoo,3.9
+SGSN.SW,30.3,78.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+SHOP,101.8,,,37,ttm,101.8,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,yahoo,3.0
+SHW,30.2,47.0,True,168,ttm,30.2,ttm,False,,edgar,13.9
+SKY,26.9,76.0,False,101,ttm,26.9,ttm,False,,edgar,9.7
+SNA,17.1,60.0,False,168,ttm,17.1,ttm,False,,edgar,13.9
+SNDK,5.3,6.0,True,17,ttm,5.3,ttm,False,,yahoo,1.3
+SNOW,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+SOLS,34.1,40.0,True,15,ttm,34.1,ttm,False,,yahoo,1.2
+SOON.SW,43.0,100.0,False,42,turetilmis,,yillik,False,,yahoo,3.4
+SPCX,,,,0,fiyat gecmisi kisa,,yok,False,,,
+SPHR,383.1,,,28,ttm,383.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,5.8
+SSD,19.3,14.0,True,168,ttm,19.3,ttm,False,,edgar,13.9
+STMN.SW,52.3,67.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+STRL,16.5,62.0,False,116,ttm,16.5,ttm,False,,edgar,9.6
+SU,9.4,45.0,True,49,ttm,9.4,ttm,False,,yahoo,4.0
+SWEC-B.ST,22.2,25.0,True,48,ttm,22.2,ttm,False,,yahoo,3.9
+TDC,6.4,2.0,True,137,ttm,6.4,ttm,False,,edgar,13.9
+TE.PA,21.3,100.0,False,48,ttm,21.3,ttm,False,,yahoo,3.9
+TEAM,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+TEL,18.0,61.0,False,166,ttm,18.0,ttm,False,,edgar,13.9
+TEMN.SW,17.0,4.0,True,48,ttm,17.0,ttm,False,,yahoo,3.9
+TEN.MI,15.1,90.0,False,48,ttm,15.1,ttm,False,,yahoo,3.9
+TER,32.3,62.0,False,164,ttm,32.3,ttm,False,,edgar,13.9
+TJX,25.4,67.0,False,168,ttm,25.4,ttm,False,,edgar,13.9
+TK,11.0,91.0,False,46,turetilmis,,yillik,False,,yahoo,3.8
+TKO,136.1,,,39,ttm,136.1,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,yahoo,4.0
+TMDX,21.7,23.0,True,31,ttm,21.7,ttm,False,,edgar,2.5
+TNK,4.2,59.0,False,49,ttm,4.2,ttm,False,,yahoo,4.0
+TPL,33.0,29.0,True,48,ttm,33.0,ttm,False,,yahoo,3.9
+TSCO,18.4,8.0,True,168,ttm,18.4,ttm,False,,edgar,13.9
+TSM,22.6,39.0,True,49,ttm,22.6,ttm,False,,yahoo,4.0
+TT,27.1,67.0,False,168,ttm,27.1,ttm,False,,edgar,13.9
+TTC,30.2,42.0,True,168,turetilmis,,yillik,False,,edgar,13.9
+TTD,20.5,3.0,True,124,ttm,20.5,ttm,False,,edgar,10.3
+TTE.PA,8.0,38.0,True,48,ttm,8.0,ttm,False,,yahoo,3.9
+TTEK,19.9,6.0,True,167,ttm,19.9,ttm,False,,edgar,13.9
+TXN,35.3,89.0,False,168,ttm,35.3,ttm,False,,edgar,13.9
+TXRH,28.0,61.0,False,168,ttm,28.0,ttm,False,,edgar,13.9
+UFPI,17.5,66.0,False,168,ttm,17.5,ttm,False,,edgar,13.9
+UFPT,33.2,91.0,False,168,ttm,33.2,ttm,False,,edgar,13.9
+ULS,30.8,24.0,True,33,ttm,30.8,ttm,False,,yahoo,2.7
+ULTA,21.9,36.0,True,168,ttm,21.9,ttm,False,,edgar,13.9
+ULVR.L,13.7,22.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+UMG.AS,21.0,27.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+UNP,21.5,73.0,False,168,ttm,21.5,ttm,False,,edgar,13.9
+V,33.7,81.0,False,52,ttm,33.7,ttm,False,,yahoo,4.3
+VACN.SW,68.0,64.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
+VAR.OL,7.3,6.0,True,48,ttm,7.3,ttm,False,,yahoo,3.9
+VC,20.0,60.0,False,150,ttm,20.0,ttm,False,,edgar,13.9
+VCYT,21.0,7.0,True,27,ttm,21.0,ttm,False,,edgar,2.2
+VER.VI,24.4,98.0,False,48,ttm,24.4,ttm,False,,yahoo,3.9
+VIK,31.6,46.0,True,26,ttm,31.6,ttm,False,,yahoo,2.1
+VLTO,27.8,56.0,False,39,ttm,27.8,ttm,False,,yahoo,3.2
+VNT,16.3,95.0,False,76,ttm,16.3,ttm,False,,edgar,6.3
+VRSN,34.6,86.0,False,168,ttm,34.6,ttm,False,,edgar,13.9
+VSNT,6.9,69.0,False,13,ttm,6.9,ttm,False,,yahoo,1.0
+WAT,1586.2,,,168,ttm,1586.2,ttm,True,Kâr çok düşük — F/K karşılaştırması anlamsız,edgar,13.9
+WDC,13.1,19.0,True,124,ttm,13.1,ttm,False,,edgar,13.9
+WDFC,36.3,52.0,False,168,ttm,36.3,ttm,False,,edgar,13.9
+WFRD,13.6,33.0,True,49,ttm,13.6,ttm,False,,yahoo,4.0
+WING,34.5,5.0,True,139,ttm,34.5,ttm,False,,edgar,11.5
+WISE.L,23.7,40.0,True,42,turetilmis,,yillik,False,,yahoo,3.4
+WIT,14.2,7.0,True,46,ttm,14.2,ttm,False,,yahoo,3.8
+WKL.AS,16.4,24.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+WLTH,,,,0,F/K noktasi 4 (en az 12),,yok,False,,,
+WMT,43.0,96.0,False,168,ttm,43.0,ttm,False,,edgar,13.9
+WPM,28.6,14.0,True,49,ttm,28.6,ttm,False,,yahoo,4.0
+WSM,18.2,64.0,False,168,ttm,18.2,ttm,False,,edgar,13.9
+WST,41.7,43.0,True,168,ttm,41.7,ttm,False,,edgar,13.9
+WTS,25.7,40.0,True,153,ttm,25.7,ttm,False,,edgar,13.9
+WWD,36.1,86.0,False,168,ttm,36.1,ttm,False,,edgar,13.9
+XOM,14.8,59.0,False,49,ttm,14.8,ttm,False,,yahoo,4.0
+YETI,13.2,1.0,True,99,ttm,13.2,ttm,False,,edgar,8.2
+YOU,46.4,60.0,False,40,ttm,46.4,ttm,False,,yahoo,3.3
+ZS,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
+ZTS,12.5,4.0,True,168,ttm,12.5,ttm,False,,edgar,13.9

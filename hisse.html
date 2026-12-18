@@ -468,11 +468,11 @@ function ciz(d){
       <tr><td>${bl('FCF pozitif yıl')}</td><td>${m.fcf_yil!=null?Math.round(m.fcf_yil)+'/'+(m.fcf_yil_toplam||5)+' yıl pozitif':'—'}</td></tr>
       <tr><td>${bl('Seyreltme (yıllık)')}</td><td>${m.seyreltme!=null?fmt(m.seyreltme*100,2)+'%':'—'}</td></tr>
       <tr><td>${bl('Piyasa değeri')}</td><td>${m.piyasa_degeri!=null?(m.piyasa_degeri>=1e12?fmt(m.piyasa_degeri/1e12,2)+' trilyon $':fmt(m.piyasa_degeri/1e9,0)+' mlr $'):'—'}</td></tr>
-      <tr><td>${bl('F/K (güncel)')}${m.eps_tur==='ttm'?' (son 12 ay)':(m.eps_tur==='yillik'?' (yıllık)':'')}</td><td>${(d.bilgi&&d.bilgi.fk_guncel!=null)?fmt(d.bilgi.fk_guncel,1):'—'}</td></tr>
+      <tr><td>${bl('F/K (güncel)')}${m.eps_tur==='ttm'?' (son 12 ay)':(m.eps_tur==='yillik'?' (yıllık)':'')}</td><td>${m.pe_simdi!=null?fmt(m.pe_simdi,1):((d.bilgi&&d.bilgi.fk_guncel!=null)?fmt(d.bilgi.fk_guncel,1):'—')}</td></tr>
       <tr><td>${bl('PD/DD')}</td><td>${(d.bilgi&&d.bilgi.pddd!=null)?(d.bilgi.pddd<0?'negatif':fmt(d.bilgi.pddd,2)):'—'}</td></tr>
       <tr><td>${bl('ROE')}</td><td>${(d.bilgi&&d.bilgi.roe!=null)?fmt(d.bilgi.roe,1)+'%':'—'}</td></tr>
       <tr><td>${bl('Temettü verimi')}</td><td>${(d.bilgi&&d.bilgi.temettu!=null)?fmt(d.bilgi.temettu,2)+'%':'—'}</td></tr>
-      <tr><td>${bl('F/K yüzdeliği (ucuzluk)')}</td><td>${m.deger_not?m.deger_not:(m.pe_yuzdelik!=null?fmt(m.pe_yuzdelik,0):'—')}</td></tr>
+      <tr><td>${bl('F/K yüzdeliği (ucuzluk)')}</td><td>${dnot?dnot:(m.pe_yuzdelik!=null?fmt(m.pe_yuzdelik,0):'—')}</td></tr>
       <tr><td>${bl('Piotroski (0-9)')}</td><td>${m.piotroski!=null?Math.round(m.piotroski):'—'}</td></tr>
       <tr><td>${bl('Beneish')}</td><td>${m.beneish||'—'}</td></tr>
       <tr><td>${bl('EPV iskontosu')}</td><td>${m.epv!=null?fmt(m.epv*100,0)+'%':'—'}</td></tr>
@@ -897,6 +897,7 @@ function derinCiz(d){
 
   // --- tarihsel degerleme ---
   let degHtml = '';
+  const dnot = (m.deger_not && String(m.deger_not).toLowerCase() !== 'nan') ? String(m.deger_not) : '';
   const bistDeg = m.bist_deger === true;
   const anaYuz = (m.pe_yuzdelik!=null) ? m.pe_yuzdelik : (bistDeg ? m.pddd_yuzdelik : null);
   if (anaYuz!=null){
@@ -904,7 +905,7 @@ function derinCiz(d){
     const olcu = (m.pe_yuzdelik!=null) ? 'F/K' : 'PD/DD';
     const etiket = y<=20 ? 'tarihine göre çok ucuz' : y<=40 ? 'ucuz bölgede' : y<=60 ? 'normal aralıkta'
                   : y<=80 ? 'pahalı bölgede' : 'tarihine göre çok pahalı';
-    const pencere = bistDeg ? 'Nisan 2024’ten beri (TMS 29 dönemi)' : '5 yıllık aralıkta';
+    const pencere = bistDeg ? 'Nisan 2024’ten beri (TMS 29 dönemi)' : (m.gecmis_yil ? (Math.round(m.gecmis_yil) + ' yıllık geçmişte' + (m.gecmis_kaynak === 'edgar' ? ' (SEC verisi)' : '')) : '5 yıllık aralıkta');
     const kartlar = bistDeg
       ? riskKart('F/K', m.fk_simdi!=null ? okr(m.fk_simdi,1) : '—', m.banka ? 'bankada PD/DD esas alınır' : (m.fk_simdi==null ? 'son yıl zarar' : (m.pe_yuzdelik!=null ? 'yüzdelik %'+okr(m.pe_yuzdelik,0) : 'geçmiş yetersiz')))
         + riskKart('PD/DD', m.pddd_simdi!=null ? okr(m.pddd_simdi,2) : '—', m.pddd_yuzdelik!=null ? 'yüzdelik %'+okr(m.pddd_yuzdelik,0) : '—')
@@ -919,8 +920,8 @@ function derinCiz(d){
       <div class="izgara" style="margin-top:12px">${kartlar}</div>
       ${bistDeg ? '<div class="aciklama" style="margin-top:10px">Türkiye’de yüksek enflasyon ve TMS 29 (enflasyon muhasebesi) nedeniyle karşılaştırma yalnızca Nisan 2024’ten beri yapılır. Yeniden değerlenen özkaynak her yıl büyüdüğü için PD/DD yüzdeliği düşük çıkma eğilimindedir; F/K’yı ana ölçü alın.</div>' : ''}
     </div>`;
-  } else if (m.deger_not) {
-    degHtml = `<div class="panel"><h2>Tarihsel değerleme</h2><div class="aciklama" style="padding:12px;border:1px solid #31425f;border-radius:10px;color:#fbbf24">${m.deger_not}</div></div>`;
+  } else if (dnot) {
+    degHtml = `<div class="panel"><h2>Tarihsel değerleme</h2><div class="aciklama" style="padding:12px;border:1px solid #31425f;border-radius:10px;color:#fbbf24">${dnot}</div></div>`;
   }
 
   // --- sinyal gecmisi ---
