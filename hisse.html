@@ -472,7 +472,7 @@ function ciz(d){
       <tr><td>${bl('PD/DD')}</td><td>${(d.bilgi&&d.bilgi.pddd!=null)?(d.bilgi.pddd<0?'negatif':fmt(d.bilgi.pddd,2)):'—'}</td></tr>
       <tr><td>${bl('ROE')}</td><td>${(d.bilgi&&d.bilgi.roe!=null)?fmt(d.bilgi.roe,1)+'%':'—'}</td></tr>
       <tr><td>${bl('Temettü verimi')}</td><td>${(d.bilgi&&d.bilgi.temettu!=null)?fmt(d.bilgi.temettu,2)+'%':'—'}</td></tr>
-      <tr><td>${bl('F/K yüzdeliği (ucuzluk)')}</td><td>${dnot?dnot:(m.pe_yuzdelik!=null?fmt(m.pe_yuzdelik,0):'—')}</td></tr>
+      <tr><td>${bl('F/K yüzdeliği (ucuzluk)')}</td><td>${(m.deger_not && String(m.deger_not).toLowerCase()!=='nan') ? String(m.deger_not) : (m.pe_yuzdelik!=null?fmt(m.pe_yuzdelik,0):'—')}</td></tr>
       <tr><td>${bl('Piotroski (0-9)')}</td><td>${m.piotroski!=null?Math.round(m.piotroski):'—'}</td></tr>
       <tr><td>${bl('Beneish')}</td><td>${m.beneish||'—'}</td></tr>
       <tr><td>${bl('EPV iskontosu')}</td><td>${m.epv!=null?fmt(m.epv*100,0)+'%':'—'}</td></tr>
