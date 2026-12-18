@@ -1,0 +1,112 @@
+{
+ "baslangic": "2026-12-18",
+ "guncelleme": "2026-12-18",
+ "portfoy_getiri_%": 0.0,
+ "spy_getiri_%": 0.0,
+ "fark_%": 0.0,
+ "seri": [
+  {
+   "tarih": "2026-12-16",
+   "portfoy": 0.0,
+   "spy": 0.0
+  }
+ ],
+ "portfoy": [
+  {
+   "ticker": "HRB",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 46.86,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "VAR.OL",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 42.84,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "MAS",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 77.1,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "CF",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 107.07,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "MA",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 645.77,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "CHE",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 515.33,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "FIZZ",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 34.82,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "AUTO.L",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 564.6,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "RMD",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 237.1,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "RMV.L",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 540.4,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "OTIS",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 68.31,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "HRMY",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 37.08,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "LOPE",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 110.41,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "HMY",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 14.33,
+   "agirlik": 0.0666666666666666
+  },
+  {
+   "ticker": "WKL.AS",
+   "giris_tarihi": "2026-12-18",
+   "giris_fiyati": 94.14,
+   "agirlik": 0.0666666666666666
+  }
+ ],
+ "kurallar": {
+  "aday": "kalite kapısı → ucuz → skor → ilk 15, sektör≤3, eşit pay",
+  "tampon": "ilk 20 ve F/K yüzdelik≤60",
+  "rebalance": "Ocak/Nisan/Temmuz/Ekim ilk işlem günü"
+ },
+ "not": "Portföy getirisi başlangıç tarihinden itibaren fiyat getirisidir; işlem maliyeti/vergi canlı takipte yoktur."
+}
