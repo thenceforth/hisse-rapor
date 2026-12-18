@@ -163,6 +163,10 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     .para-not{font-size:10.5px;padding:6px 9px;margin-bottom:10px;line-height:1.4}
     .para-not-son{display:none}
   }
+.p-wrap{display:flex;flex-wrap:wrap;gap:6px 16px;white-space:normal}
+.p-item{white-space:nowrap;font-size:12.5px}
+.p-et{color:#8497b3;font-size:11px}
+@media(max-width:600px){.pine td.pv{white-space:normal}.p-wrap{gap:5px 10px}.p-item{white-space:normal}}
 </style>
 <script src="uyelik.js" defer></script>
 <script src="koruma.js" defer></script>
@@ -224,26 +228,27 @@ const PARA_SEMBOL = {USD:'$', EUR:'€', GBp:'p', GBP:'£', CHF:'Fr', SEK:'kr', 
                      DKK:'kr', PLN:'zł', TRY:'₺', CAD:'C$', AUD:'A$', JPY:'¥', HKD:'HK$', ILS:'₪'};
 const psembol = p => PARA_SEMBOL[p] || (p ? p + ' ' : '');
 const fmt = (v, b=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toLocaleString('tr-TR',{minimumFractionDigits:b,maximumFractionDigits:b});
+const dzHesapla = (d) => { const f=d.fiyat!=null?Number(d.fiyat):null, l=d['52l']!=null?Number(d['52l']):null, h=d['52h']!=null?Number(d['52h']):null; return {dipten:(f!=null&&l!=null&&f>0&&l>0)?(f/l-1)*100:null, zirveden:(f!=null&&h!=null&&h>0)?(f/h-1)*100:null}; };
   const BILGI = {
     'MA50': 'Son 50 işlem gününün ortalama kapanışı. Kısa-orta vade eğilimi gösterir.',
     'MA100': 'Son 100 işlem gününün ortalaması. Orta vade eğilimi.',
     'MA200': 'Son 200 işlem gününün ortalaması. Uzun vadeli trendin ana referansı; altındaysa trend bozulmuş sayılır.',
-    'Trend (günlük)': 'Fiyat 200 günlük ortalamanın üzerinde ve 50 > 200 ise yukarı; tersi aşağı; arası yatay.',
+    'Trend (günlük, MA50/200)': 'Fiyat 200 günlük ortalamanın üzerinde ve 50 > 200 ise yukarı; tersi aşağı; arası yatay.',
     'Haftalık': 'Haftalık kapanışların 30 haftalık ortalamaya göre yönü. Günlük sinyalin üst zaman dilimiyle uyumu.',
     'Aylık': 'Aylık kapanışların 10 aylık ortalamaya göre yönü. En yavaş ama en güvenilir trend filtresi.',
     'RSI': 'Göreceli Güç Endeksi (14 gün, Wilder). 70 üstü aşırı alım, 30 altı aşırı satım. Trend içinde uzun süre uçta kalabilir.',
-    'Dipten': 'Fiyatın son 52 haftanın en düşüğünden yüzde kaç yukarıda olduğu.',
-    'Zirveden': 'Fiyatın son 52 haftanın en yükseğinden yüzde kaç aşağıda olduğu (negatif değer).',
-    '52 hafta yüksek': 'Son 252 işlem gününün en yüksek fiyatı.',
-    '52 hafta düşük': 'Son 252 işlem gününün en düşük fiyatı.',
-    'ROIC (mevcut yılların ortalaması)': 'Yatırılan sermayenin getirisi: NOPAT / (özkaynak + borç). %15 üzeri kaliteli sayılır.',
+    'Dipten': 'Fiyatın son 252 işlem gününün en düşük kapanışından yüzde kaç yukarıda olduğu.',
+    'Zirveden': 'Fiyatın son 252 işlem gününün en yüksek kapanışından yüzde kaç aşağıda olduğu (negatif değer).',
+    '52 hafta yüksek (kapanış)': 'Son 252 işlem gününün en yüksek kapanışı.',
+    '52 hafta düşük (kapanış)': 'Son 252 işlem gününün en düşük kapanışı.',
+    'ROIC (ortalama)': 'Yatırılan sermayenin getirisi: NOPAT / (özkaynak + borç). %15 üzeri kaliteli sayılır.',
     'ROIC istikrarı (std/ort)': 'ROIC oynaklığı: standart sapma / ortalama. 0.35 altı istikrarlı, üzeri dalgalı kârlılık.',
     'FCF − SBC marjı': 'Serbest nakit akışından hisse bazlı ödemeler (SBC) düşüldükten sonra ciroya oranı. Teknoloji şirketlerinde SBC gerçek bir maliyettir; bu satır olmadan nakit akışı olduğundan iyi görünür.',
     'Büyüme açığı': 'Fiyatın ima ettiği büyüme eksi gerçekleşen 3-4 yıllık ciro büyümesi (puan). Pozitif = piyasa geçmişten daha fazlasını fiyatlıyor (pahalı); negatif = geçmişin altında fiyatlıyor.',
     'ROIC değişimi': 'Son yılın ROIC’i ile 3 yıl öncekinin farkı (puan). Pozitif = kârlılık güçleniyor; kapi eşiği hep aynı kalsa da yön önemli.',
     'Nakit/Kâr değişimi': 'CFO/NI oranının 3 yıl öncesine göre değişimi. Pozitif = kârın nakde dönüşümü iyileşiyor.',
     'Net Borç / FAVÖK': 'Net borcun FAVÖK’e oranı. 1.5 altı sağlıklı, negatif değer net nakit demek.',
-    'Nakit / Kâr (CFO/NI)': 'Faaliyet nakit akışı / net kâr. 1.0 üzeri kârın nakde dönüştüğünü gösterir; düşükse muhasebe riski.',
+    'Nakit dönüşümü ((CFO−SBC)/kâr)': 'Faaliyet nakit akışından hisse bazlı ödemeler düşüldükten sonraki tutar / net kâr. 1.0 üzeri kârın nakde dönüştüğünü gösterir; düşükse muhasebe riski.',
     'FCF pozitif yıl': 'Son yıllarda serbest nakit akışının pozitif olduğu yıl sayısı.',
     'Seyreltme (yıllık)': 'Hisse sayısındaki yıllık değişim. Pozitif = sulandırma, negatif = geri alım.',
     'Piyasa değeri': 'Şirketin borsadaki toplam değeri.',
@@ -252,12 +257,12 @@ const fmt = (v, b=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).
     'ROE': 'Özkaynak kârlılığı: net kâr / özkaynak. %20 üzeri güçlü; borçla şişirilmiş olabilir, ROIC ile birlikte okunmalı.',
     'Temettü verimi': 'Yıllık temettü / fiyat. Kâr payı getirisi; %0 ise temettü dağıtılmıyor.',
     'F/K yüzdeliği (ucuzluk)': 'Şirketin kendi 5 yıllık F/K aralığındaki yeri. Düşük = tarihine göre ucuz, 100 = en pahalı.',
-    'Piotroski (0-9)': 'Muhasebe kalitesi puanı: kârlılık, borç, likidite, hisse ihracı ve verimlilik. 7+ güçlü, 3- zayıf.',
+    'Piotroski (0-9)': 'Finansal güç puanı: kârlılık, borç, likidite, hisse ihracı ve verimlilik. 7+ güçlü, 3- zayıf.',
     'Beneish': 'Muhasebe manipülasyon uyarısı. temiz / gri / riskli.',
     'EPV iskontosu': 'Büyümesiz kâr gücü değerine göre iskonto. Pozitif = EPV fiyatın üzerinde (ucuz), negatif = pahalı.',
     'Fiyatın ima ettiği büyüme': 'Mevcut fiyatın içinde varsayılan yıllık büyüme. Yüksekse piyasa çok şey fiyatlamış.',
-    'Göreceli güç (S&P 500\'e karşı)': 'Hissenin getirisinden S&P 500 getirisi çıkarılmış hali. Pozitif = endeksten güçlü.',
-    'Beta': 'Hissenin S&P 500’e duyarlılığı. 1 = endeksle aynı, 0.5 = yarı oynak, 1.5 = bir buçuk kat.',
+    'Göreceli güç (S&P 500\'e karşı)': 'Hissenin getirisinden kendi yerel endeksinin (ABD’de S&P 500) getirisi çıkarılmış hali. Pozitif = endeksten güçlü.',
+    'Beta': 'Hissenin kendi yerel endeksine (ABD’de S&P 500) haftalık getirilerle duyarlılığı. 1 = endeksle aynı, 0.5 = yarı duyarlı, 1.5 = bir buçuk kat.',
     'Günlük hacim (20g ort.)': 'Son 20 günün ortalama işlem hacmi (para birimi cinsinden). Likidite göstergesi.',
     'Trend süresi': 'Fiyatın kaç gündür 200 günlük ortalamanın aynı tarafında olduğu.',
     'Destek (20g)': 'Son 20 günün en düşüğü (destek) ve en yükseği (direnç).',
@@ -372,6 +377,7 @@ function ciz(d){
   if (!d.metrik) d.metrik = {};
   $('icerik').className = '';
   const m = d.metrik || {};
+  const dnot = (m.deger_not && String(m.deger_not).toLowerCase() !== 'nan') ? String(m.deger_not) : '';
   const et = m.etiket || ((d.__kilitli && !d.analiz_ozet) ? '🔒 üyelere özel' : '—');
   const renk = d.degisim >= 0 ? 'var(--grn)' : 'var(--red)';
   $('ust').innerHTML = `
@@ -429,54 +435,31 @@ function ciz(d){
   </div>
 
   <div class="panel">
-    <h2>Pine paneli</h2>
+    <h2>Teknik panel</h2>
     <table class="pine" id="pine"></table>
-  </div>
-
-  <div class="panel">
-    <h2>Ek göstergeler</h2>
-    <div class="izgara" id="ek"></div>
   </div>
 
   <div id="derin"></div>
 
-  <div class="panel ucretli" data-baslik="Teknik durum (yorum)">
-    <h2>Teknik durum</h2>
-    <div class="izgara">
-      <div class="kut"><div class="k">${bl('Trend (günlük)')}</div><div class="v">${tr.gunluk||'—'}</div></div>
-      <div class="kut"><div class="k">${bl('Haftalık')}</div><div class="v">${tr.haftalik||'—'}</div></div>
-      <div class="kut"><div class="k">${bl('Aylık')}</div><div class="v">${tr.aylik||'—'}</div></div>
-      <div class="kut"><div class="k">${bl('RSI')}</div><div class="v">${fmt(d.rsi[d.rsi.length-1],1)}</div></div>
-      <div class="kut"><div class="k">${bl('Dipten')}</div><div class="v">${m.dipten!=null?fmt(m.dipten,1)+'%':'—'}</div></div>
-      <div class="kut"><div class="k">${bl('Zirveden')}</div><div class="v">${m.zirveden!=null?fmt(m.zirveden,1)+'%':'—'}</div></div>
-      <div class="kut"><div class="k">${bl('52 hafta yüksek')}</div><div class="v">${fmt(d['52h'])}</div></div>
-      <div class="kut"><div class="k">${bl('52 hafta düşük')}</div><div class="v">${fmt(d['52l'])}</div></div>
-    </div>
-  </div>
-
   <div class="panel">
     <h2>Kalite ve değerleme</h2>
     <table>
-      <tr><td>${bl('ROIC (5 yıl ortalama)')}</td><td>${m.roic!=null?fmt(m.roic*100,1)+'%':'—'}</td></tr>
+      <tr><td>${bl('ROIC (ortalama)')}${m.roic_yil ? ` (${m.roic_yil} yıl)` : ''}</td><td>${m.roic!=null?((m.roic_not && /tavan|kirp/i.test(String(m.roic_not))) ? '≥%200 (tavan)' : fmt(m.roic*100,1)+'%'):'—'}</td></tr>
       <tr><td>${bl('ROIC istikrarı (std/ort)')}</td><td>${m.roic_stabilite!=null?fmt(m.roic_stabilite,2):'—'}</td></tr>
       <tr><td>${bl('FCF − SBC marjı')}</td><td>${(d.zengin&&d.zengin.fcf_sbc_marj!=null)?`<span style="color:${d.zengin.fcf_sbc_marj>0?'#10b981':'#ef4444'}">${fmt(d.zengin.fcf_sbc_marj,1)}%</span>`:'—'}</td></tr>
-      <tr><td>${bl('Büyüme açığı')}</td><td>${(d.zengin&&d.zengin.buyume_acik!=null)?`<span style="color:${d.zengin.buyume_acik>5?'#ef4444':d.zengin.buyume_acik<-5?'#10b981':'#94a3b8'}">${d.zengin.buyume_acik>0?'+':''}${fmt(d.zengin.buyume_acik,0)} puan</span>`:'—'}</td></tr>
+      <tr><td>${bl('Büyüme açığı')} <span class="dim" style="font-size:11px">(geçmiş ${(d.zengin && d.zengin.buyume_yil) ? d.zengin.buyume_yil : 3} yıl ciro büyümesine göre${(d.zengin && d.zengin.analist_buyume!=null)?' · analist beklentisi %'+fmt(d.zengin.analist_buyume,1):''})</span></td><td>${(d.zengin&&d.zengin.buyume_acik!=null)?`<span style="color:${d.zengin.buyume_acik>5?'#ef4444':d.zengin.buyume_acik<-5?'#10b981':'#94a3b8'}">${d.zengin.buyume_acik>0?'+':''}${fmt(d.zengin.buyume_acik,0)} puan</span>`:'—'}</td></tr>
       <tr><td>${bl('ROIC değişimi')}</td><td>${(d.zengin&&d.zengin.roic_delta!=null)?`<span style="color:${d.zengin.roic_delta>0?'#10b981':'#ef4444'}">${d.zengin.roic_delta>0?'+':''}${fmt(d.zengin.roic_delta,1)} puan</span>`:'—'}</td></tr>
       <tr><td>${bl('Nakit/Kâr değişimi')}</td><td>${(d.zengin&&d.zengin.cfo_ni_delta!=null)?`<span style="color:${d.zengin.cfo_ni_delta>0?'#10b981':'#ef4444'}">${d.zengin.cfo_ni_delta>0?'+':''}${fmt(d.zengin.cfo_ni_delta,2)}</span>`:'—'}</td></tr>
       <tr><td>${bl('Net Borç / FAVÖK')}</td><td>${fmt(m.net_borc_favok)}</td></tr>
-      <tr><td>${bl('Nakit / Kâr (CFO/NI)')}</td><td>${fmt(m.cfo_ni)}</td></tr>
+      <tr><td>${bl('Nakit dönüşümü ((CFO−SBC)/kâr)')}</td><td>${fmt(m.nakit_donusum)}</td></tr>
       <tr><td>${bl('FCF pozitif yıl')}</td><td>${m.fcf_yil!=null?Math.round(m.fcf_yil)+'/'+(m.fcf_yil_toplam||5)+' yıl pozitif':'—'}</td></tr>
       <tr><td>${bl('Seyreltme (yıllık)')}</td><td>${m.seyreltme!=null?fmt(m.seyreltme*100,2)+'%':'—'}</td></tr>
       <tr><td>${bl('Piyasa değeri')}</td><td>${m.piyasa_degeri!=null?(m.piyasa_degeri>=1e12?fmt(m.piyasa_degeri/1e12,2)+' trilyon $':fmt(m.piyasa_degeri/1e9,0)+' mlr $'):'—'}</td></tr>
-      <tr><td>${bl('F/K (güncel)')}${m.eps_tur==='ttm'?' (son 12 ay)':(m.eps_tur==='yillik'?' (yıllık)':'')}</td><td>${m.pe_simdi!=null?fmt(m.pe_simdi,1):((d.bilgi&&d.bilgi.fk_guncel!=null)?fmt(d.bilgi.fk_guncel,1):'—')}</td></tr>
+      <tr><td>${bl('F/K (güncel)')}${m.eps_tur==='ttm'?' (son 12 ay)':(m.eps_tur==='yillik'?' (yıllık)':'')}</td><td>${m.pe_simdi!=null?fmt(m.pe_simdi,1):'—'}</td></tr>
       <tr><td>${bl('PD/DD')}</td><td>${(d.bilgi&&d.bilgi.pddd!=null)?(d.bilgi.pddd<0?'negatif':fmt(d.bilgi.pddd,2)):'—'}</td></tr>
       <tr><td>${bl('ROE')}</td><td>${(d.bilgi&&d.bilgi.roe!=null)?fmt(d.bilgi.roe,1)+'%':'—'}</td></tr>
-      <tr><td>${bl('Temettü verimi')}</td><td>${(d.bilgi&&d.bilgi.temettu!=null)?fmt(d.bilgi.temettu,2)+'%':'—'}</td></tr>
-      <tr><td>${bl('F/K yüzdeliği (ucuzluk)')}</td><td>${(m.deger_not && String(m.deger_not).toLowerCase()!=='nan') ? String(m.deger_not) : (m.pe_yuzdelik!=null?fmt(m.pe_yuzdelik,0):'—')}</td></tr>
-      <tr><td>${bl('Piotroski (0-9)')}</td><td>${m.piotroski!=null?Math.round(m.piotroski):'—'}</td></tr>
+      <tr><td>${bl('Piotroski (0-9)')}</td><td>${m.piotroski!=null?Math.round(m.piotroski):'—'}${(m.piotroski!=null && m.piotroski_n && m.piotroski_n < 9)?' ('+m.piotroski_n+' kriterle ölçeklendi)':''}</td></tr>
       <tr><td>${bl('Beneish')}</td><td>${m.beneish||'—'}</td></tr>
-      <tr><td>${bl('EPV iskontosu')}</td><td>${m.epv!=null?fmt(m.epv*100,0)+'%':'—'}</td></tr>
-      <tr><td>${bl('Fiyatın ima ettiği büyüme')}</td><td>${m.ima_buyume!=null?fmt(m.ima_buyume*100,1)+'%':'—'}</td></tr>
     </table>
   </div>`;
 
@@ -729,7 +712,7 @@ function donusCiz(d){
       <div class="donus-metin">
         <span class="rozet" style="background:${renk}22;color:${renk}">${etiket}</span>
         <div style="margin-top:6px">${r.yorum}</div>
-      ${r.dipten!=null?`<div style="font-size:12px;color:#5b6b86;margin-top:4px">Dipten uzaklık: %${r.dipten}</div>`:''}</div>
+      ${dzHesapla(d).dipten!=null?`<div style="font-size:12px;color:#5b6b86;margin-top:4px">Dipten uzaklık: %${fmt(dzHesapla(d).dipten,1)}</div>`:''}</div>
     </div>
     <div class="cubuk"><div style="width:${bar}%;background:linear-gradient(90deg,${renk},${renk}88)"></div></div>
     <table class="pine">${bilesen}</table>`;
@@ -828,7 +811,7 @@ function girisCiz(d){
       <div class="donus-yuzde" style="color:${renk}">${sk.toFixed(0)}</div>
       <div class="donus-metin"><span class="rozet" style="background:${renk}22;color:${renk}">${etiket}</span>
         <div style="margin-top:6px;color:#8497b3;font-size:12.5px">
-          Değerleme, muhasebe kalitesi, RSI zamanlaması ve uzun trend yakınlığı birlikte puanlanır.
+          Değerleme, finansal güç (Piotroski), RSI zamanlaması ve uzun trend yakınlığı birlikte puanlanır.
           ★ kısa liste <b>kalite</b>yi, giriş skoru <b>zamanlama + fiyat</b>ı ölçer.</div></div>
     </div>
     <div class="cubuk"><div style="width:${Math.max(2,Math.min(100,sk))}%;background:linear-gradient(90deg,${renk},${renk}88)"></div></div>
@@ -849,9 +832,11 @@ function derinCiz(d){
   const el = document.getElementById('derin');
   if (!el) return;
   const r = d.risk || {};
+  const p = d.panel || {};
   const sg = d.sinyal_gecmisi || {};
   const ce = d.ceyrek || [];
   const m = d.metrik || {};
+  const dnot = (m.deger_not && String(m.deger_not).toLowerCase() !== 'nan') ? String(m.deger_not) : '';
   const renk = v => v >= 0 ? '#10b981' : '#ef4444';
   const okr = (v,n=1) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toFixed(n);
 
@@ -859,14 +844,16 @@ function derinCiz(d){
   const riskKart = (k,v,alt,renk2) => `<div class="kut"><div class="k">${k}</div>
       <div class="v" style="color:${renk2||'#e6edf7'}">${v}</div>
       ${alt?`<div class="k" style="margin-top:4px;text-transform:none;letter-spacing:0">${alt}</div>`:''}</div>`;
+  const e = d.ek || {};
+  const eAd = (e.endeks_adi === 'SPY' || !e.endeks_adi) ? 'S&P 500' : e.endeks_adi;
+  const stR = p.stop || {};
   const riskHtml = `
     <div class="panel ucretli" data-baslik="Risk özeti"><h2>Risk özeti</h2><div class="izgara">
-      ${riskKart(bl('Beta'), okr(d.ek && d.ek.beta, 2), 'S&P 500’e göre')}
-      ${riskKart('Yıllık oynaklık', r.vol!=null?'%'+okr(r.vol):'—', 'getiri sapması')}
-      ${riskKart('Maks. düşüş (1 yıl)', r.dd1y!=null?'%'+okr(r.dd1y):'—', 'tepeden dibe', '#ef4444')}
-      ${riskKart('Maks. düşüş (2 yıl)', r.dd2y!=null?'%'+okr(r.dd2y):'—', 'tepeden dibe', '#ef4444')}
-      ${riskKart('Destek mesafesi', d.ek && d.ek.destek20!=null ? '%'+okr((d.fiyat/d.ek.destek20-1)*100) : '—', 'destek '+ (d.ek && d.ek.destek20!=null ? psembol(d.para)+okr(d.ek.destek20) : ''))}
-      ${riskKart('52 hafta aralığı', d['52l']!=null ? psembol(d.para)+okr(d['52l'],0)+' – '+psembol(d.para)+okr(d['52h'],0) : '—', 'düşük – yüksek')}
+      ${riskKart(bl('Beta'), okr(e.beta, 2), eAd + ' · haftalık, 2 yıl')}
+      ${riskKart('Oynaklık (yıllık)', r.vol!=null?'%'+okr(r.vol):'—', '20g %'+okr(e.vol20,1)+' · 60g %'+okr(p.vol,1))}
+      ${riskKart(bl('Günlük ATR'), p.atr!=null?'%'+okr(p.atr,1):'—', 'ortalama gün içi hareket')}
+      ${riskKart('Maks. düşüş', r.dd1y!=null?'%'+okr(r.dd1y,1):'—', '2 yıl %'+okr(r.dd2y,1), '#ef4444')}
+      ${riskKart('Zarar-kes', stR.seviye!=null?okr(stR.seviye,2):'—', '%'+okr(stR.pct,1)+' · risk/ödül '+okr(stR.rr,1))}
     </div></div>`;
 
   // --- ceyreklik temel veriler ---
@@ -897,7 +884,6 @@ function derinCiz(d){
 
   // --- tarihsel degerleme ---
   let degHtml = '';
-  const dnot = (m.deger_not && String(m.deger_not).toLowerCase() !== 'nan') ? String(m.deger_not) : '';
   const bistDeg = m.bist_deger === true;
   const anaYuz = (m.pe_yuzdelik!=null) ? m.pe_yuzdelik : (bistDeg ? m.pddd_yuzdelik : null);
   if (anaYuz!=null){
@@ -905,7 +891,8 @@ function derinCiz(d){
     const olcu = (m.pe_yuzdelik!=null) ? 'F/K' : 'PD/DD';
     const etiket = y<=20 ? 'tarihine göre çok ucuz' : y<=40 ? 'ucuz bölgede' : y<=60 ? 'normal aralıkta'
                   : y<=80 ? 'pahalı bölgede' : 'tarihine göre çok pahalı';
-    const pencere = bistDeg ? 'Nisan 2024’ten beri (TMS 29 dönemi)' : (m.gecmis_yil ? (Math.round(m.gecmis_yil) + ' yıllık geçmişte' + (m.gecmis_kaynak === 'edgar' ? ' (SEC verisi)' : '')) : '5 yıllık aralıkta');
+    const gy = m.gecmis_yil!=null ? Number(m.gecmis_yil) : null;
+  const pencere = bistDeg ? 'Nisan 2024’ten beri (TMS 29 dönemi)' : (gy ? (gy.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' yıllık geçmişte' + (m.gecmis_kaynak === 'edgar' ? ' (SEC verisi)' : '') + (gy < 5 ? ' — kısa geçmiş, yüzdelik güvenilirliği düşük' : '')) : '10 yıllık aralıkta');
     const kartlar = bistDeg
       ? riskKart('F/K', m.fk_simdi!=null ? okr(m.fk_simdi,1) : '—', m.banka ? 'bankada PD/DD esas alınır' : (m.fk_simdi==null ? 'son yıl zarar' : (m.pe_yuzdelik!=null ? 'yüzdelik %'+okr(m.pe_yuzdelik,0) : 'geçmiş yetersiz')))
         + riskKart('PD/DD', m.pddd_simdi!=null ? okr(m.pddd_simdi,2) : '—', m.pddd_yuzdelik!=null ? 'yüzdelik %'+okr(m.pddd_yuzdelik,0) : '—')
@@ -932,13 +919,15 @@ function derinCiz(d){
       <span>${x.g21!=null?`21g <b style="color:${renk(x.g21)}">${x.g21>0?'+':''}${okr(x.g21)}%</b>`:''}
       ${x.g63!=null?` · 63g <b style="color:${renk(x.g63)}">${x.g63>0?'+':''}${okr(x.g63)}%</b>`:''}</span></div>`).join('');
     sinyalHtml = `
-    <div class="panel ucretli" data-baslik="Sinyal geçmişi"><h2>Sinyal geçmişi <span class="not">son 2 yıl · güçlü kurulum tekrarlandığında</span></h2>
+    <div class="panel ucretli" data-baslik="Sinyal geçmişi"><h2>Sinyal geçmişi <span class="not">son ${(sg.pencere_yil||2).toLocaleString('tr-TR',{maximumFractionDigits:1})} yıl · güçlü kurulum tekrarlandığında</span></h2>
       <div class="izgara" style="margin-bottom:12px">
-        ${riskKart('güçlü kurulum', sg.adet, 'son 2 yılda')}
+        ${riskKart('güçlü kurulum', sg.adet, `son ${(sg.pencere_yil||2).toLocaleString('tr-TR',{maximumFractionDigits:1})} yılda` + (sg.ham_adet&&sg.ham_adet!==sg.adet?` · ham ${sg.ham_adet} · bağımsız`:''))}
         ${riskKart('21 gün isabet', sg.isabet21!=null?'%'+sg.isabet21:'—', sg.ort21!=null?`ortalama ${sg.ort21>0?'+':''}${okr(sg.ort21)}%`:'')}
         ${riskKart('63 gün isabet', sg.isabet63!=null?'%'+sg.isabet63:'—', sg.ort63!=null?`ortalama ${sg.ort63>0?'+':''}${okr(sg.ort63)}%`:'')}
       </div>
+      ${sg.yetersiz?`<div class="aciklama" style="margin-bottom:10px;color:#fbbf24">Örneklem küçük (n=${sg.adet}) — istatistiksel anlamı zayıf.</div>`:''}
       ${liste}
+      <div class="dim" style="font-size:11px;margin-top:8px">Geçmiş test değerleme koşulunu içermez (yalnız teknik kural).</div>
     </div>`;
   }
 
@@ -947,142 +936,73 @@ function derinCiz(d){
 }
 
 function pineTablo(d){
-  const p = d.panel || {};
+  const p = d.panel || {}, e = d.ek || {}, zg = d.zengin || {}, r = d.risk || {}, tr = d.trend || {};
   const el = document.getElementById('pine');
   if (!el) return;
   if (!p || !p.skor){ el.innerHTML = '<tr><td class="pk">PANEL</td><td class="pv">veri yok</td></tr>'; return; }
   const ok = v => (v===null||v===undefined||(typeof v==='number' && isNaN(v))) ? '—' : v;
-  const okr = (v,n=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toFixed(n);
-  const sk = p.skorlar || {}, t = p.trend || {}, st = p.stop || {}, ip = p.iptal || {},
-        hc = p.hacim || {}, ds = p.ds || {}, mom = p.mom || {}, ts = p.test || {};
-  const ok1 = v => v>0 ? '<span style="color:#10b981">↑</span>' : v<0 ? '<span style="color:#ef4444">↓</span>' : '<span style="color:#8497b3">→</span>';
-  const renk = v => v>0 ? '#10b981' : v<0 ? '#ef4444' : '#8497b3';
-  const HELP = {
-    'YORUM': 'Otomatik yorum: trend uyumu, 52 haftalık konum, hacim teyidi ve momentum durumu tek tek değerlendirilir.',
-    'GRAFİK': 'Grafik periyodu ve gösterilen işlem günü sayısı. Tüm hesaplar günlük kapanışlara dayanır.',
-    'DÖNÜŞ': 'Dönüş sinyali gücü (0-4). Dört koşul: RSI aşırı bölgede, fiyat 52 haftalık uçta, hacim patlaması, 20 günlük ortalamanın ters tarafında. 3-4 puan güçlü, 1-2 puan zayıf.',
-    'SKOR': 'Dört alt skorun (trend, momentum, hacim, yön) ağırlıklı ortalaması, 0-100. Konsensüs, farklı zaman dilimlerinin aynı yönde olma yüzdesidir.',
-    'KONUM': 'Fiyatın 52 haftalık en düşük-en yüksek aralığındaki yeri. %0 dip, %100 zirve. Dönüş sinyalleri en çok %10-30 bandında güvenilirdir.',
-    'TREND': 'Uzun vade: fiyat 200 günlük ortalama üzerinde mi ve 50 > 200 mü. Kısa vade: fiyat 20 günlük ortalama üzerinde mi ve 20 > 50 mi.',
-    'ÜST TF': 'Haftalık grafiğin 30 haftalık ortalamaya göre yönü. Günlük sinyalin üst zaman dilimiyle uyumunu gösterir.',
-    'GÖRELİ': 'RSI (14 gün, Wilder) ve ATR (14 gün ortalama gerçek aralık). ATR%, günlük oynaklığın fiyata oranıdır.',
-    'STOP': 'Zarar-kes seviyesi: fiyatın 2×ATR altı. Risk/Ödül, hedefin (2×stop mesafesi) riske oranıdır. R/R 2.0 = 2 birim kazanç için 1 birim risk.',
-    'İPTAL': 'Giriş fikrinin geçersiz sayılacağı seviye. Fiyat bu seviyenin altına inerse tez bozulmuştur.',
-    'SKORLAR': 'T=trend (hareketli ortalamalar), M=momentum (RSI+MACD), H=hacim (işlem hacmi), Y=yön (trend uyumu). Her biri 0-100, ok yönü 50ye göre.',
-    'HACIM': 'Son günün hacmi, 20 günlük ortalamaya oranı. 1.5× üzeri teyit güçlü, 0.7× altı teyit yok.',
-    'OBV/MFI': 'OBV (On Balance Volume): yükselen günlerin hacmini ekleyip düşenlerinkini çıkarır — para akışının yönü. MFI (Money Flow Index): hacim ağırlıklı RSI, 80 üzeri aşırı alım, 20 altı aşırı satım.',
-    'D/S': 'Talep/Arz: son 20 günde yükselen günlerin ortalama hacmi (D) ile düşen günlerinki (S). D>S ise alıcı baskın. VWAP sapması: fiyatın 20 günlük hacim ağırlıklı ortalamaya uzaklığı.',
-    'BAĞLAM': 'Choppiness endeksi: 38 altı trend, 62 üstü yatay/karışık piyasa. Piyasa genişliği (kaç hisse yükseliyor) verisi bu sürümde yok.',
-    'REJİM': 'Uyum: günlük/haftalık/aylık trendden kaçı aynı yönde (0-3). ADX: trend gücü (25 üstü trend var, 50 üstü güçlü). Vol: yıllıklandırılmış oynaklık.',
-    'FİLTRE': 'Tuzak filtresi: fiyat 52 haftalık zirvede ve RSI 70 üzerindeyse skor 0.55 ile çarpılır (tepeden alımı engellemek için). Aynısı dip için de geçerli.',
-    'GEÇMİŞ': 'Son 7 işlem gününün durum kodu. I=güçlü kurulum, D=dip, T=tepe, K=zayıf, N=nötr.',
-    'UYARI': 'Skor ile trend yönü çelişiyorsa uyarı verir.',
-    'TEST': 'Son 2 yılda aynı kurallarla alıp satılsaydı: strateji getirisi, al-tut getirisi, işlem sayısı ve en kötü düşüş. Geçmiş performans gelecek garantisi değildir.',
-    'MOM': 'RSI (14), MACD histogramı (12-26) ve Stochastic (14). Üçü birlikte kısa vadeli momentumu gösterir.',
-  };
-  const sat = (k,v,cls='') => `<tr class="${cls}"><td class="pk">${HELP[k]?`<span class="bilgi" data-bilgi="${HELP[k].replace(/"/g,'&quot;')}">i</span>`:''}${k}</td><td class="pv ${cls==='yorum'?'yorum':''}">${v}</td></tr>`;
-  const bar = (r) => `<tr class="bar"><td colspan="2" class="bar"><div style="background:${r}"></div></td></tr>`;
-
-  // Donus
-  let donus = 'Dönüş sinyali yok';
-  const siddet = n => n>=4 ? 'güçlü' : n>=3 ? 'belirgin' : n>=2 ? 'orta' : 'zayıf';
-  if ((p.donus||'').startsWith('Tepe')){
-    const n = parseInt((p.donus.match(/(\d)/)||[0,0])[1]);
-    donus = `Tepe dönüş sinyali <b>${n}/4</b> — ${siddet(n)}`;
-  } else if ((p.donus||'').startsWith('Dip')){
-    const n = parseInt((p.donus.match(/(\d)/)||[0,0])[1]);
-    donus = `Dip dönüş sinyali <b>${n}/4</b> — ${siddet(n)}`;
-  }
-
-  // Konum
+  const f1 = (v,n=1) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toFixed(n).replace('.',',');
+  const f2 = (v,n=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toFixed(n).replace('.',',');
+  const okr = f2;
+  const dz = dzHesapla(d);
+  const sk = p.skorlar || {}, t = p.trend || {}, st = p.stop || {}, hc = p.hacim || {}, ds = p.ds || {}, mom = p.mom || {}, ts = p.test || {};
+  const eAd = (e.endeks_adi === 'SPY' || !e.endeks_adi) ? 'S&P 500' : e.endeks_adi;
+  const yonOk = v => v>0 ? '<span style="color:#10b981">↑</span>' : v<0 ? '<span style="color:#ef4444">↓</span>' : '<span style="color:#8497b3">→</span>';
+  const item = (k,v) => `<span class="p-item"><span class="p-et">${k}</span> <span class="p-deg">${v}</span></span>`;
+  const sat = (k,v) => `<tr><td class="pk">${k}</td><td class="pv"><div class="p-wrap">${v}</div></td></tr>`;
+  const help = (k,v,h) => `<tr><td class="pk"><span class="bilgi" data-bilgi="${String(h).replace(/"/g,'&quot;')}">i</span>${k}</td><td class="pv"><div class="p-wrap">${v}</div></td></tr>`;
   const p52 = p.p52;
-  const konum_yazi = p52>=85 ? 'zirveye çok yakın' : p52>=65 ? 'üst bölgede' : p52>=35 ? 'orta bölgede' : p52>=15 ? 'alt bölgede' : 'dibe çok yakın';
-
-  // Trend
-  const long_y = t.uzun==='Yuk' ? '<span style="color:#10b981">Yükseliş ↑</span>' : '<span style="color:#ef4444">Düşüş ↓</span>';
-  const kisa_y = t.kisa==='Yuk' ? '<span style="color:#10b981">Yükseliş ↑</span>' : '<span style="color:#ef4444">Düşüş ↓</span>';
-  const ust_y = (p.ust_tf==='Yukari') ? '<span style="color:#10b981">Yükseliş ↑</span>'
-              : (p.ust_tf==='Asagi') ? '<span style="color:#ef4444">Düşüş ↓</span>' : 'Yatay →';
-
-  // Skorlar
-  const skorSat = ['T','M','H','Y'].map((x,i) => {
-    const ad = ['Trend','Momentum','Hacim','Yön'][i];
-    const v = sk[x];
-    return `<span style="white-space:nowrap">${ad} <b>${ok(v)}</b> ${ok1((v??50)-50)}</span>`;
-  }).join(' · ');
-
-  // ADX yorumu
-  const adx_y = p.adx>=50 ? 'çok güçlü trend' : p.adx>=25 ? 'trend var' : 'trend zayıf';
-
-  // Gecmis
-  const gecmis = (p.gecmis||'').split(' ').map(c => {
-    const renk2 = {I:'#10b981', D:'#38bdf8', T:'#f59e0b', K:'#ef4444', N:'#475569'}[c] || '#475569';
-    return `<b style="color:${renk2}">${c}</b>`;
-  }).join(' ');
-
+  const skorlar = ['T','M','H','Y'].map((x,i)=>`${['Trend','Momentum','Hacim','Yön'][i]} <b>${ok(sk[x])}</b>`).join(' · ');
+  const hcYon = hc.durum==='Hacim destekli' ? 'alım hacmi' : ((hc.durum==='Satış hacmi'||hc.durum==='Satis hacmi') ? 'satış hacmi' : 'yön teyidi yok');
+  const denge = (p.yorum||[]).find(x=>String(x).includes('endeks dengeleme'));
+  const gecmis = (p.gecmis||'').split(' ').map(c=>`<b style="color:${{I:'#10b981',D:'#38bdf8',T:'#f59e0b',K:'#ef4444',N:'#475569'}[c]||'#475569'}">${c}</b>`).join(' ');
+  const bilesen = (p.yorum||[]).join('<br>');
+  const trend = [
+    item('Günlük (MA50/200)', tr.gunluk||'—'), item('Haftalık', tr.haftalik||'—'), item('Aylık', tr.aylik||'—'),
+    item('Kısa vade (MA20/50)', t.kisa==='Yuk'?'<span style="color:#10b981">↑</span>':'<span style="color:#ef4444">↓</span>'),
+    item('MA200', e.trend_gun!=null ? (Math.abs(e.trend_gun)+' gün '+(e.trend_gun>0?'üstünde':'altında')) : '—'),
+    item('ADX', ok(p.adx)), item('Uyum', p.uyum||'—')
+  ].join('');
+  const konum = [
+    item('52h aralığı', (p52!=null?'%'+f1(p52,0):'—')), item('Dipten', dz.dipten!=null?'+'+f1(dz.dipten):'—'), item('Zirveden', dz.zirveden!=null?f1(dz.zirveden):'—'),
+    item('52h düşük–yüksek (kapanış)', (d['52l']!=null&&d['52h']!=null)?f1(d['52l'])+'–'+f1(d['52h']):'—'),
+    item('10 yıllık konum', zg.konum10y!=null?('%'+f1(zg.konum10y,0)+' ('+f1(zg.konum10y_yil,1)+' yıl)'):'—'),
+    item('250 hf. ort. uzaklığı', zg.wma250_mesafe!=null?('%'+f1(zg.wma250_mesafe)):'—')
+  ].join('');
+  const momentum = [
+    item('RSI', (d.rsi&&d.rsi.length>2 ? f1(d.rsi[d.rsi.length-2],0)+' → '+f1(p.rsi,0) : f1(p.rsi,0))),
+    item('MACD', f1(mom.macd,2)), item('Stoch', f1(mom.stoch,0)), item('Skorlar T/M/H/Y', skorlar)
+  ].join('');
+  const hacim = [
+    item('Bugün', f2(hc.oran)+'× '+yonOk(p.rsi? (hc.durum==='Hacim destekli'?1:(hc.durum==='Satış hacmi'||hc.durum==='Satis hacmi'?-1:0)):0)+' '+hcYon),
+    item('20g ort.', e.hacim_ort_musd!=null?f1(e.hacim_ort_musd,1)+' M$':'—'),
+    item('OBV', ok(p.obv)+' '+((p.obv_yon==='yükseliyor')?'↑':(p.obv_yon==='düşüyor'?'↓':'→'))),
+    item('MFI', ok(p.mfi)+' '+((p.mfi_yon==='yükseliyor')?'↑':(p.mfi_yon==='düşüyor'?'↓':'→'))),
+    item('Talep/arz', f2(ds.d,1)+'M / '+f2(ds.s,1)+'M'),
+    item('VWAP uzaklığı', ds.vwap!=null?('%'+f1(ds.vwap)+' '+(ds.vwap>=0?'üzeri':'altı')):'—')
+  ].join('') + (denge ? `<div class="aciklama" style="margin-top:5px;font-size:11px">${denge}</div>`:'');
+  const goreli = [
+    item(eAd+' 1a', e['1a']!=null?f1(e['1a'])+'%':'—'), item('3a', e['3a']!=null?f1(e['3a'])+'%':'—'), item('6a', e['6a']!=null?f1(e['6a'])+'%':'—'),
+    (d.sektor_etf ? item('Sektör ETF 3a', (d.sektor_etf.a3>0?'+':'')+f1(d.sektor_etf.a3)+'% ('+d.sektor_etf.sembol+')') : '')
+  ].join('');
+  const destek = [
+    item('20g', f1(e.destek20)+' / '+f1(e.direnc20)), item('60g', f1(e.destek60)+' / '+f1(e.direnc60)),
+    item('Art arda gün', e.seri_gun!=null?(e.seri_gun>0?'+':'')+e.seri_gun:'—')
+  ].join('');
+  const skordan = [item('Pine skor', ok(p.skor)), item('Konsensüs', p.konsensus!=null?'%'+f1(p.konsensus,0):'—'), item('Tepe dönüş', p.donus||'—'), item('Tuzak filtresi', p.tuzak?('×'+f1(p.carpan||0.55,2)):'×1,0')].join('');
+  const test = ts.islem<5 ? `yetersiz örneklem (${ok(ts.islem)} işlem)` :
+    `<b>${f1(p.test_yil||2)} yıl</b> · strateji <b style="color:${(ts.getiri||0)>=0?'#10b981':'#ef4444'}">${f1(ts.getiri)}%</b> · al-tut ${f1(ts.ah)}% · ${ok(ts.islem)} işlem · en kötü düşüş ${f1(ts.dd)}%`;
+  const gecmisRows = `<b>Son 7 gün:</b> ${gecmis}<br><span style="font-weight:400;color:#5b6b86;font-size:11px">I = güçlü kurulum · D = dip · T = tepe · K = zayıf · N = nötr</span>`;
   el.innerHTML =
-    sat('GRAFİK', `Günlük grafik · ${d.bars.length} işlem günü`) + bar('#38bdf8') +
-    sat('DÖNÜŞ', donus) +
-    sat('SKOR', `Skor <b>${ok(p.skor)}</b> / 100 · Konsensüs <b>%${ok(p.konsensus)}</b> — ` +
-        (p.konsensus>=80 ? 'zaman dilimleri hemfikir' : p.konsensus>=50 ? 'kısmi uyum' : 'görüşler ayrışık')) +
-    sat('KONUM', `52 haftalık aralıkta <b>%${ok(p52)}</b> (${konum_yazi}) · 5 yıllık konum verisi yok`) +
-    sat('TREND', `Uzun vade: ${long_y} · Kısa vade: ${kisa_y} · RSI ${ok(p.rsi)} ${ok1((p.rsi||50)-50)}`) +
-    sat('ÜST TF', `Haftalık trend: ${ust_y}`) +
-    sat('GÖRELİ', `RSI ${ok(p.rsi)} · Günlük oynaklık (ATR) <b>%${ok(p.atr)}</b>`) +
-    sat('YORUM', (p.yorum||[]).join('<br>'), 'yorum') + bar('#f97316') +
-    sat('STOP', `Zarar-kes <b>${okr(st.seviye)}</b> (${okr(st.pct)}%) · Risk/Ödül <b>${okr(st.rr,1)}</b> · ATR payı %${okr(st.atr_pct)}`) +
-    sat('İPTAL', `İptal seviyesi <b>${okr(ip.seviye)}</b> — fiyatın %${okr(Math.abs(ip.yuzde||0))} altı`) + bar('#3b82f6') +
-    sat('SKORLAR', skorSat) + bar('#10b981') +
-    sat('HACIM', `Ortalamanın <b>${okr(hc.oran)}</b> katı ${hc.yon||''} — ` +
-        ((hc.oran||1) > 1.5 ? 'hacim teyidi güçlü'
-         : (hc.oran||1) > 1.1 ? 'ortalamanın hafif üzerinde'
-         : (hc.oran||1) < 0.7 ? 'hacim çok zayıf, teyit yok'
-         : 'hacim ortalama, teyit zayıf')) +
-    sat('OBV/MFI', `OBV <b>${ok(p.obv)}</b> ${p.obv_yon==='yükseliyor'?'<span style="color:#10b981">↑ yükseliyor</span>':'<span style="color:#ef4444">↓ düşüyor</span>'} · ` +
-        `MFI <b>${ok(p.mfi)}</b> ${p.mfi_yon==='yükseliyor'?'<span style="color:#10b981">↑ yükseliyor</span>':p.mfi_yon==='düşüyor'?'<span style="color:#ef4444">↓ düşüyor</span>':'<span style="color:#8497b3">→ yatay</span>'} ` +
-        (p.mfi>=80 ? '(aşırı alım)' : p.mfi<=20 ? '(aşırı satım)' : '(normal aralık)')) +
-    sat('D/S', `Talep <b>${okr(ds.d)}M</b> · Arz <b>${okr(ds.s)}M</b> · Fiyat VWAP'ın %${okr(Math.abs(ds.vwap||0))} ` +
-        ((ds.vwap||0) >= 0 ? 'üzerinde' : 'altında')) +
-    sat('BAĞLAM', `Piyasa rejimi: <b>${p.chop==='Trend'?'Trend':'Yatay/Karışık'}</b> · Piyasa genişliği verisi yok`) +
-    sat('REJİM', `Uyum <b>${p.uyum||'—'}</b> · ADX ${ok(p.adx)} (${adx_y}) · Yıllık oynaklık %${ok(p.vol)}`) +
-    sat('FİLTRE', `Ham skor ${ok(p.ham)} → ` + (p.tuzak
-        ? '<span style="color:#f59e0b">tuzak filtresi devrede (çarpan 0.55)</span>'
-        : 'tuzak filtresi yok (çarpan 1.0)')) +
-    sat('GEÇMİŞ', `Son 7 gün: ${gecmis}<br><span style="font-weight:400;color:#5b6b86;font-size:11px">I = güçlü kurulum · D = dip · T = tepe · K = zayıf · sat · N = nötr</span>`) +
-    sat('UYARI', p.uyari || '—') +
-    sat('TEST', `2 yıllık test: strateji <b style="color:${renk(ts.getiri)}">${okr(ts.getiri,1)}%</b> · ` +
-        `al-tut <b>${okr(ts.ah,1)}%</b> · ${ok(ts.islem)} işlem · en kötü düşüş ${okr(ts.dd,1)}%`) +
-    sat('MOM', `RSI ${ok(mom.rsi)} ${ok1((mom.rsi||50)-50)} · MACD <b>${okr(mom.macd)}</b> ` +
-        ((mom.macd||0)>=0?'(pozitif)':'(negatif)') + ` · Stoch ${ok(mom.stoch)}`);
-
-  // --- ek gostergeler ---
-  const e = d.ek || {};
-  const ekEl = document.getElementById('ek');
-  if (ekEl){
-    const kart = (k,v,alt='') => `<div class="kut"><div class="k">${k}</div><div class="v">${v}</div>` +
-        (alt?`<div class="k" style="margin-top:4px;text-transform:none;letter-spacing:0">${alt}</div>`:'') + `</div>`;
-    const gg = (etiket, v) => v===undefined ? '' :
-      `<span style="color:${renk(v)}">${etiket} ${v>0?'+':''}${okr(v,1)}%</span>`;
-    ekEl.innerHTML =
-      kart(bl('Göreceli güç (S&P 500\'e karşı)'),
-           e['3a']!=null ? `<span style="color:${renk(e['3a'])}">${e['3a']>0?'+':''}${okr(e['3a'],1)}%</span> <span style="font-size:12px;color:#5b6b86">(3 ay)</span>` : '—',
-           [gg('1 ay', e['1a']), gg('6 ay', e['6a'])].filter(Boolean).join(' · ') || '—') +
-      kart(bl('Beta'), okr(e.beta), 'S&P 500\'e göre oynaklık') +
-      kart(bl('Günlük hacim (20g ort.)'), e.hacim_ort_musd!=null ? okr(e.hacim_ort_musd,0)+' M$' : '—', 'işlem hacmi') +
-      kart(bl('Trend süresi'), e.trend_gun!=null ? Math.abs(e.trend_gun)+' gün' : '—',
-           e.trend_gun>0 ? 'MA200 üzerinde' : 'MA200 altında') +
-      kart(bl('Destek (20g)'), okr(e.destek20), 'direnç '+okr(e.direnc20)) +
-      kart(bl('Destek (60g)'), okr(e.destek60), 'direnç '+okr(e.direnc60)) +
-      kart(bl('Ardışık gün'), e.seri_gun!=null ? (e.seri_gun>0?'+':'')+e.seri_gun : '—',
-           e.seri_gun>0 ? 'üst üste yükseliş' : 'üst üste düşüş') +
-      kart(bl('20 günlük oynaklık'), e.vol20!=null ? '%'+okr(e.vol20,1) : '—', 'yıllıklandırılmış') +
-      ((d.sektor_etf)
-        ? kart('Sektör ETF (3 ay)',
-               '<span style="color:' + renk(d.sektor_etf.a3) + '">' +
-               (d.sektor_etf.a3 > 0 ? '+' : '') + okr(d.sektor_etf.a3, 1) + '%</span>',
-               d.sektor_etf.sembol + ' · ' + d.sektor)
-        : '');
-  }
+    help('Trend', trend, 'Günlük trend MA50/200; haftalık 30 haftalık ortalama; aylık 10 aylık ortalama; kısa vade MA20/50; MA200 üstünde/altında gün; ADX trend gücü; uyum kaç zaman diliminin aynı yönde olduğu.') +
+    help('Konum', konum, '52 haftalık kapanış aralığındaki yüzdelik konum; dipten/zirveden kapanış tabanlı; 10 yıllık konum ve 250 haftalık ortalama uzaklığı üyeler içindir.') +
+    help('Momentum', momentum, 'RSI(14): önceki kapanış → şimdi; MACD histogramı; Stochastic; T/M/H/Y skorları.') +
+    help('Hacim', hacim, 'Bugünün hacmi 20 gün ortalamasına göre; yön bugünün fiyat değişiminden; 20g ortalama M$; OBV/MFI; talep/arz; VWAP uzaklığı; endeks dengeleme notu.') +
+    help('Göreli güç', goreli, 'Hissenin kendi yerel endeksine göre 1/3/6 aylık getiri farkı; ABD hisselerinde ayrıca sektör ETF 3 aylık getirisi.') +
+    help('Destek / direnç', destek, 'Son 20/60 günün kapanış tabanlı en düşük/en yüksek seviyeleri; art arda gün.') +
+    help('Skor / dönüş', skordan, 'Pine skoru, konsensüs, tepe dönüş sinyali ve tuzak filtresi.') +
+    help('Geçmiş / test', gecmisRows + '<div style="margin-top:5px">'+test+'</div>', 'Son 7 günün sinyal harfleri ve uzun geçmişte aynı teknik kuralla test; değerleme koşulu içermez.') +
+    help('Yorum', bilesen + (p.uyari?`<div class="aciklama" style="font-size:11px;margin-top:5px">${p.uyari}</div>`:''), 'Otomatik yorum satırları: trend uyumu, 52 haftalık konum, hacim yönü ve momentum.');
 }
 
 let TF = 252;

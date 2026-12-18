@@ -1,0 +1,4 @@
+Contact: mailto:mehmetalper77@gmail.com
+Expires: 2027-12-19T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://uzunvade.net/.well-known/security.txt
