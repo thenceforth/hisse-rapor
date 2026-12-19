@@ -9,23 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  :root{--bg:#070c16;--bg2:#0d1829;--line:#1e2f4b;--txt:#e8eefb;--muted:#93a4c0;--dim:#63748f;--acc:#5b8cff;--grn:#34d399;--red:#f87171;--amb:#fbbf24;--vio:#a78bfa}
-  body{margin:0;padding:16px 14px 70px;background:radial-gradient(1100px 560px at 10% -10%,#13203a 0%,var(--bg) 55%);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  :root{--bg:var(--uv-bg);--bg2:var(--uv-bg);--line:var(--uv-surface2);--txt:#e8eefb;--muted:#93a4c0;--dim:#63748f;--acc:var(--uv-accent);--grn:var(--uv-green);--red:var(--uv-red);--amb:var(--uv-amber);--vio:#a78bfa}
+  body{margin:0;padding:16px 14px 70px;background:radial-gradient(1100px 560px at 10% -10%,var(--uv-surface2) 0%,var(--bg) 55%);color:var(--txt);font-family:Instrument Sans,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1500px;margin:0 auto}
   a{color:var(--acc);text-decoration:none}
   header{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
   .marka{display:flex;align-items:center;gap:7px;font-weight:800}
-  .logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#38bdf8,#34d399);color:#04121f;font-size:16px}
-  .kilit{font-size:9px;font-weight:900;color:#052e1b;background:#34d399;border-radius:999px;padding:2px 7px;letter-spacing:.4px}
+  .logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--uv-accent),var(--uv-green));color:var(--uv-bg);font-size:16px}
+  .kilit{font-size:9px;font-weight:900;color:var(--uv-bg);background:var(--uv-green);border-radius:999px;padding:2px 7px;letter-spacing:.4px}
   .sag{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted)}
   h1{margin:6px 0 2px;font-size:23px;letter-spacing:-.5px}
   .sub{font-size:12px;color:var(--muted);line-height:1.65;max-width:1050px}
   .uyari{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);border-radius:9px;padding:8px 11px;color:#fde68a;font-size:11px;line-height:1.6;margin:9px 0}
-  .btn{background:#132138;border:1px solid #263b59;color:#dbe7f7;border-radius:7px;padding:6px 10px;cursor:pointer;font:600 11.5px inherit;white-space:nowrap;display:inline-block}
-  .btn:hover{border-color:#38bdf8;color:#fff}
-  .btn.on{background:rgba(56,189,248,.14);border-color:#38bdf8;color:#dff3ff}
-  input,select{background:#0b1524;border:1px solid #263b59;border-radius:7px;color:#e8eefb;padding:6px 8px;font:11.5px inherit;outline:none}
-  input:focus,select:focus{border-color:#38bdf8}
+  .btn{background:var(--uv-surface2);border:1px solid var(--uv-line2);color:#dbe7f7;border-radius:7px;padding:6px 10px;cursor:pointer;font:600 11.5px inherit;white-space:nowrap;display:inline-block}
+  .btn:hover{border-color:var(--uv-accent);color:#fff}
+  .btn.on{background:rgba(56,189,248,.14);border-color:var(--uv-accent);color:#dff3ff}
+  input,select{background:var(--uv-bg);border:1px solid var(--uv-line2);border-radius:7px;color:#e8eefb;padding:6px 8px;font:11.5px inherit;outline:none}
+  input:focus,select:focus{border-color:var(--uv-accent)}
   .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:11px 0}
   .kart{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
   .kart .lb{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
@@ -34,18 +34,18 @@
   .izgara{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-bottom:10px}
   .panel{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:10px}
   .panel h2{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.9px;margin:0 0 8px}
-  .panel h2 span{color:#41506b;text-transform:none;letter-spacing:0;font-weight:500}
+  .panel h2 span{color:var(--uv-dim);text-transform:none;letter-spacing:0;font-weight:500}
   .mini{font-size:10.5px;color:var(--muted);line-height:1.55}
   .arac{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
   table{width:100%;border-collapse:collapse;font-size:10.5px}
-  th,td{padding:6px 6px;border-bottom:1px solid #14203a;text-align:right;white-space:nowrap}
-  th{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;background:#0e1a2c;cursor:pointer;z-index:2}
+  th,td{padding:6px 6px;border-bottom:1px solid var(--uv-surface2);text-align:right;white-space:nowrap}
+  th{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;background:var(--uv-surface);cursor:pointer;z-index:2}
   th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
-  tbody tr:hover td{background:#101c31}
+  tbody tr:hover td{background:var(--uv-surface2)}
   tbody tr.secili td{background:rgba(56,189,248,.07)}
-  .tbl-wrap{overflow:auto;max-height:420px;border:1px solid #17253b;border-radius:8px}
+  .tbl-wrap{overflow:auto;max-height:420px;border:1px solid var(--uv-surface);border-radius:8px}
   .sym{font-family:ui-monospace,monospace;font-weight:800;color:#eaf6ff}
-  .bar{height:6px;background:#16233b;border-radius:99px;overflow:hidden;flex:1;min-width:50px}
+  .bar{height:6px;background:var(--uv-surface2);border-radius:99px;overflow:hidden;flex:1;min-width:50px}
   .bar>i{display:block;height:100%;border-radius:99px}
   .sat{display:flex;align-items:center;gap:6px;font-size:10px;padding:3px 0;color:var(--muted);cursor:pointer}
   .sat span:first-child{width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -56,11 +56,18 @@
   .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:5px}
   .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
   @media(max-width:850px){.izgara{grid-template-columns:1fr}body{padding:10px 7px 45px}.sag{width:100%;margin-left:0}.sat span:first-child{width:120px}}
+
+/* GOREV_8 admin tema */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap");
+:root{--bg:#191919 !important;--bg2:#1f1f1f !important;--card:#1f1f1f !important;--card2:#2a2a2a !important;--line:#363636 !important;--line2:#454545 !important;--txt:#efefef !important;--text:#efefef !important;--muted:#9c9c9c !important;--dim:#7f7f7f !important;--acc:#8ab4f8 !important;--grn:#53c556 !important;--red:#f49090 !important;--ylw:#e3aa3d !important;--amb:#e3aa3d !important;--uv-bg:#191919;--uv-surface:#1f1f1f;--uv-surface2:#2a2a2a;--uv-hover:#262626;--uv-line:#363636;--uv-line2:#454545;--uv-text:#efefef;--uv-text2:#e5e5e5;--uv-muted:#9c9c9c;--uv-dim:#7f7f7f;--uv-accent:#8ab4f8;--uv-green:#53c556;--uv-red:#f49090;--uv-amber:#e3aa3d}
+html,body{background:#191919 !important;color:#efefef !important;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important}
+html body *{font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important;font-weight:400 !important}
+html body b,html body strong,html body th{font-weight:500 !important}
 </style>
 </head>
 <body>
 <div class="wrap" id="girisKart" style="display:none">
-  <div style="width:46px;height:46px;margin:0 auto 10px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#38bdf8,#34d399);color:#04121f;font-size:23px">🔒</div>
+  <div style="width:46px;height:46px;margin:0 auto 10px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--uv-accent),var(--uv-green));color:var(--uv-bg);font-size:23px">🔒</div>
   <h2>Yönetici girişi gerekli</h2><p>Performans raporu yalnızca admin yetkisiyle yüklenir.</p>
   <a class="btn" href="giris.html">Giriş yap</a>
 </div>
@@ -90,7 +97,7 @@
       <button class="btn" id="csv" type="button">⬇ CSV</button>
       <span class="mini" id="sayac" style="margin-left:auto"></span>
     </div>
-    <div class="legend"><span><i style="background:#34d399"></i>pozitif</span><span><i style="background:#f87171"></i>negatif</span><span>Endeks+ = aynı dönemde benchmarka göre fark</span></div>
+    <div class="legend"><span><i style="background:var(--uv-green)"></i>pozitif</span><span><i style="background:var(--uv-red)"></i>negatif</span><span>Endeks+ = aynı dönemde benchmarka göre fark</span></div>
     <div class="tbl-wrap"><table id="tablo"></table></div>
   </div>
 
@@ -130,8 +137,8 @@
       }).catch(function(){gate(true);});
   });
   function fmt(v,n,p){if(v===null||v===undefined||isNaN(v))return "—";return Number(v).toLocaleString("tr-TR",{minimumFractionDigits:n||0,maximumFractionDigits:n||0})+(p?"%":"");}
-  function renk(v){return v==null?"#63748f":v>=0?"#34d399":"#f87171";}
-  function hLink(t){return '<a class="sym" href="hisse.html?t='+encodeURIComponent(t)+'" target="_blank" rel="noopener" title="Hisse detay sayfasını aç" style="border-bottom:1px dotted #2b4a6e">'+t+' ↗</a>';}
+  function renk(v){return v==null?"#63748f":v>=0?"var(--uv-green)":"var(--uv-red)";}
+  function hLink(t){return '<a class="sym" href="hisse.html?t='+encodeURIComponent(t)+'" target="_blank" rel="noopener" title="Hisse detay sayfasını aç" style="border-bottom:1px dotted var(--uv-line2)">'+t+' ↗</a>';}
   function kpiCiz(){
     var d=P.detay;
     function av(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
@@ -165,7 +172,7 @@
     var bins=[[-100,-20],[-20,-10],[-10,0],[0,10],[10,20],[20,100]];
     var counts=bins.map(function(b){return P.detay.filter(function(x){return x.sinyal_getiri>=b[0]&&x.sinyal_getiri<b[1];}).length;});
     var mx=Math.max.apply(null,counts.concat([1]));
-    $("histogram").innerHTML=bins.map(function(b,i){return '<div class="sat"><span>'+b[0]+'% … '+b[1]+'%</span><span class="bar"><i style="width:'+Math.round(counts[i]/mx*100)+'%;background:'+(b[0]<0?"#f87171":"#34d399")+'"></i></span><b>'+counts[i]+'</b></div>';}).join("");
+    $("histogram").innerHTML=bins.map(function(b,i){return '<div class="sat"><span>'+b[0]+'% … '+b[1]+'%</span><span class="bar"><i style="width:'+Math.round(counts[i]/mx*100)+'%;background:'+(b[0]<0?"var(--uv-red)":"var(--uv-green)")+'"></i></span><b>'+counts[i]+'</b></div>';}).join("");
   }
   function detayFiltre(){
     var a=anahtarlar()[GRUP], out=P.detay.slice();
@@ -193,7 +200,7 @@
 </<script>
 if (location.search.indexOf("embed=1") >= 0) {
   var st = document.createElement("style");
-  st.textContent = "header{display:none!important}.wrap{padding-top:8px!important}body{background:#08111f!important}";
+  st.textContent = "header{display:none!important}.wrap{padding-top:8px!important}body{background:var(--uv-bg)!important}";
   document.head.appendChild(st);
 }
 </script>

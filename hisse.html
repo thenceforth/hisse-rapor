@@ -210,6 +210,9 @@ html body *:not(canvas){font-family:var(--uv-font) !important}
 @media(max-width:700px){.ai-grid{grid-template-columns:1fr}}
 
 html body #ht-yazi{font-weight:500 !important;font-family:var(--uv-font) !important}
+
+.temel-tarih{font-size:12px;color:var(--uv-dim);margin:-4px 0 10px;line-height:1.5}
+.temel-tarih.eski{color:var(--uv-amber)}
 </style>
 <script src="uyelik.js" defer></script>
 <script src="koruma.js" defer></script>
@@ -475,6 +478,14 @@ function aiYorumCiz(d){
   const w=document.querySelector('.wrap'); if (w && pnl.parentNode!==w) w.appendChild(pnl);
 }
 
+
+function temelTarihCiz(d){
+  const el=document.getElementById('temelTarih'); if(!el) return;
+  const t=d.temel_tarih||{}; const ft=s=>{if(!s)return ''; const [y,m,gg]=String(s).split('-'); return gg+'.'+m+'.'+y;};
+  let s='Temel veriler: '+(t.mali_yil ? (t.mali_yil+' mali yılı'+(t.mali_yil_sonu?' ('+ft(t.mali_yil_sonu)+')':'')) : 'mali yıl bilgisi yok') + ' · ' + (t.son_ceyrek ? ('son çeyrek: '+ft(t.son_ceyrek)) : 'yarıyıl sonuçları kaynakta yok');
+  el.textContent=s; el.className='temel-tarih'+(t.eski?' eski':'');
+}
+
 function seoGuncelle(d){
   var ad = (d.ad || d.ticker || "Hisse");
   var baslik = ad + " (" + d.ticker + ") Hisse Analizi — Uzun Vade";
@@ -574,6 +585,7 @@ function ciz(d){
 
   <div class="panel kalite-panel">
     <h2>Kalite ve değerleme</h2>
+    <div id="temelTarih" class="temel-tarih"></div>
     <table>
       <tr><td>${bl('ROIC (ortalama)')}${m.roic_yil ? ` (${m.roic_yil} yıl)` : ''}</td><td>${m.roic!=null?((m.roic_not && /tavan|kirp/i.test(String(m.roic_not))) ? '≥%200 (tavan)' : fmt(m.roic*100,1)+'%'):'—'}</td></tr>
       <tr><td>${bl('ROIC istikrarı (std/ort)')}</td><td>${m.roic_stabilite!=null?fmt(m.roic_stabilite,2):'—'}</td></tr>
@@ -586,7 +598,7 @@ function ciz(d){
       <tr><td>${bl('FCF pozitif yıl')}</td><td>${m.fcf_yil!=null?Math.round(m.fcf_yil)+'/'+(m.fcf_yil_toplam||5)+' yıl pozitif':'—'}</td></tr>
       <tr><td>${bl('Seyreltme (yıllık)')}</td><td>${m.seyreltme!=null?fmt(m.seyreltme*100,2)+'%':'—'}</td></tr>
       <tr><td>${bl('Piyasa değeri')}</td><td>${m.piyasa_degeri!=null?(m.piyasa_degeri>=1e12?fmt(m.piyasa_degeri/1e12,2)+' trilyon $':fmt(m.piyasa_degeri/1e9,0)+' mlr $'):'—'}</td></tr>
-      <tr><td>${bl('F/K (güncel)')}${m.eps_tur==='ttm'?' (son 12 ay)':(m.eps_tur==='yillik'?' (yıllık)':'')}</td><td>${m.deger_not==='son 12 ay zarar' ? '<span style="color:#f49090">zarar</span>' : (m.pe_simdi!=null?fmt(m.pe_simdi,1):'—')}</td></tr>
+      <tr><td>${bl('F/K (güncel)')} ${m.eps_tur==='ttm'?'(son 12 ay)':('('+(d.temel_tarih&&d.temel_tarih.mali_yil?d.temel_tarih.mali_yil+' yılı kârı':'yıllık kâr')+')')}</td><td>${m.deger_not==='son 12 ay zarar' ? '<span style="color:#f49090">zarar</span>' : (m.deger_not&&String(m.deger_not).includes('Kâr çok düşük') ? 'anlamlı değil (kâr çok düşük)' : (m.pe_simdi!=null?fmt(m.pe_simdi,1):'—'))}</td></tr>
       <tr><td>${bl('PD/DD')}</td><td>${(d.bilgi&&d.bilgi.pddd!=null)?(d.bilgi.pddd<0?'negatif':fmt(d.bilgi.pddd,2)):'—'}</td></tr>
       <tr><td>${bl('ROE')}</td><td>${(d.bilgi&&d.bilgi.roe!=null)?fmt(d.bilgi.roe,1)+'%':'—'}</td></tr>
       <tr><td>${bl('Piotroski (0-9)')}</td><td>${m.piotroski!=null?Math.round(m.piotroski):'—'}${(m.piotroski!=null && m.piotroski_n && m.piotroski_n < 9)?' ('+m.piotroski_n+' kriterle ölçeklendi)':''}</td></tr>
@@ -599,6 +611,7 @@ function ciz(d){
   pineTablo(d);
   derinCiz(d);
   aiYorumCiz(d);
+  temelTarihCiz(d);
   girisCiz(d);
   window.__para = d.para || '';
   canliYukle(d.ticker);
