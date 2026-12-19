@@ -455,7 +455,7 @@ function ciz(d){
       <tr><td>${bl('FCF pozitif yıl')}</td><td>${m.fcf_yil!=null?Math.round(m.fcf_yil)+'/'+(m.fcf_yil_toplam||5)+' yıl pozitif':'—'}</td></tr>
       <tr><td>${bl('Seyreltme (yıllık)')}</td><td>${m.seyreltme!=null?fmt(m.seyreltme*100,2)+'%':'—'}</td></tr>
       <tr><td>${bl('Piyasa değeri')}</td><td>${m.piyasa_degeri!=null?(m.piyasa_degeri>=1e12?fmt(m.piyasa_degeri/1e12,2)+' trilyon $':fmt(m.piyasa_degeri/1e9,0)+' mlr $'):'—'}</td></tr>
-      <tr><td>${bl('F/K (güncel)')}${m.eps_tur==='ttm'?' (son 12 ay)':(m.eps_tur==='yillik'?' (yıllık)':'')}</td><td>${m.pe_simdi!=null?fmt(m.pe_simdi,1):'—'}</td></tr>
+      <tr><td>${bl('F/K (güncel)')}${m.eps_tur==='ttm'?' (son 12 ay)':(m.eps_tur==='yillik'?' (yıllık)':'')}</td><td>${m.deger_not==='son 12 ay zarar' ? '<span style="color:#f49090">zarar</span>' : (m.pe_simdi!=null?fmt(m.pe_simdi,1):'—')}</td></tr>
       <tr><td>${bl('PD/DD')}</td><td>${(d.bilgi&&d.bilgi.pddd!=null)?(d.bilgi.pddd<0?'negatif':fmt(d.bilgi.pddd,2)):'—'}</td></tr>
       <tr><td>${bl('ROE')}</td><td>${(d.bilgi&&d.bilgi.roe!=null)?fmt(d.bilgi.roe,1)+'%':'—'}</td></tr>
       <tr><td>${bl('Piotroski (0-9)')}</td><td>${m.piotroski!=null?Math.round(m.piotroski):'—'}${(m.piotroski!=null && m.piotroski_n && m.piotroski_n < 9)?' ('+m.piotroski_n+' kriterle ölçeklendi)':''}</td></tr>
