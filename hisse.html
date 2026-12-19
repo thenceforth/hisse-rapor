@@ -61,7 +61,7 @@
   .cubuk{height:10px;background:var(--uv-surface2);border-radius:99px;overflow:hidden;margin-bottom:14px}
   .cubuk div{height:100%;border-radius:99px;transition:width .3s}
   .ust{position:sticky;top:0;z-index:12;background:rgba(31,31,31,.94);backdrop-filter:blur(10px);
-       padding:10px 0 10px;margin:0 0 10px;border-bottom:1px solid rgba(30,44,71,.7)}
+       padding:10px 0 10px;margin:0 0 10px;border-bottom:1px solid var(--uv-line)}
   /* masaustu: sag ustteki sabit menu basligin/ fiyatin uzerine binmesin */
   @media (min-width: 861px){
     .ust{padding-right:250px}
@@ -83,21 +83,27 @@
   #tvWrap iframe{width:100%!important;height:540px!important}
   .pine{width:100%;border-collapse:collapse;font-size:12.5px}
   .pine td{padding:7px 10px;border-bottom:1px solid var(--uv-surface2);vertical-align:top}
-  .pine .pk{color:var(--dim);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;width:124px;font-weight:700;white-space:nowrap}
-  .pine .pv{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#dbe6f5;font-weight:600;font-variant-numeric:tabular-nums}
+  .pine .pk{color:var(--uv-muted);font-size:12.5px;letter-spacing:normal;text-transform:none;width:132px;font-weight:500;white-space:nowrap}
+  .pine .pv{text-align:right;font-family:inherit;color:var(--uv-text2);font-weight:400;font-variant-numeric:tabular-nums}
   .pine tr.grp td{background:var(--uv-surface)}
-  .pine tr.grp .pk{color:#9fb3cd}
+  .pine tr.grp .pk{color:var(--uv-muted)}
   .pine .yorum{text-align:left;font-weight:500;color:var(--uv-text2);line-height:1.65;font-family:inherit}
-  .bilgi{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;
-          border:1px solid var(--uv-line2);color:#5b7ba8;font-size:9px;font-style:normal;font-weight:700;
-          margin-right:5px;cursor:help;vertical-align:middle}
-  .bilgi:hover{border-color:var(--uv-accent);color:var(--uv-accent)}
+  .bilgi{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;
+          border:1px solid var(--uv-line2);color:var(--uv-muted);font-size:10px;font-style:normal;font-weight:500;
+          margin-right:6px;cursor:help;vertical-align:middle;background:var(--uv-surface2)}
+  .bilgi:hover{border-color:var(--uv-amber);color:var(--uv-amber)}
   .ipbilgi{position:fixed;display:none;max-width:320px;background:var(--uv-surface);border:1px solid var(--uv-line2);
            border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.55;color:var(--uv-text2);z-index:50;
            box-shadow:0 10px 30px rgba(0,0,0,.55)}
   .pine .bar{padding:0;height:3px}
   .pine .bar div{height:3px}
-  .geri{font-size:13px;color:var(--muted)}
+  .geri{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:14px 0 16px;padding:6px;background:var(--uv-surface);border:1px solid var(--uv-line);border-radius:12px;font-size:12.5px;color:var(--uv-dim)}
+  .geri a{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;color:var(--uv-text2);text-decoration:none;line-height:1.2;font-weight:500}
+  .geri a:hover{background:var(--uv-surface2);color:var(--uv-text)}
+  .geri a.geri-ana{color:var(--uv-muted)}
+  .geri a.geri-ana:hover{color:var(--uv-text)}
+  .geri-ipucu{margin-left:auto;padding:6px 10px;color:var(--uv-dim);font-size:12px;white-space:nowrap}
+  @media(max-width:700px){.geri{gap:2px;padding:5px;margin:10px 0 12px}.geri a{padding:5px 8px;font-size:12px}.geri-ipucu{margin-left:0;padding:5px 8px}}
   @media print{
     body{background:#fff;color:#111;padding:0}
     .geri,.tfBtn,.bilgi,.ipucu,.ipbilgi,#palette{display:none !important}
@@ -165,6 +171,17 @@
 .p-item{white-space:nowrap;font-size:12.5px}
 .p-et{color:var(--uv-muted);font-size:11px}
 @media(max-width:600px){.pine td.pv{white-space:normal}.p-wrap{gap:5px 10px}.p-item{white-space:normal}}
+
+/* GOREV_7 teknik panel okunurluk */
+.pine{font-size:13.5px !important;line-height:1.6 !important}
+.pine td{padding:10px 12px !important}
+.pine .pk{width:150px !important;font-size:12.5px !important;color:var(--uv-muted) !important;line-height:1.45 !important;padding-top:12px !important;font-weight:500 !important}
+.pine .pv{font-family:var(--uv-font) !important;font-size:13.5px !important;line-height:1.55 !important;font-weight:400 !important;color:var(--uv-text2) !important}
+.p-wrap{gap:8px 22px !important}
+.p-item{font-size:13.5px !important;white-space:nowrap}
+.p-et{font-size:12px !important;color:var(--uv-muted) !important;margin-right:2px}
+.p-deg{font-weight:500 !important;color:var(--uv-text)}
+@media(max-width:700px){.pine .pk{width:118px !important}.pine td{padding:9px 6px !important}.p-wrap{gap:6px 14px !important}.p-item{font-size:12.5px !important}}
 </style>
 <script src="uyelik.js" defer></script>
 <script src="koruma.js" defer></script>
@@ -199,7 +216,7 @@
 
 
 <div class="wrap">
-  <div class="geri" id="ozetSayfaLink"><a href="index.html">← izleme listesine dön</a> · <a href="portfoy.html">💼 Portföy</a> · <a href="performans.html">📊 Performans</a> · <a href="sozluk.html">📖 Sözlük</a> · <a id="karsilastir" href="#" target="_blank">⇄ Karşılaştır</a> · <a id="sektorCmp" href="#" target="_blank">👥 Sektör karşılaştır</a> · <a href="#" id="yazdir">🖨 Yazdır / PDF</a> · <span style="color:var(--uv-dim)">Ctrl+K ile ara</span></div>
+  <nav class="geri" id="ozetSayfaLink" aria-label="Sayfa araçları"><a class="geri-ana" href="index.html">← İzleme listesine dön</a><a href="portfoy.html">💼 Portföy</a><a href="performans.html">📊 Performans</a><a href="sozluk.html">📖 Sözlük</a><a id="karsilastir" href="#" target="_blank">⇄ Karşılaştır</a><a id="sektorCmp" href="#" target="_blank">👥 Sektör karşılaştır</a><a href="#" id="yazdir">🖨 Yazdır / PDF</a><span class="geri-ipucu">Ctrl+K ile ara</span></nav>
   <div class="ust" id="ust"><div class="sol"><h1 id="t">…</h1></div></div>
   <div id="icerik">
     <div class="panel"><div class="iskelet iskelet-sar" style="height:320px"></div>
@@ -342,7 +359,7 @@ function ozetLink(d){
   try {
     var s = (d.ticker || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
     var k = document.getElementById("ozetSayfaLink");
-    if (k && s) k.innerHTML += ' · <a href="s/' + s + '.html" title="Bu hissenin statik özet sayfası">📄 özet sayfa</a>';
+    if (k && s) k.innerHTML += '<a href="s/' + s + '.html" title="Bu hissenin statik özet sayfası">📄 özet sayfa</a>';
   } catch (e) {}
 }
 
@@ -399,12 +416,17 @@ function ciz(d){
       <span><i style="background:var(--uv-accent)"></i>${bl('MA50')}</span>
       <span><i style="background:var(--uv-amber)"></i>${bl('MA100')}</span>
       <span><i style="background:#a78bfa"></i>${bl('MA200')}</span>
+      <span><i style="background:none;border-top:1px dashed #9c9c9c;height:0;width:18px"></i>52h/52l</span>
       <span style="margin-left:auto;color:var(--dim)">mum grafiği · <span id="tfEtiket">1 yıl</span> · RSI(14) altta</span>
       <span style="margin-left:8px">
-        <button class="tfBtn" data-tf="63">3A</button>
+        <button class="tfBtn" data-tf="5">1H</button>
+        <button class="tfBtn" data-tf="21">1A</button>
         <button class="tfBtn" data-tf="126">6A</button>
         <button class="tfBtn on" data-tf="252">1Y</button>
-        <button class="tfBtn" data-tf="0">2Y</button>
+        <button class="tfBtn" data-tf="504">2Y</button>
+        <button class="tfBtn" data-tf="1260">5Y</button>
+        <button class="tfBtn" data-tf="2016">8Y</button>
+        <button class="tfBtn" data-tf="3528">14Y</button>
         <button class="tfBtn" id="sektorBtn" title="Sektör endeksiyle karşılaştır">Sektör</button>
         <button class="tfBtn" id="tvBtn" title="TradingView grafiği">TradingView</button>
       </span>
@@ -1032,7 +1054,7 @@ document.addEventListener('click', e => {
   b.classList.add('on');
   TF = parseInt(b.dataset.tf, 10);
   const et = document.getElementById('tfEtiket');
-  if (et) et.textContent = TF === 63 ? '3 ay' : TF === 126 ? '6 ay' : TF === 252 ? '1 yıl' : '2 yıl';
+  if (et) et.textContent = TF === 5 ? '1 hafta' : TF === 21 ? '1 ay' : TF === 126 ? '6 ay' : TF === 252 ? '1 yıl' : TF === 504 ? '2 yıl' : TF === 1260 ? '5 yıl' : TF === 2016 ? '8 yıl' : TF === 3528 ? '14 yıl' : '1 yıl';
   if (window.SON_VERI) grafik(window.SON_VERI);
 });
 function seoGuncelle(d){
@@ -1054,7 +1076,7 @@ function grafik(d){
   window.SON_VERI = d;
   seoGuncelle(d);
   const cv = $('grafik');
-  const bars = TF > 0 ? d.bars.slice(-TF) : d.bars;
+  const bars = d.bars.slice(-TF);
   const ofset = d.bars.length - bars.length;
   const n = bars.length;
   const dar = window.innerWidth < 820;
@@ -1084,6 +1106,20 @@ function grafik(d){
     g.fillText(v.toFixed(2), W-sag+6, y+3);
   }
 
+  // 52 hafta yuksek/dusuk (yalniz gorunur aralikta; kesikli)
+  if (d['52h']!=null && d['52l']!=null) {
+    const seviyeler = [['52h', d['52h']], ['52l', d['52l']]];
+    g.lineWidth = 1; g.setLineDash([4,4]);
+    seviyeler.forEach(([ad, v]) => {
+      if (v < lo || v > hi) return;
+      const y = py(v);
+      g.strokeStyle = CV('muted'); g.beginPath(); g.moveTo(sol, y); g.lineTo(W-sag, y); g.stroke();
+      g.fillStyle = CV('muted'); g.font = '10px ui-monospace,monospace'; g.textAlign = 'right';
+      g.fillText(ad + ' ' + fmt(v), W-sag-4, y-4); g.textAlign = 'left';
+    });
+    g.setLineDash([]);
+  }
+
   // mumlar
   for (let i=0;i<n;i++){
     const b = bars[i], x = sol + i*cw + cw/2;
@@ -1108,7 +1144,7 @@ function grafik(d){
     }
     g.stroke();
   };
-  const kes = a => TF > 0 ? a.slice(-TF) : a;
+  const kes = a => a.slice(-TF);
   cizgi(kes(d.ma50), CV('accent')); cizgi(kes(d.ma100), CV('amber')); cizgi(kes(d.ma200), '#a78bfa');
 
   // Sektor cizgisi (kesikli, gri) — hissenin baslangicina gore normalize
@@ -1149,8 +1185,23 @@ function grafik(d){
     g.fillStyle = b.c >= b.o ? 'rgba(83,197,86,.35)' : 'rgba(244,144,144,.30)';
     g.fillRect(x - Math.max(1,cw*0.3), y2 - h, Math.max(1,cw*0.6), h);
   }
+  // 20 gunluk ortalama hacim
+  if (hv > 0) {
+    let toplam = 0; g.strokeStyle = CV('amber'); g.lineWidth = 1.2; g.beginPath(); let bas2 = true;
+    for (let i=0;i<n;i++) {
+      toplam += bars[i].v || 0; if (i >= 20) toplam -= bars[i-20].v || 0;
+      if (i < 19) continue;
+      const ort = toplam / 20, x = sol + i*cw + cw/2, y = y2 - (ort/hv)*hacimH;
+      if (bas2) { g.moveTo(x,y); bas2 = false; } else g.lineTo(x,y);
+    }
+    g.stroke();
+    g.fillStyle = CV('dim'); g.font = '10px ui-monospace,monospace';
+    g.fillText('20g ort. hacim', sol+2, y2 - hacimH - 2);
+  }
 
   // RSI paneli
+  g.fillStyle = 'rgba(244,144,144,.08)'; g.fillRect(sol, y3 - rsiH, W - sol - sag, rsiH * 0.30);
+  g.fillStyle = 'rgba(83,197,86,.08)'; g.fillRect(sol, y3 - rsiH * 0.30, W - sol - sag, rsiH * 0.30);
   g.strokeStyle = CV('surface2'); g.fillStyle = CV('dim');
   [30,50,70].forEach(v => {
     const y = y3 - (v/100) * rsiH;
