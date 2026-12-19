@@ -403,49 +403,73 @@ function aiYorumCiz(d){
   const kisaYuk=(p.trend&&p.trend.kisa==='Yuk');
   const guclu=[], zayif=[], tez=[], risk=[], izle=[];
   // --- tez ---
-  if (skor!=null){ if(skor>=65) tez.push('Pine skoru güçlü bölgede; trend, momentum ve hacim büyük ölçüde aynı yöne bakıyor'); else if(skor>=50) tez.push('Pine skoru nötr-ılımlı bölgede; tablo ne güçlü bir alımı ne de satış baskısını doğruluyor'); else if(skor>=35) tez.push('Pine skoru zayıf; alıcılar ikna edici değil'); else tez.push('Pine skoru belirgin zayıf; risk yönetimi ön planda'); }
+  if (skor!=null){ if(skor>=65){ if(hc.durum==='Hacim destekli') tez.push('Pine skoru güçlü bölgede; trend, momentum ve hacim aynı yöne bakıyor'); else if(hc.durum==='Satış hacmi') tez.push('Pine skoru güçlü bölgede; ancak hacim satış tarafında, bu yüzden güçlü skora rağmen teyit zayıf'); else tez.push('Pine skoru güçlü bölgede; ancak hacim yönü teyit etmiyor, bu yüzden güçlü skora rağmen temkinli olmak gerekir'); } else if(skor>=50) tez.push('Pine skoru nötr-ılımlı bölgede; tablo ne güçlü bir alımı ne de satış baskısını doğruluyor'); else if(skor>=35) tez.push('Pine skoru zayıf; alıcılar ikna edici değil'); else tez.push('Pine skoru belirgin zayıf; risk yönetimi ön planda'); }
   if (adx!=null) tez.push(adx>=50?'ADX trendin güçlü olduğunu gösteriyor':adx>=25?'ADX trendi teyit ediyor':'ADX düşük olduğu için piyasa yön arayışında; güçlü trend çağrısı yapmak erken');
-  if (p.uyum) tez.push('zaman dilimlerinin uyumu '+p.uyum+(p.uyum==='3/3'?' (tam uyum)':p.uyum==='2/3'?' (kısmi uyum)':' (uyumsuzluk)'));
+  if (p.uyum) tez.push('trend uyumu '+p.uyum+(p.uyum==='3/3'?' (uzun+kısa+üst zaman dilimi aynı yönde)':p.uyum==='2/3'?' (kısmi uyum: biri farklı)':' (uyumsuzluk)'));
+  if (p.konsensus!=null) tez.push('konsensüs %'+f(p.konsensus,0)+(p.konsensus>=80?' (zaman dilimleri hemfikir)':p.konsensus<50?' (zayıf uzlaşma)':''));
+  if (p.donus) tez.push('dönüş sinyali: '+String(p.donus).replace(/^(Tepe|Dip)\s*/,'$1 '));
   if (p52!=null) tez.push(p52>=85?'fiyat 52 haftalık aralığın tepesine yakın; asıl soru yeni zirveyi hacimle aşıp aşamayacağı':p52>=65?'fiyat 52 haftalık aralığın üst bölgesinde; direnç yakın, teyit şart':p52>=35?'fiyat 52 haftalık aralığın ortasında; yön için teyit beklenmeli':'fiyat 52 haftalık aralığın alt bölgesinde; dip arayışı sürüyor');
   // --- trend/momentum yorumu ---
   let tm='';
-  if (yukSay>=2 && !kisaYuk) tm='Uzun vadeli trend yukarı ama kısa vadede aşağı; bu tablo trend içi bir düzeltme ya da nefeslenme olabilir, ancak kısa vadeli alıcıların geri dönmesi beklenmeden agresif davranmak için erken. ';
-  else if (yukSay===3 && kisaYuk) tm='Üç zaman dilimi de yukarı ve kısa vade bunu teyit ediyor; trendin yönü net, ancak giriş için seviye ve hacim teyidi yine de önemli. ';
-  else if (asagiSay>=2 && !kisaYuk) tm='Uzun ve kısa vadeli trend aşağı; satış baskısı sürüyor, dönüş sinyali için önce diplerin tutunması ve momentumun düzelmesi gerekir. ';
-  else tm='Zaman dilimleri arasında uyum zayıf; piyasa kararsız, tek bir yönü savunmak için yeterli teyit yok. ';
+  if (yukSay>=2 && !kisaYuk) tm='Günlük/haftalık/aylık yönlerin çoğu yukarı, ancak kısa vadeli trend (MA20/50) aşağı; bu tablo trend içi bir düzeltme ya da nefeslenme olabilir, ancak kısa vadeli alıcıların geri dönmesi beklenmeden agresif davranmak için erken. ';
+  else if (yukSay===3 && kisaYuk) tm='Günlük, haftalık ve aylık yön yukarı; kısa vadeli trend de bunu teyit ediyor, trendin yönü net, ancak giriş için seviye ve hacim teyidi yine de önemli. ';
+  else if (asagiSay>=2 && !kisaYuk) tm='Günlük/haftalık/aylık yönlerin çoğu aşağı ve kısa vadeli trend de aşağı; satış baskısı sürüyor, dönüş sinyali için önce diplerin tutunması ve momentumun düzelmesi gerekir. ';
+  else tm='Günlük/haftalık/aylık yönler arasında tam uyum yok; piyasa kararsız, tek bir yönü savunmak için yeterli teyit yok. ';
+  if (p.trend) { const _u=(p.trend.uzun==='Yuk'?'yukarı':p.trend.uzun==='Asa'?'aşağı':'yatay'), _k=(p.trend.kisa==='Yuk'?'yukarı':p.trend.kisa==='Asa'?'aşağı':'yatay'), _ut=(p.ust_tf==='Yukari'?'yukarı':p.ust_tf==='Asagi'?'aşağı':'yatay'); tm += 'Trend uyumu bileşenleri: uzun (MA50/200) '+_u+', kısa (MA20/50) '+_k+', üst zaman dilimi (haftalık 30h) '+_ut+'. '; }
   if (rsi!=null) tm += (rsi>=70?'RSI aşırı alım bölgesinde; yukarı potansiyel sınırlı, kâr realizasyonu riski var. ':rsi<=30?'RSI aşırı satım bölgesinde; tepki alımı gelebilir ama trend dönüşü için tek başına yeterli değil. ':rsi>=55?'RSI alıcıların hafif lehine ama aşırılık yok. ':rsi<=45?'RSI satıcıların hafif lehine ama panik yok. ':'RSI nötr; momentum ne yöne güçlü bir baskı yapmıyor. ');
   if (mom.macd!=null) tm += (mom.macd>=0?'MACD pozitif tarafta; momentum bozulmamış. ':'MACD negatif tarafta; kısa vadeli momentum baskı altında. ');
   if (e.trend_gun!=null) tm += (e.trend_gun>0?('Fiyat MA200 üstünde '+Math.abs(e.trend_gun)+' gündür; asıl destek bu ortalamanın korunması. '):('Fiyat MA200 altında '+Math.abs(e.trend_gun)+' gündür; yukarı hareket için önce bu seviye geri alınmalı. '));
   // --- hacim ---
   let hv='';
-  if (hc.durum==='Hacim destekli') { hv='Hacim yükselişi destekliyor; fiyat artışı alımla geliyor, bu teyit güvenilirliği artırıyor.'; guclu.push('hacim yükselişi teyit ediyor'); }
-  else if (hc.durum==='Satış hacmi') { hv='Hacim satış tarafında; düşüşler alıcı değil satıcı eliyle geliyor, bu baskıyı ciddiye almak gerekir.'; zayif.push('satış hacmi baskın'); }
-  else if (hc.durum) { hv='Hacim ortalamanın üzerinde olsa bile fiyat yatay; yani yüksek işlem hacmi yön teyidi üretmiyor, mekanik/dengeleme kaynaklı olabilir.'; zayif.push('hacim yön teyidi vermiyor'); }
+  const hcOran=(hc.oran!=null&&!isNaN(hc.oran))?Number(hc.oran):null;
+  if (hc.durum==='Hacim destekli') { hv='Bugün hacim alıcı tarafında: fiyat artışı alımla geliyor, bu günlük teyit güvenilirliği artırıyor; tek günün trend dönüşü için yeterli olmadığı unutulmamalı.'; guclu.push('günlük hacim alımı teyit ediyor'); }
+  else if (hc.durum==='Satış hacmi') { hv='Bugün hacim satıcı tarafında: düşüşler alıcı değil satıcı eliyle geliyor, bu baskıyı ciddiye almak gerekir.'; zayif.push('günlük satış hacmi baskın'); }
+  else if (hc.durum) {
+    if (hcOran!=null && hcOran<0.7) { hv='Bugün hacim ortalamanın belirgin altında; ilgi zayıf, yön teyidi için yeterli katılım yok.'; zayif.push('hacim ortalamanın altında'); }
+    else if (hcOran!=null && hcOran<1.1) { hv='Bugün hacim ortalamaya yakın; belirgin bir alım/satım baskısı yok, yön teyidi zayıf.'; zayif.push('hacim yön teyidi vermiyor'); }
+    else { hv='Hacim ortalamanın üzerinde olsa bile fiyat yatay; yani yüksek işlem hacmi yön teyidi üretmiyor, mekanik/dengeleme kaynaklı olabilir.'; zayif.push('hacim yön teyidi vermiyor'); }
+  }
+  if (e.hacim_ort_musd!=null) hv+=' 20 günlük ortalama işlem hacmi '+f(e.hacim_ort_musd,0)+' M$.';
+  if (ds.vwap!=null) hv+=' Fiyat VWAP\'a göre %'+f(Math.abs(ds.vwap))+' '+(ds.vwap>=0?'üzerinde':'altında')+'.';
+  if (ds.d!=null&&ds.s!=null) hv+=' Talep/arz '+f(ds.d,1)+'M / '+f(ds.s,1)+'M.';
   if (p.obv_yon==='düşüyor' && p.mfi_yon==='düşüyor') { hv+=' OBV ve MFI birlikte geriliyor; para akışı zayıf.'; zayif.push('OBV/MFI zayıf'); }
   else if (p.obv_yon==='yükseliyor' && p.mfi_yon==='yükseliyor') { hv+=' OBV ve MFI birlikte yükseliyor; para akışı destekliyor.'; guclu.push('OBV/MFI destekliyor'); }
   // --- degerleme/kalite ---
   let dv='';
-  if (m.deger_not==='son 12 ay zarar') { dv='Şirket son 12 ayda zarar ettiği için F/K anlamsız; değerleme kâr üzerinden değil, nakit akışı ve EV tarafından okunmalı. '; zayif.push('son 12 ay zarar'); }
+  const fkAnlamsiz = !!(m.anlamsiz || String(m.deger_not||'').includes('Kâr çok düşük'));
+  const zarar = m.deger_not==='son 12 ay zarar';
+  if (zarar) { dv='Şirket son 12 ayda zarar ettiği için F/K anlamsız; değerleme kâr üzerinden değil, nakit akışı ve EV tarafından okunmalı. '; zayif.push('son 12 ay zarar'); }
+  else if (fkAnlamsiz) { dv='Kâr çok düşük olduğu için F/K anlamsız; bu oran üzerinden ucuz/pahalı hükmü verilemez, değerleme nakit akışı ve EV tarafından okunmalı. '; zayif.push('F/K anlamsız (kâr çok düşük)'); }
   else if (m.pe_simdi!=null) {
     if (m.pe_yuzdelik!=null && m.pe_yuzdelik<=30) { dv+='F/K geçmiş yüzdeliklerinin altında; piyasa kârına göre ucuz fiyatlıyor. '; guclu.push('F/K tarihsel olarak düşük'); }
     else if (m.pe_yuzdelik!=null && m.pe_yuzdelik>=70) { dv+='F/K geçmişine göre yüksek; piyasa büyüme beklentisini büyük ölçüde fiyatlamış. '; zayif.push('F/K tarihsel olarak yüksek'); }
-    else { dv+='F/K geçmiş aralığında; ne ucuz ne pahalı, makul bölgede. '; }
+    else if (m.pe_yuzdelik!=null) { dv+='F/K geçmiş aralığında; ne ucuz ne pahalı, makul bölgede. '; }
+    else { dv+='F/K hesaplanmış ancak tarihsel yüzdelik yok; tek başına ucuz/pahalı hükmü verilemez. '; }
   }
-  if (m.roic!=null) { if (m.roic>=0.15) { dv+='ROIC yüksek; şirket sermayeyi verimli kullanıyor, bu kaliteyi destekleyen en güçlü unsur. '; guclu.push('ROIC yüksek'); } else if (m.roic<0.08) { dv+='ROIC zayıf; sermaye maliyetini karşılamakta zorlanabilir. '; zayif.push('ROIC zayıf'); } }
+  else if (m.pe_simdi==null) { dv+='F/K bilgisi yok; kârlılık üzerinden değerleme karşılaştırması yapılamıyor. '; }
+  if (m.roic!=null) { if (m.roic>=0.15) { dv+='ROIC yüksek'+(m.roic_yil!=null?' ('+m.roic_yil+' yıl ort.)':'')+'; şirket sermayeyi verimli kullanıyor, bu kaliteyi destekleyen en güçlü unsur. '; guclu.push('ROIC yüksek'); } else if (m.roic<0.08) { dv+='ROIC zayıf'+(m.roic_yil!=null?' ('+m.roic_yil+' yıl ort.)':'')+'; sermaye maliyetini karşılamakta zorlanabilir. '; zayif.push('ROIC zayıf'); } }
+  const _dayanak = (m.eps_tur==='ttm' ? 'son 12 ay TTM' : (m.eps_tur==='yillik' ? ((d.temel_tarih&&d.temel_tarih.mali_yil)?d.temel_tarih.mali_yil+' yılı kârı':'yıllık kâr') : ''));
+  if (m.pe_simdi!=null && !fkAnlamsiz && !zarar && _dayanak) dv+='F/K dayanağı: '+_dayanak+'. ';
+  if (d.temel_tarih&&d.temel_tarih.eski) dv+='Temel veriler 9 aydan eski (son rapor '+(d.temel_tarih.mali_yil_sonu||'—')+'); güncellik sınırlı, karşılaştırmalar temkinli okunmalı. ';
+  if (m.roic_delta!=null) dv+='ROIC geçen yıla göre '+f(Math.abs(m.roic_delta),1)+' puan '+(m.roic_delta>0?'iyileşti; kalite trendi olumlu.':m.roic_delta<0?'geriledi; kalite trendi izlenmeli.':'değişmedi. ');
+  if (m.piotroski!=null) { dv+='Piotroski '+f(m.piotroski,0)+'/9'; if (m.piotroski>=7) { dv+=' (güçlü muhasebe/kârlılık profili). '; guclu.push('Piotroski yüksek'); } else if (m.piotroski<=3) { dv+=' (zayıf finansal profil). '; zayif.push('Piotroski zayıf'); } else dv+='. '; }
   if (zg.fcf_verim!=null) { if (zg.fcf_verim>=5) { dv+='FCF verimi güçlü; kârı nakde çevirme ve temettü/geri alım kapasitesi olumlu. '; guclu.push('FCF verimi güçlü'); } else if (zg.fcf_verim<2) { dv+='FCF verimi zayıf; nakit üretimi sınırlı. '; zayif.push('FCF verimi zayıf'); } }
-  if (zg.net_borc_favok!=null) { if (zg.net_borc_favok<=2.5) guclu.push('borçluluk yönetilebilir'); else if (zg.net_borc_favok>4) { zayif.push('borçluluk yüksek'); dv+='Net borç/FAVÖK yüksek; faiz/refinansman riski izlenmeli. '; } }
-  if (m.nakit_donusum!=null) { if (m.nakit_donusum>=1) guclu.push('nakit dönüşümü sağlıklı'); else if (m.nakit_donusum<0.7) { zayif.push('nakit dönüşümü zayıf'); dv+='Kâr nakde yeterince dönmüyor; muhasebe kalitesi sorgulanmalı. '; } }
+  if (zg.net_borc_favok!=null) { if (zg.net_borc_favok<=2.5) { guclu.push('borçluluk yönetilebilir'); dv+='Net borç/FAVÖK '+f(zg.net_borc_favok,1)+' — kaldıraç düşük, bilanço esnekliği olumlu. '; } else if (zg.net_borc_favok>4) { zayif.push('borçluluk yüksek'); dv+='Net borç/FAVÖK yüksek ('+f(zg.net_borc_favok,1)+'); faiz/refinansman riski izlenmeli. '; } else dv+='Net borç/FAVÖK '+f(zg.net_borc_favok,1)+' — orta düzeyde. '; }
+  if (m.nakit_donusum!=null) { if (m.nakit_donusum>=1) { guclu.push('nakit dönüşümü sağlıklı'); dv+='Nakit dönüşümü '+f(m.nakit_donusum,2)+' — kâr nakde sağlıklı dönüyor. '; } else if (m.nakit_donusum<0.7) { zayif.push('nakit dönüşümü zayıf'); dv+='Kâr nakde yeterince dönmüyor (nakit dönüşümü '+f(m.nakit_donusum,2)+'); muhasebe kalitesi sorgulanmalı. '; } else dv+='Nakit dönüşümü '+f(m.nakit_donusum,2)+' — sınırda, izlenmeli. '; }
   if (zg.buyume_acik!=null) { if (zg.buyume_acik>10) { dv+='Fiyatın ima ettiği büyüme, geçmiş ciro büyümesinin belirgin üzerinde; yüksek beklenti fiyatlanmış, hayal kırıklığı riski var. '; zayif.push('büyüme beklentisi zorlayıcı'); } else if (zg.buyume_acik<-10) { dv+='Fiyatın ima ettiği büyüme geçmişin altında; piyasa temkinli, yeniden değerleme potansiyeli olabilir. '; guclu.push('ima edilen büyüme düşük'); } }
   if (dv==='') dv='Değerleme ve kalite verileri bu hisse için yetersiz; bu boyut yorumlanamıyor. ';
   // --- risk ---
   let rk='';
   if (r.vol!=null) rk += (r.vol<=30?'Oynaklık ılımlı; ':r.vol<=45?'Oynaklık orta düzeyde; ':'Oynaklık yüksek; ')+'pozisyon boyutu buna göre ayarlanmalı. ';
   else if (r.vol!=null) rk+='';
+  if (e.vol20!=null || p.vol!=null) rk += '20 günlük oynaklık '+(e.vol20!=null?('%'+f(e.vol20)+' (yıllıklandırılmış)'):'—')+(p.vol!=null?(' · 60 günlük %'+f(p.vol)):'')+'; kısa vadeli dalgalanma '+(e.vol20!=null&&e.vol20>40?'yüksek':e.vol20!=null&&e.vol20<22?'düşük':'normal')+'. ';
+  if (r.dd1y!=null || r.dd2y!=null) rk+='Maks. düşüş: 1 yıl '+(r.dd1y!=null?('%'+f(r.dd1y)):'—')+(r.dd2y!=null?(' (2 yıl %'+f(r.dd2y)+')'):'')+'; '+(r.dd1y!=null&&Math.abs(r.dd1y)<=25?'tasfiye baskısı sınırlı. ':r.dd1y!=null?'geri çekilme derin olabilir, pozisyon boyutu önemli. ':'')+' ';
   if (p.atr!=null) rk += 'Günlük ATR %'+f(p.atr)+'; stop mesafesi bu hareketlilikle uyumlu tutulmalı. ';
-  if (p.stop&&p.stop.seviye!=null) rk += 'Zarar-kes '+f(p.stop.seviye,2)+' seviyesinde; risk/ödül '+f(p.stop.rr,1)+' — '+(p.stop.rr>=2?'kabul edilebilir bir oran':'zayıf bir ödül/risk dengesi')+'. ';
+  if (p.stop&&p.stop.seviye!=null) rk += 'Zarar-kes '+f(p.stop.seviye,2)+' seviyesinde'+(p.stop.rr!=null?('; risk/ödül '+f(p.stop.rr,1)+' — '+(p.stop.rr>=2?'kabul edilebilir bir oran':'zayıf bir ödül/risk dengesi')):'')+'. ';
   if (e.destek20!=null&&e.direnc20!=null) rk += 'Kısa vadede '+f(e.destek20,1)+' desteği ile '+f(e.direnc20,1)+' direnci arasında sıkışma; '+ (p52!=null&&p52>=65?'direnç bölgesi yakın, kırılım için hacim gerekli':'destek kırılırsa satış baskısı artabilir')+'. ';
   if (p52!=null&&dz.dipten!=null) rk += '52h aralığında %'+f(p52,0)+' konumda; dipten +'+f(dz.dipten)+'%, zirveden '+f(dz.zirveden)+'%. ';
   if (e.beta!=null) rk += 'Beta '+f(e.beta,2)+' ( '+(e.endeks_adi||'endeks')+' ); piyasa hareketine duyarlılığı '+(e.beta>1.3?'yüksek':e.beta<0.8?'düşük':'normal')+'. ';
+  if (zg.konum10y!=null) rk += '10 yıllık aralıkta %'+f(zg.konum10y,0)+' konumda ('+f(zg.konum10y_yil,1)+' yıl)'+(zg.konum10y>=80?' — uzun vadeli zirveye yakın':zg.konum10y<=20?' — uzun vadeli dibe yakın':'')+'; '+(zg.wma250_mesafe!=null?('250 haftalık ortalamaya uzaklık '+f(zg.wma250_mesafe)+'%'):'')+'. ';
   // --- sinyal/gecmis ---
   let sy='';
   if (sg.adet!=null) { sy='Sinyal geçmişi '+sg.adet+' bağımsız / '+sg.ham_adet+' ham sinyal, '+f(sg.pencere_yil)+' yıllık pencere. '; if (sg.adet<8) { sy+='Örneklem küçük; istatistiksel olarak güvenilir bir geçmiş performans çıkarımı yapılamaz. '; zayif.push('sinyal örneklemi küçük'); } else sy+='Örneklem yeterli sayılabilir, ancak bu test yalnızca teknik kuralı ölçer; değerleme ve kalite koşulunu içermez. '; if (p.test&&p.test.islem>=5) sy+='Geçmiş testte '+p.test.islem+' işlem, getiri %'+f(p.test.getiri)+', al-tut %'+f(p.test.ah)+'; geçmiş performans gelecek garantisi değil.'; }
@@ -456,11 +480,11 @@ function aiYorumCiz(d){
   if (m.roic_delta!=null && m.roic_delta<0) zayif.push('ROIC geriliyor');
   if (zg.konum10y!=null) { if (zg.konum10y>=80) risk.push('10 yıllık aralığın tepesine yakın'); else if (zg.konum10y<=20) risk.push('10 yıllık aralığın dibine yakın'); }
   // --- izlenecek tetikleyiciler ---
-  if (e.direnc20!=null) izle.push('<b>'+f(e.direnc20,1)+'</b> 20g direnci ve <b>'+f(e.direnc60,1)+'</b> 60g direnci: günlük kapanış üzerinde kalıcı olursa yukarı senaryo güç kazanır.');
-  if (e.destek20!=null) izle.push('<b>'+f(e.destek20,1)+'</b> 20g desteği ve <b>'+f(e.destek60,1)+'</b> 60g desteği: kapanışla kırılırsa risk senaryosu devreye girer.');
+  if (e.direnc20!=null) izle.push('<b>'+f(e.direnc20,1)+'</b> 20g direnci'+(e.direnc60!=null?' ve <b>'+f(e.direnc60,1)+'</b> 60g direnci':'')+': günlük kapanış üzerinde kalıcı olursa yukarı senaryo güç kazanır.');
+  if (e.destek20!=null) izle.push('<b>'+f(e.destek20,1)+'</b> 20g desteği'+(e.destek60!=null?' ve <b>'+f(e.destek60,1)+'</b> 60g desteği':'')+': kapanışla kırılırsa risk senaryosu devreye girer.');
   izle.push('Hacim: teyit için oranın 1,5× üzerine çıkması ve fiyatın aynı yönde hareket etmesi gerekir.');
   izle.push('RSI 70/30 ve MACD: momentum aşırı bölgeye girmeden trendin devamı tercih edilir; aşırılıkta kâr realizasyonu riski artar.');
-  if (p.score!=null) izle.push('Pine skoru 65 üzeri güçlü, 35 altı zayıf kabul ediliyor; mevcut skor '+f(skor,0)+'.');
+  if (skor!=null) izle.push('Pine skoru 65 üzeri güçlü, 35 altı zayıf kabul ediliyor; mevcut skor '+f(skor,0)+'.');
   const tezT = tez.join('; ')+'.';
   const pnl=document.getElementById('aiYorumPaneli')||document.createElement('div'); pnl.id='aiYorumPaneli'; pnl.className='panel ai-panel';
   pnl.innerHTML=`<h2>Yapay zeka yorumu <span class="not">sayfadaki tüm verilerden çıkarım</span></h2>
