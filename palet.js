@@ -9,7 +9,7 @@
     '<div style="width:min(540px,92vw);background:#0d1729;border:1px solid #2f4a76;border-radius:14px;' +
     'overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)">' +
     '<input id="paletteAra" placeholder="Hisse ara… (Ctrl+K · Esc kapat)" ' +
-    'style="width:100%;background:transparent;border:none;border-bottom:1px solid #1e2c47;color:#e6edf7;' +
+    'style="width:100%;background:transparent;border:none;border-bottom:1px solid var(--uv-line);color:#e6edf7;' +
     'padding:14px 16px;font-size:15px;outline:none">' +
     '<div id="paletteListe" style="max-height:46vh;overflow:auto"></div></div>';
   document.addEventListener('DOMContentLoaded', () => document.body.appendChild(host));

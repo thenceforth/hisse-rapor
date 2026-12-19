@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html data-sayfa="hakkinda" lang="tr">
 <head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{if(localStorage.getItem('uv_tema')==='koyu')d.classList.add('tema-koyu')}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.uv-tema');if(!b)return;var k=d.classList.toggle('tema-koyu');try{localStorage.setItem('uv_tema',k?'koyu':'acik')}catch(x){}b.setAttribute('aria-pressed',k?'true':'false')});
-document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
+<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hakkında · Uzun Vade</title>
 <meta name="description" content="Uzun Vade nedir, veriyi nereden alıyor, ücretsiz beta süreci ve yol haritası. Yatırım tavsiyesi değildir.">
 <style>
   *{box-sizing:border-box}
-  :root{--bg:#080d18;--bg2:#0e1626;--card:#111c30;--line:#1e2c47;--txt:#e6edf7;--muted:#8497b3;--dim:#5b6b86;--acc:#38bdf8}
-  body{margin:0;padding:28px 22px 70px;background:radial-gradient(1100px 520px at 12% -10%,#13203a 0%,var(--bg) 55%);
+  :root{--bg:var(--uv-bg);--bg2:var(--uv-surface);--card:var(--uv-surface);--line:var(--uv-line);--txt:var(--uv-text);--muted:var(--uv-muted);--dim:var(--uv-dim);--acc:var(--uv-accent)}
+  body{margin:0;padding:28px 22px 70px;background:radial-gradient(1100px 520px at 12% -10%,var(--uv-line) 0%,var(--bg) 55%);
        color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:980px;margin:0 auto}
   a{color:var(--acc);text-decoration:none}
@@ -23,46 +21,45 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   p{color:#b9c8dd;font-size:13.5px;line-height:1.75;margin:0 0 10px}
   ul{color:#b9c8dd;font-size:13.5px;line-height:1.8;margin:6px 0 0;padding-left:20px}
   table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-  th,td{padding:9px 8px;border-bottom:1px solid #14203a;text-align:left;vertical-align:top}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--uv-surface2);text-align:left;vertical-align:top}
   th{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.7px}
   .etk{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid #2f5d8a;color:#93c5fd;white-space:nowrap}
-  .etk.simdi{border-color:#1f6f4a;color:#6ee7b7}
-  .etk.sonra{border-color:#7c5a12;color:#fbbf24}
+  .etk.simdi{border-color:var(--uv-line2);color:#6ee7b7}
+  .etk.sonra{border-color:#7c5a12;color:var(--uv-amber)}
   form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  input[type=email]{flex:1;min-width:220px;background:#0d1729;border:1px solid var(--line);border-radius:10px;
+  input[type=email]{flex:1;min-width:220px;background:var(--uv-surface);border:1px solid var(--line);border-radius:10px;
         color:var(--txt);padding:12px 14px;font-size:14px;outline:none}
-  input[type=email]:focus{border-color:#2f4a76}
+  input[type=email]:focus{border-color:var(--uv-line2)}
   button{background:#1d4ed8;border:1px solid #2563eb;color:#fff;border-radius:10px;padding:12px 18px;font-size:14px;
          font-weight:600;cursor:pointer}
   button:hover{background:#2563eb}
-  .kucuk{font-size:11.5px;color:#5b6b86;margin-top:8px;line-height:1.6}
+  .kucuk{font-size:11.5px;color:var(--uv-dim);margin-top:8px;line-height:1.6}
   .uyari{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);border-radius:12px;padding:12px 14px;
          color:#fde047;font-size:12.5px;line-height:1.7}
   .sss details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px}
   .sss summary{cursor:pointer;font-weight:600;font-size:13px;color:#dbe7f7}
   .sss p{margin:8px 0 0;font-size:12.5px;color:#a9b8cd}
-  footer{margin-top:30px;color:#41506b;font-size:11.5px;line-height:1.7}
+  footer{margin-top:30px;color:var(--uv-dim);font-size:11.5px;line-height:1.7}
 
   .ust-sag{position:fixed;top:12px;right:16px;z-index:60;display:flex;gap:6px;align-items:center;
-           background:rgba(13,23,41,.94);border:1px solid var(--line);border-radius:999px;
+           background:rgba(31,31,31,.94);border:1px solid var(--line);border-radius:999px;
            padding:5px 8px 5px 12px;font-size:12.5px;backdrop-filter:blur(8px);
            box-shadow:0 8px 24px -14px rgba(0,0,0,.9)}
-  .ust-sag a{color:#cbd5e1;padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:600}
-  .ust-sag a:hover{background:#16233b;color:#fff}
+  .ust-sag a{color:var(--uv-text2);padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:600}
+  .ust-sag a:hover{background:var(--uv-surface2);color:#fff}
   .ust-sag span a{color:#93c5fd}
   @media(max-width:760px){
     .ust-sag{position:static;margin:0 0 12px auto;width:max-content;padding:4px 6px 4px 10px}
   }
 </style>
-<script src="yenile.js?v=4" defer></script>
 <script src="anasayfa.js" defer></script>
 <script src="ui.js?v=14" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="var(--uv-bg)">
 <link rel="apple-touch-icon" href="ikon-192.png">
 <link rel="canonical" href="https://uzunvade.net/hakkinda.html">
-  <link rel="stylesheet" href="tasarim.css?v=23">
+  <link rel="stylesheet" href="tasarim.css?v=25">
 </head>
 <body>
 
@@ -79,7 +76,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
       <a href="index.html">Hisse Ekranı</a><a href="endeks.html">Endeks</a><a href="temettu.html">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="podcast.html">Podcast</a><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html" aria-current="page">Hakkında</a>
     </nav>
-    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
+    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false" style="display:none!important"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
     <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
   </div>
 </header>
@@ -202,8 +199,8 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 </script>
 <script src="uyelik.js"></script>
 
-<section id="yontem-v3" style="max-width:980px;margin:28px auto;padding:18px 20px;background:#fff;border:1px solid #e3e7ef;border-radius:14px;color:#162033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65">
-<h2 style="margin:0 0 8px;font-size:20px;color:#0f172a">Yöntem sürümü 3 — 9 Aralık 2026</h2>
+<section id="yontem-v3" style="max-width:980px;margin:28px auto;padding:18px 20px;background:#fff;border:1px solid #e3e7ef;border-radius:14px;color:var(--uv-text2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65">
+<h2 style="margin:0 0 8px;font-size:20px;color:var(--uv-surface2)">Yöntem sürümü 3 — 9 Aralık 2026</h2>
 <p style="margin:0 0 12px;font-size:14px">Bu sayfadaki eşikler üç dokümanda (metodoloji, sözlük, hakkında) birebir aynıdır.</p>
 <table style="width:100%;border-collapse:collapse;font-size:13.5px">
 <tr><td style="padding:6px 0;border-bottom:1px solid #eef1f5">ROIC</td><td style="padding:6px 0;border-bottom:1px solid #eef1f5;text-align:right">≥ %15 global · ≥ %8 BIST</td></tr>

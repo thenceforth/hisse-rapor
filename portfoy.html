@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html data-sayfa="portfoy" lang="tr">
 <head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{if(localStorage.getItem('uv_tema')==='koyu')d.classList.add('tema-koyu')}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.uv-tema');if(!b)return;var k=d.classList.toggle('tema-koyu');try{localStorage.setItem('uv_tema',k?'koyu':'acik')}catch(x){}b.setAttribute('aria-pressed',k?'true':'false')});
-document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
+<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portföy</title>
 <style>
   *{box-sizing:border-box}
-  :root{--bg:#080d18;--card:#111c30;--line:#1e2c47;--txt:#e6edf7;--muted:#8497b3;--dim:#5b6b86;
-        --acc:#38bdf8;--grn:#10b981;--red:#ef4444;--ylw:#eab308}
-  body{margin:0;padding:26px 22px 60px;background:radial-gradient(1100px 500px at 12% -10%,#13203a 0%,var(--bg) 55%);
+  :root{--bg:var(--uv-bg);--card:var(--uv-surface);--line:var(--uv-line);--txt:var(--uv-text);--muted:var(--uv-muted);--dim:var(--uv-dim);
+        --acc:var(--uv-accent);--grn:var(--uv-green);--red:var(--uv-red);--ylw:var(--uv-amber)}
+  body{margin:0;padding:26px 22px 60px;background:radial-gradient(1100px 500px at 12% -10%,var(--uv-line) 0%,var(--bg) 55%);
        color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1400px;margin:0 auto}
   a{color:var(--acc);text-decoration:none}
@@ -19,7 +17,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   .sub{color:var(--muted);font-size:13px;margin-top:5px}
   .geri{font-size:13px;color:var(--muted);margin-bottom:10px}
   .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
-  .k{background:linear-gradient(180deg,var(--card),#0d1526);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .k{background:linear-gradient(180deg,var(--card),var(--uv-surface2));border:1px solid var(--line);border-radius:14px;padding:14px 16px}
   .k .lb{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.9px;font-weight:600}
   .k .vl{font-size:24px;font-weight:700;margin-top:6px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
@@ -27,27 +25,27 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   .form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
   .alan{display:flex;flex-direction:column;gap:5px}
   .alan label{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
-  input,select{background:#0d1729;border:1px solid var(--line);color:var(--txt);border-radius:9px;
+  input,select{background:var(--uv-surface);border:1px solid var(--line);color:var(--txt);border-radius:9px;
         padding:9px 11px;font-size:13px;outline:none}
-  input:focus,select:focus{border-color:#2f4a76}
-  button{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.45);color:#7dd3fc;
+  input:focus,select:focus{border-color:var(--uv-line2)}
+  button{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.45);color:var(--uv-accent);
          border-radius:9px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
   button:hover{background:rgba(56,189,248,.22)}
-  button.sil{background:none;border:none;color:#475569;font-size:15px;padding:0 4px;cursor:pointer}
+  button.sil{background:none;border:none;color:var(--uv-dim);font-size:15px;padding:0 4px;cursor:pointer}
   button.sil:hover{color:var(--red)}
   table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{padding:10px 8px;border-bottom:1px solid #14203a;text-align:right;white-space:nowrap}
-  th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#0d1729}
-  thead th{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;background:#0d1729}
-  tbody tr:hover td{background:#101c31}
-  tbody tr:hover td:first-child{background:#101c31}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--uv-surface2);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--uv-surface)}
+  thead th{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;background:var(--uv-surface)}
+  tbody tr:hover td{background:var(--uv-surface2)}
+  tbody tr:hover td:first-child{background:var(--uv-surface2)}
   .hs{font-family:ui-monospace,monospace;font-weight:700}
   .uyari{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:6px;margin-left:5px}
   .u-kirmizi{background:rgba(239,68,68,.16);color:#fca5a5}
   .u-sari{background:rgba(234,179,8,.16);color:#fde047}
-  .u-mavi{background:rgba(56,189,248,.14);color:#7dd3fc}
+  .u-mavi{background:rgba(56,189,248,.14);color:var(--uv-accent)}
   .bos{padding:40px;text-align:center;color:var(--dim);font-size:13px}
-  .bar{height:7px;background:#16233b;border-radius:99px;overflow:hidden;min-width:80px}
+  .bar{height:7px;background:var(--uv-surface2);border-radius:99px;overflow:hidden;min-width:80px}
   .bar div{height:100%;border-radius:99px}
   .dagitim{display:flex;align-items:center;gap:10px;font-size:12.5px;margin:6px 0}
   .dagitim .ad{width:150px;color:#b9c8dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -61,25 +59,24 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   }
 
   .ust-sag{position:fixed;top:12px;right:16px;z-index:60;display:flex;gap:6px;align-items:center;
-           background:rgba(13,23,41,.94);border:1px solid var(--line);border-radius:999px;
+           background:rgba(31,31,31,.94);border:1px solid var(--line);border-radius:999px;
            padding:5px 8px 5px 12px;font-size:12.5px;backdrop-filter:blur(8px);
            box-shadow:0 8px 24px -14px rgba(0,0,0,.9)}
-  .ust-sag a{color:#cbd5e1;padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:600}
-  .ust-sag a:hover{background:#16233b;color:#fff}
+  .ust-sag a{color:var(--uv-text2);padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:600}
+  .ust-sag a:hover{background:var(--uv-surface2);color:#fff}
   .ust-sag span a{color:#93c5fd}
   @media(max-width:760px){
     .ust-sag{position:static;margin:0 0 12px auto;width:max-content;padding:4px 6px 4px 10px}
   }
 </style>
-<script src="yenile.js?v=4" defer></script>
 <script src="anasayfa.js" defer></script>
 <script src="ui.js?v=14" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="var(--uv-bg)">
 <link rel="apple-touch-icon" href="ikon-192.png">
 <link rel="canonical" href="https://uzunvade.net/portfoy.html">
-  <link rel="stylesheet" href="tasarim.css?v=23">
+  <link rel="stylesheet" href="tasarim.css?v=25">
 </head>
 <body>
 
@@ -96,7 +93,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
       <a href="index.html">Hisse Ekranı</a><a href="endeks.html">Endeks</a><a href="temettu.html">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt uv-alt-aktif"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html" aria-current="page"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="podcast.html">Podcast</a><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html">Hakkında</a>
     </nav>
-    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
+    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false" style="display:none!important"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
     <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
   </div>
 </header>
@@ -118,10 +115,10 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       <div class="alan"><label>Tarih</label><input id="fTarih" type="date" style="width:150px"></div>
       <div class="alan"><label>Tür</label><select id="fTip"><option value="hisse">Hisse</option><option value="etf">ETF</option></select></div>
       <button id="ekle">Ekle</button>
-      <button id="disa" style="background:#0d1729;border-color:var(--line);color:var(--muted)">JSON indir</button>
-      <button id="ice" style="background:#0d1729;border-color:var(--line);color:var(--muted)">JSON yükle</button>
-      <button id="csvDisa" style="background:#0d1729;border-color:var(--line);color:var(--muted)">CSV indir</button>
-      <button id="csvIce" style="background:#0d1729;border-color:var(--line);color:var(--muted)">CSV yükle</button>
+      <button id="disa" style="background:var(--uv-surface);border-color:var(--line);color:var(--muted)">JSON indir</button>
+      <button id="ice" style="background:var(--uv-surface);border-color:var(--line);color:var(--muted)">JSON yükle</button>
+      <button id="csvDisa" style="background:var(--uv-surface);border-color:var(--line);color:var(--muted)">CSV indir</button>
+      <button id="csvIce" style="background:var(--uv-surface);border-color:var(--line);color:var(--muted)">CSV yükle</button>
       <input id="dosya" type="file" accept="application/json" style="display:none">
       <input id="dosyaCsv" type="file" accept="text/csv,text/plain,.csv" style="display:none">
       <span id="bulutDurum" style="font-size:11px;color:#7f93b2;margin-left:5px">yerel</span>
@@ -158,7 +155,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <script>
 const KEY = 'portfoy_v1';
 const KURAL = { tek_hisse_max: 12, min_gun: 90 };
-const RENK = ['#38bdf8','#34d399','#fbbf24','#f472b6','#a78bfa','#fb923c','#22d3ee','#a3e635'];
+const RENK = ['var(--uv-accent)','var(--uv-green)','var(--uv-amber)','#f472b6','#a78bfa','#fb923c','#22d3ee','#a3e635'];
 const $ = id => document.getElementById(id);
 const num = (v,n=2) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toLocaleString('tr-TR',{minimumFractionDigits:n,maximumFractionDigits:n});
 let POZ = JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -181,14 +178,14 @@ function bulutKaydet(){
   var A = ayar();
   if (!t || !A.SUPABASE_URL) { bulutDurum('yerel'); return; }
   clearTimeout(bulutZaman);
-  bulutDurum('kaydediliyor…', '#fbbf24');
+  bulutDurum('kaydediliyor…', 'var(--uv-amber)');
   bulutZaman = setTimeout(function(){
     fetch(String(A.SUPABASE_URL).replace(/\/$/, '') + '/auth/v1/user', {
       method: 'PUT',
       headers: {'apikey': A.SUPABASE_KEY, 'Authorization': 'Bearer ' + t, 'Content-Type':'application/json'},
       body: JSON.stringify({data:{portfoy:POZ, etf_ic:(typeof ETF_IC !== 'undefined' ? ETF_IC : {})}})
-    }).then(function(r){ bulutDurum(r.ok ? 'Hesaba kaydedildi ✓' : 'kaydedilemedi (yerel)', r.ok ? '#34d399' : '#f87171'); })
-      .catch(function(){ bulutDurum('kaydedilemedi (yerel)', '#f87171'); });
+    }).then(function(r){ bulutDurum(r.ok ? 'Hesaba kaydedildi ✓' : 'kaydedilemedi (yerel)', r.ok ? 'var(--uv-green)' : 'var(--uv-red)'); })
+      .catch(function(){ bulutDurum('kaydedilemedi (yerel)', 'var(--uv-red)'); });
   }, 800);
 }
 function bulutYukle(){
@@ -205,7 +202,7 @@ function bulutYukle(){
     }
     if (!Array.isArray(uzak) || !uzak.length) return;
     if (!POZ.length){
-      POZ = uzak; localStorage.setItem(KEY, JSON.stringify(POZ)); yukle(); bulutDurum('Hesaptan yüklendi ✓', '#34d399');
+      POZ = uzak; localStorage.setItem(KEY, JSON.stringify(POZ)); yukle(); bulutDurum('Hesaptan yüklendi ✓', 'var(--uv-green)');
       return;
     }
     const anahtar = p => [p.t, p.adet, p.alis, p.tarih, p.tip].join('|');
@@ -213,7 +210,7 @@ function bulutYukle(){
     POZ.concat(uzak).forEach(function(p){ map[anahtar(p)] = p; });
     const birlesik = Object.keys(map).map(function(k){ return map[k]; });
     POZ = birlesik; localStorage.setItem(KEY, JSON.stringify(POZ)); yukle();
-    bulutDurum('Hesapla birleştirildi ✓', '#34d399');
+    bulutDurum('Hesapla birleştirildi ✓', 'var(--uv-green)');
   }).catch(function(){});
 }
 
@@ -349,7 +346,7 @@ function etfEditorCiz(){
       return `<div style="margin-bottom:8px"><label class="mini" style="display:block;margin-bottom:4px">${t}</label>
         <input class="icGirdi" data-t="${t}" value="${metin.replace(/"/g,'&quot;')}"
           placeholder="MSFT 4.5, AAPL 4.2"
-          style="width:100%;background:#0d1729;border:1px solid var(--line);border-radius:9px;color:#e6edf7;padding:8px 11px;font-size:12.5px"></div>`;
+          style="width:100%;background:var(--uv-surface);border:1px solid var(--line);border-radius:9px;color:var(--uv-text);padding:8px 11px;font-size:12.5px"></div>`;
     }).join('');
   el.querySelectorAll('.icGirdi').forEach(inp => {
     inp.onchange = () => {
@@ -391,10 +388,10 @@ function maruziyetCiz(hesaplanan, toplam){
 
   el.innerHTML =
     `<div class="mini" style="margin-bottom:8px">Doğrudan pozisyonlar + ETF içeriği toplandı.
-      ${asan.length ? `<b style="color:#fca5a5">${asan.length} kalem %${KURAL.tek_hisse_max} tavanını aşıyor.</b>` : '<b style="color:#34d399">Tüm kalemler tavan içinde.</b>'}</div>` +
+      ${asan.length ? `<b style="color:#fca5a5">${asan.length} kalem %${KURAL.tek_hisse_max} tavanını aşıyor.</b>` : '<b style="color:var(--uv-green)">Tüm kalemler tavan içinde.</b>'}</div>` +
     sirali.slice(0, 12).map(([t, v]) => {
       const yuzde = v / toplam * 100;
-      const c = yuzde > KURAL.tek_hisse_max ? '#ef4444' : yuzde > 8 ? '#eab308' : '#38bdf8';
+      const c = yuzde > KURAL.tek_hisse_max ? 'var(--uv-red)' : yuzde > 8 ? 'var(--uv-amber)' : 'var(--uv-accent)';
       return `<div class="dagitim"><span class="ad"><a class="hs" href="hisse.html?t=${encodeURIComponent(t)}" target="_blank">${t}</a></span>
         <div class="bar" style="flex:1"><div style="width:${Math.min(100,yuzde*2)}%;background:${c}"></div></div>
         <span class="sayi" style="color:${c}">%${yuzde.toFixed(1)}</span></div>`;
@@ -428,7 +425,7 @@ function etfOrtusmeCiz(){
       const ortak = Object.keys(na).filter(k => nb[k]);
       const ortusme = ortak.reduce((s,k) => s + Math.min(na[k], nb[k]), 0);
       const ortakAd = ortak.sort((x,y) => Math.min(nb[y],na[y]) - Math.min(nb[x],na[x])).slice(0,3);
-      const renk = ortusme >= 50 ? '#f87171' : ortusme >= 25 ? '#fbbf24' : '#34d399';
+      const renk = ortusme >= 50 ? 'var(--uv-red)' : ortusme >= 25 ? 'var(--uv-amber)' : 'var(--uv-green)';
       satirlar.push('<div class="dagitim"><span class="ad">' + a + ' ↔ ' + b + '</span>' +
         '<div class="bar" style="flex:1"><div style="width:' + Math.min(100, ortusme) + '%;background:' + renk + '"></div></div>' +
         '<span class="sayi" style="color:' + renk + '">%' + ortusme.toFixed(1) + '</span></div>' +
@@ -564,11 +561,11 @@ function ciz(){
   const kaliteDisi = hesaplanan.filter(p => p.v && p.v.metrik && p.v.metrik.etiket === 'GEÇ');
   const sektorMax = sirali.length ? sirali[0][1]/toplam*100 : 0;
   $('kurallar').innerHTML = `
-    <div>${asan.length ? `<span style="color:#fca5a5">⚠ ${asan.length} pozisyon %${KURAL.tek_hisse_max} tavanını aşıyor:</span> ${asan.map(p=>p.t).join(', ')}` : '<span style="color:#34d399">✓</span> Tek hisse %' + KURAL.tek_hisse_max + ' tavanına uygun'}</div>
-    <div>${genc.length ? `<span style="color:#fde047">⏳ ${genc.length} pozisyon ${KURAL.min_gun} günden kısa:</span> ${genc.map(p=>p.t+' ('+p.gun+'g)').join(', ')}` : '<span style="color:#34d399">✓</span> Tüm pozisyonlar ' + KURAL.min_gun + ' günü geçmiş'}</div>
-    <div>${kaliteDisi.length ? `<span style="color:#fca5a5">⚠ Kalite/sinyal sorunu:</span> ${kaliteDisi.map(p=>p.t).join(', ')}` : '<span style="color:#34d399">✓</span> Kalite sinyali sorunlu pozisyon yok'}</div>
-    <div>${(typeof asanMaruz !== 'undefined' && asanMaruz.length) ? `<span style="color:#fca5a5">⚠ Maruziyet tavanı (ETF dahil):</span> ${asanMaruz.map(x=>x[0]+' %'+ (x[1]/toplam*100).toFixed(0)).join(', ')}` : '<span style="color:#34d399">✓</span> ETF dahil maruziyette tavan aşımı yok'}</div>
-    <div>${sektorMax > 40 ? `<span style="color:#fde047">⚠ Sektör yoğunlaşması %${num(sektorMax,0)}</span> — tek sektöre fazla yüklenme` : '<span style="color:#34d399">✓</span> Sektör dağılımı dengeli (%' + num(sektorMax,0) + ')'}</div>`;
+    <div>${asan.length ? `<span style="color:#fca5a5">⚠ ${asan.length} pozisyon %${KURAL.tek_hisse_max} tavanını aşıyor:</span> ${asan.map(p=>p.t).join(', ')}` : '<span style="color:var(--uv-green)">✓</span> Tek hisse %' + KURAL.tek_hisse_max + ' tavanına uygun'}</div>
+    <div>${genc.length ? `<span style="color:#fde047">⏳ ${genc.length} pozisyon ${KURAL.min_gun} günden kısa:</span> ${genc.map(p=>p.t+' ('+p.gun+'g)').join(', ')}` : '<span style="color:var(--uv-green)">✓</span> Tüm pozisyonlar ' + KURAL.min_gun + ' günü geçmiş'}</div>
+    <div>${kaliteDisi.length ? `<span style="color:#fca5a5">⚠ Kalite/sinyal sorunu:</span> ${kaliteDisi.map(p=>p.t).join(', ')}` : '<span style="color:var(--uv-green)">✓</span> Kalite sinyali sorunlu pozisyon yok'}</div>
+    <div>${(typeof asanMaruz !== 'undefined' && asanMaruz.length) ? `<span style="color:#fca5a5">⚠ Maruziyet tavanı (ETF dahil):</span> ${asanMaruz.map(x=>x[0]+' %'+ (x[1]/toplam*100).toFixed(0)).join(', ')}` : '<span style="color:var(--uv-green)">✓</span> ETF dahil maruziyette tavan aşımı yok'}</div>
+    <div>${sektorMax > 40 ? `<span style="color:#fde047">⚠ Sektör yoğunlaşması %${num(sektorMax,0)}</span> — tek sektöre fazla yüklenme` : '<span style="color:var(--uv-green)">✓</span> Sektör dağılımı dengeli (%' + num(sektorMax,0) + ')'}</div>`;
 }
 
 yukle();

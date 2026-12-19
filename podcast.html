@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html data-sayfa="podcast" lang="tr">
 <head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{if(localStorage.getItem('uv_tema')==='koyu')d.classList.add('tema-koyu')}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.uv-tema');if(!b)return;var k=d.classList.toggle('tema-koyu');try{localStorage.setItem('uv_tema',k?'koyu':'acik')}catch(x){}b.setAttribute('aria-pressed',k?'true':'false')});
-document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
+<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Podcast · Uzun Vade</title>
@@ -11,8 +9,8 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <link rel="alternate" type="application/rss+xml" title="Uzun Vade Podcast" href="podcast.xml">
 <style>
   *{box-sizing:border-box}
-  :root{--bg:#080d18;--bg2:#0e1626;--card:#111c30;--line:#1e2c47;--txt:#e6edf7;--muted:#8497b3;--dim:#5b6b86;--acc:#38bdf8}
-  body{margin:0;padding:28px 22px 70px;background:radial-gradient(1100px 520px at 12% -10%,#13203a 0%,var(--bg) 55%);
+  :root{--bg:var(--uv-bg);--bg2:var(--uv-surface);--card:var(--uv-surface);--line:var(--uv-line);--txt:var(--uv-text);--muted:var(--uv-muted);--dim:var(--uv-dim);--acc:var(--uv-accent)}
+  body{margin:0;padding:28px 22px 70px;background:radial-gradient(1100px 520px at 12% -10%,var(--uv-line) 0%,var(--bg) 55%);
        color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:940px;margin:0 auto}
   a{color:var(--acc);text-decoration:none}
@@ -22,10 +20,10 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   .abone{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
   .abone h2{margin:0 0 8px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
   .abone p{margin:0 0 4px}
-  .abone code{display:block;background:#0d1729;border:1px solid var(--line);border-radius:9px;padding:9px 11px;
+  .abone code{display:block;background:var(--uv-surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;
         font-size:12px;color:#93c5fd;overflow:auto;white-space:nowrap}
   .dinle-linkler{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-  .dinle-dugme{display:inline-block;background:#12213a;border:1px solid var(--line);border-radius:10px;
+  .dinle-dugme{display:inline-block;background:var(--uv-surface);border:1px solid var(--line);border-radius:10px;
         padding:9px 14px;font-size:13px;font-weight:600;color:var(--txt)}
   .dinle-dugme:hover{border-color:var(--acc);color:var(--acc)}
   .rss-satir{margin-top:10px;color:var(--muted);font-size:12px;word-break:break-all}
@@ -34,20 +32,19 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   .etk{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid}
   .bolum-ad{font-weight:700;font-size:15px;margin-bottom:8px}
   audio{width:100%;height:36px;margin:2px 0 8px}
-  .aciklama{color:#94a3b8;font-size:12.5px;line-height:1.6}
+  .aciklama{color:var(--uv-muted);font-size:12.5px;line-height:1.6}
   .baglar{display:flex;gap:14px;margin-top:8px;font-size:12px}
-  .kucuk{color:#5b6b86;font-size:11.5px;line-height:1.7;margin-top:14px}
+  .kucuk{color:var(--uv-dim);font-size:11.5px;line-height:1.7;margin-top:14px}
   @media(max-width:600px){body{padding:16px 12px 50px} h1{font-size:24px}}
 </style>
-<script src="yenile.js?v=4" defer></script>
 <script src="anasayfa.js" defer></script>
 <script src="ui.js?v=14" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="var(--uv-bg)">
 <link rel="apple-touch-icon" href="ikon-192.png">
 <link rel="canonical" href="https://uzunvade.net/podcast.html">
-  <link rel="stylesheet" href="tasarim.css?v=23">
+  <link rel="stylesheet" href="tasarim.css?v=25">
 </head>
 <body>
 
@@ -64,7 +61,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
       <a href="index.html">Hisse Ekranı</a><a href="endeks.html">Endeks</a><a href="temettu.html">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="podcast.html" aria-current="page">Podcast</a><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html">Hakkında</a>
     </nav>
-    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
+    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false" style="display:none!important"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
     <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
   </div>
 </header>
@@ -96,7 +93,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   
       <div class="bolum" id="20261219-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-19</span>
           <span class="sure">2.9 dk</span>
@@ -126,7 +123,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261218-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-18</span>
           <span class="sure">2.7 dk</span>
@@ -141,7 +138,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261217-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-17</span>
           <span class="sure">2.7 dk</span>
@@ -156,7 +153,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261216-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-16</span>
           <span class="sure">2.7 dk</span>
@@ -171,7 +168,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261215-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-15</span>
           <span class="sure">2.7 dk</span>
@@ -186,7 +183,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261214-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-14</span>
           <span class="sure">2.7 dk</span>
@@ -201,7 +198,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261213-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-13</span>
           <span class="sure">1.6 dk</span>
@@ -216,7 +213,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261212-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-12</span>
           <span class="sure">2.7 dk</span>
@@ -246,7 +243,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261211-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-11</span>
           <span class="sure">2.7 dk</span>
@@ -261,7 +258,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261210-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-10</span>
           <span class="sure">2.8 dk</span>
@@ -276,7 +273,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261209-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-09</span>
           <span class="sure">2.0 dk</span>
@@ -291,7 +288,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261208-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-08</span>
           <span class="sure">2.0 dk</span>
@@ -306,7 +303,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261207-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-07</span>
           <span class="sure">2.0 dk</span>
@@ -321,7 +318,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261206-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-06</span>
           <span class="sure">2.0 dk</span>
@@ -336,7 +333,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261205-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-05</span>
           <span class="sure">2.0 dk</span>
@@ -366,7 +363,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261204-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-04</span>
           <span class="sure">2.7 dk</span>
@@ -381,7 +378,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       </div>
       <div class="bolum" id="20261203-gunluk">
         <div class="bolum-ust">
-          <span class="etk" style="color:#38bdf8;border-color:#38bdf855">
+          <span class="etk" style="color:var(--uv-accent);border-color:var(--uv-accent)55">
             Günlük</span>
           <span class="tarih">2026-12-03</span>
           <span class="sure">2.8 dk</span>

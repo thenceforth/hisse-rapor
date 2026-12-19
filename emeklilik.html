@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html data-sayfa="emeklilik" lang="tr">
 <head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{if(localStorage.getItem('uv_tema')==='koyu')d.classList.add('tema-koyu')}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.uv-tema');if(!b)return;var k=d.classList.toggle('tema-koyu');try{localStorage.setItem('uv_tema',k?'koyu':'acik')}catch(x){}b.setAttribute('aria-pressed',k?'true':'false')});
-document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
+<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emeklilik ve Birikim Simülatörü · Uzun Vade</title>
@@ -12,8 +10,8 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <link rel="canonical" href="https://uzunvade.net/emeklilik.html">
 <style>
   *{box-sizing:border-box}
-  :root{--bg:#080d18;--bg2:#0e1626;--card:#111c30;--line:#1e2c47;--txt:#e6edf7;--muted:#8497b3;--dim:#5b6b86;--acc:#38bdf8;--grn:#34d399;--amb:#f59e0b}
-  body{margin:0;padding:26px 18px 70px;background:radial-gradient(1100px 520px at 12% -10%,#13203a 0%,var(--bg) 55%);
+  :root{--bg:var(--uv-bg);--bg2:var(--uv-surface);--card:var(--uv-surface);--line:var(--uv-line);--txt:var(--uv-text);--muted:var(--uv-muted);--dim:var(--uv-dim);--acc:var(--uv-accent);--grn:var(--uv-green);--amb:#f59e0b}
+  body{margin:0;padding:26px 18px 70px;background:radial-gradient(1100px 520px at 12% -10%,var(--uv-line) 0%,var(--bg) 55%);
        color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:980px;margin:0 auto}
   a{color:var(--acc)}
@@ -25,39 +23,38 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   .kart{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 17px}
   h2{font-size:11px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin:0 0 12px}
   label{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 5px;font-weight:600}
-  input[type=number],select{width:100%;background:#0a1322;border:1px solid #22314d;border-radius:9px;
+  input[type=number],select{width:100%;background:var(--uv-bg);border:1px solid var(--uv-surface2);border-radius:9px;
        color:var(--txt);padding:10px 12px;font-size:14px;font-weight:600;outline:none}
-  input[type=number]:focus,select:focus{border-color:#2f4a76;box-shadow:0 0 0 3px rgba(56,189,248,.1)}
+  input[type=number]:focus,select:focus{border-color:var(--uv-line2);box-shadow:0 0 0 3px rgba(56,189,248,.1)}
   .satir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .sonuc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-  .kutu{background:#0b1424;border:1px solid #1b2942;border-radius:11px;padding:12px 13px}
+  .kutu{background:var(--uv-surface);border:1px solid var(--uv-line2);border-radius:11px;padding:12px 13px}
   .kutu .lb{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
   .kutu .vl{font-size:20px;font-weight:800;margin-top:5px;letter-spacing:-.5px}
   .kutu .al{font-size:11px;color:var(--muted);margin-top:3px}
-  .buyuk{grid-column:1/-1;background:linear-gradient(180deg,rgba(29,78,216,.16),rgba(11,20,36,.9));border-color:#2b4670}
-  .buyuk .vl{font-size:30px;color:#7dd3fc}
+  .buyuk{grid-column:1/-1;background:linear-gradient(180deg,rgba(29,78,216,.16),rgba(11,20,36,.9));border-color:var(--uv-line2)}
+  .buyuk .vl{font-size:30px;color:var(--uv-accent)}
   .grafik{width:100%;height:240px;display:block;margin-top:6px}
-  .not{font-size:11.5px;color:#5b6b86;line-height:1.7;margin-top:14px}
-  .etiket{display:inline-block;font-size:10.5px;color:#7dd3fc;border:1px solid #24405f;border-radius:999px;padding:3px 9px;margin:0 6px 0 0}
-  .varsayilan{font-size:11px;color:#5b6b86;margin-top:10px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .not{font-size:11.5px;color:var(--uv-dim);line-height:1.7;margin-top:14px}
+  .etiket{display:inline-block;font-size:10.5px;color:var(--uv-accent);border:1px solid var(--uv-line2);border-radius:999px;padding:3px 9px;margin:0 6px 0 0}
+  .varsayilan{font-size:11px;color:var(--uv-dim);margin-top:10px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
   .uyari{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);border-radius:10px;padding:10px 12px;
          color:#fde047;font-size:11.5px;line-height:1.65;margin-top:14px}
   .senaryolar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-  .senaryolar .sk{background:#0b1424;border:1px solid #1b2942;border-radius:10px;padding:9px 10px}
+  .senaryolar .sk{background:var(--uv-surface);border:1px solid var(--uv-line2);border-radius:10px;padding:9px 10px}
   .senaryolar .sk .lb{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
   .senaryolar .sk .vl{font-size:15px;font-weight:800;margin-top:3px}
   .senaryolar .sk .al{font-size:10px;color:var(--muted);margin-top:2px}
   @media(max-width:560px){.senaryolar{grid-template-columns:1fr}}
-  .durum-iyi{color:#34d399}.durum-kotu{color:#f87171}
+  .durum-iyi{color:var(--uv-green)}.durum-kotu{color:var(--uv-red)}
 </style>
 <script src="anasayfa.js" defer></script>
 <script src="ui.js?v=14" defer></script>
-<script src="yenile.js?v=4" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#080d18">
+<meta name="theme-color" content="var(--uv-bg)">
 <link rel="apple-touch-icon" href="ikon-192.png">
-  <link rel="stylesheet" href="tasarim.css?v=23">
+  <link rel="stylesheet" href="tasarim.css?v=25">
 </head>
 <body>
 
@@ -74,7 +71,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
       <a href="index.html">Hisse Ekranı</a><a href="endeks.html">Endeks</a><a href="temettu.html">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt uv-alt-aktif"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html" aria-current="page"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="podcast.html">Podcast</a><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html">Hakkında</a>
     </nav>
-    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
+    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false" style="display:none!important"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
     <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
   </div>
 </header>
@@ -144,7 +141,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
         </div>
         <div class="kutu">
           <div class="lb">Bugünkü satın alma gücü</div>
-          <div class="vl" id="reelDeger" style="color:#34d399">—</div>
+          <div class="vl" id="reelDeger" style="color:var(--uv-green)">—</div>
           <div class="al">enflasyon düşüldükten sonra</div>
         </div>
         <div class="kutu">
@@ -159,7 +156,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
         </div>
         <div class="kutu">
           <div class="lb">Aylık gelir (4% kuralı)</div>
-          <div class="vl" id="aylikGelir" style="color:#fbbf24">—</div>
+          <div class="vl" id="aylikGelir" style="color:var(--uv-amber)">—</div>
           <div class="al">portföyün %4'ü / 12 · nominal</div>
         </div>
         <div class="kutu">
@@ -258,7 +255,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       var v = senaryo(x[1]);
       var fark = v - V.hedef;
       return '<div class="sk"><div class="lb">' + x[0] + ' · %' + x[1].toFixed(1).replace(".", ",") + '</div>' +
-        '<div class="vl" style="color:' + (fark >= 0 ? '#34d399' : '#f87171') + '">' + tl(v) + '</div>' +
+        '<div class="vl" style="color:' + (fark >= 0 ? 'var(--uv-green)' : 'var(--uv-red)') + '">' + tl(v) + '</div>' +
         '<div class="al">hedefe ' + (fark >= 0 ? '+' : '') + tl(fark) + '</div></div>';
     }).join("");
     ciz(seri, katkiSeri);
@@ -267,7 +264,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   var HOVER = null;
   var emekTip = document.createElement("div");
   emekTip.id = "emekTip";
-  emekTip.style.cssText = "position:fixed;z-index:9999;display:none;pointer-events:none;background:#0b1424;border:1px solid #2a3f5f;" +
+  emekTip.style.cssText = "position:fixed;z-index:9999;display:none;pointer-events:none;background:var(--uv-surface);border:1px solid var(--uv-line2);" +
     "border-radius:9px;padding:8px 10px;color:#e8eefb;font:12px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;" +
     "box-shadow:0 10px 28px rgba(0,0,0,.55);min-width:180px";
   document.body.appendChild(emekTip);
@@ -285,12 +282,12 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     function px(i){ return sol + (sag-sol) * (i/(n-1 || 1)); }
     function py(v){ return altY - (altY-ustY) * (v/ust); }
     // yatay ızgara + y ekseni
-    x.strokeStyle = "#152139"; x.lineWidth = 1;
+    x.strokeStyle = "var(--uv-surface)"; x.lineWidth = 1;
     x.font = "10px ui-monospace,monospace";
     for (var k=0;k<=4;k++){
       var val = ust * (4-k)/4, yy = ustY + (altY-ustY)*k/4;
       x.beginPath(); x.moveTo(sol,yy); x.lineTo(sag,yy); x.stroke();
-      x.fillStyle = "#5b6b86"; x.textAlign = "right";
+      x.fillStyle = "var(--uv-dim)"; x.textAlign = "right";
       x.fillText(tl(val).replace(" ₺",""), sol-5, yy+3);
     }
     x.textAlign = "left";
@@ -298,7 +295,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     var adim = Math.max(1, Math.ceil(V.yil/5));
     for (var yyil=0; yyil<=V.yil; yyil += adim){
       var idx = Math.round(yyil*4); if (idx >= n) idx = n-1;
-      x.fillStyle = "#41506b"; x.fillText(yyil + ". yıl", Math.min(px(idx), sag-38), y-7);
+      x.fillStyle = "var(--uv-dim)"; x.fillText(yyil + ". yıl", Math.min(px(idx), sag-38), y-7);
     }
     // katkı + birikim
     function alan(dizi, renk, dolgu){
@@ -313,13 +310,13 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       }
     }
     alan(katkiSeri, "#f59e0b", null);
-    alan(seri, "#38bdf8", "rgba(56,189,248,.22)");
+    alan(seri, "var(--uv-accent)", "rgba(56,189,248,.22)");
     // hover çizimi
     if (HOVER !== null && seri[HOVER] != null){
       var hx = px(HOVER);
       x.strokeStyle = "rgba(148,163,184,.5)"; x.setLineDash([3,3]);
       x.beginPath(); x.moveTo(hx, ustY); x.lineTo(hx, altY); x.stroke(); x.setLineDash([]);
-      [["#f59e0b", katkiSeri[HOVER]], ["#38bdf8", seri[HOVER]]].forEach(function(pair){
+      [["#f59e0b", katkiSeri[HOVER]], ["var(--uv-accent)", seri[HOVER]]].forEach(function(pair){
         x.fillStyle = pair[0]; x.beginPath(); x.arc(hx, py(pair[1]), 3.5, 0, Math.PI*2); x.fill();
       });
     }
@@ -337,9 +334,9 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
         var yil = (idx/4).toFixed(1).replace(".", ",");
         var balance = c._seri[idx], katki = c._katki[idx];
         emekTip.innerHTML = '<div style="font-weight:800;margin-bottom:4px">' + yil + '. yıl</div>' +
-          '<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:#94a3b8">Birikim</span><b>' + tl(balance) + '</b></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:#94a3b8">Katkı</span><b>' + tl(katki) + '</b></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:#94a3b8">Getiri</span><b style="color:#34d399">' + tl(Math.max(0, balance-katki)) + '</b></div>';
+          '<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:var(--uv-muted)">Birikim</span><b>' + tl(balance) + '</b></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:var(--uv-muted)">Katkı</span><b>' + tl(katki) + '</b></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:var(--uv-muted)">Getiri</span><b style="color:var(--uv-green)">' + tl(Math.max(0, balance-katki)) + '</b></div>';
         emekTip.style.display = "block";
         var tw = emekTip.offsetWidth || 180, th = emekTip.offsetHeight || 90;
         var tx = ev.clientX + 16, ty = ev.clientY + 14;

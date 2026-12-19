@@ -26,26 +26,26 @@
 
     a.style.cssText =
       "position:fixed;left:14px;bottom:14px;z-index:9998;width:46px;height:46px;display:flex;" +
-      "align-items:center;justify-content:center;border-radius:14px;color:#cbd5e1;" +
-      "background:linear-gradient(180deg,rgba(17,28,48,.94),rgba(9,15,27,.94));" +
-      "border:1px solid #1e2c47;box-shadow:0 10px 26px -14px #000,inset 0 1px 0 rgba(255,255,255,.05);" +
+      "align-items:center;justify-content:center;border-radius:14px;color:var(--uv-text2);" +
+      "background:var(--uv-surface2);" +
+      "border:1px solid var(--uv-line2);box-shadow:none;" +
       "backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;" +
       "transition:transform .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease";
 
     a.addEventListener("mouseenter", function () {
       a.style.transform = "translateY(-2px)";
-      a.style.borderColor = "#2f4a76";
-      a.style.color = "#93c5fd";
-      a.style.boxShadow = "0 14px 30px -14px #000,0 0 0 1px rgba(56,189,248,.25)";
+      a.style.borderColor = "var(--uv-line2)";
+      a.style.color = "var(--uv-text)";
+      a.style.boxShadow = "none";
     });
     a.addEventListener("mouseleave", function () {
       a.style.transform = "none";
-      a.style.borderColor = "#1e2c47";
-      a.style.color = "#cbd5e1";
-      a.style.boxShadow = "0 10px 26px -14px #000,inset 0 1px 0 rgba(255,255,255,.05)";
+      a.style.borderColor = "var(--uv-line)";
+      a.style.color = "var(--uv-text2)";
+      a.style.boxShadow = "none";
     });
     a.addEventListener("focus", function () {
-      a.style.outline = "2px solid #38bdf8";
+      a.style.outline = "2px solid var(--uv-line2)";
       a.style.outlineOffset = "2px";
     });
     a.addEventListener("blur", function () {

@@ -52,7 +52,7 @@
       "}",
       "@media (min-width:761px){#ht-nav{display:none!important}}",
       "#ht-yazi{position:fixed;right:14px;bottom:46px;z-index:9996;display:flex;align-items:center;justify-content:center;",
-      "  width:38px;height:32px;border-radius:10px;background:rgba(13,23,41,.9);border:1px solid #1e2c47;color:#94a3b8;",
+      "  width:38px;height:32px;border-radius:10px;background:rgba(13,23,41,.9);border:1px solid var(--uv-line);color:#94a3b8;",
       "  font:700 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;",
       "  backdrop-filter:blur(6px);user-select:none;opacity:.8;transition:opacity .2s,border-color .2s,color .2s}",
       "#ht-yazi:hover{opacity:1;border-color:#2f4a76;color:#93c5fd}",

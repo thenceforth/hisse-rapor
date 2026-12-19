@@ -115,7 +115,7 @@
     rozet.title = "Sayfa otomatik yenileniyor — durdurmak için tıkla";
     rozet.style.cssText =
       "position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;align-items:center;gap:7px;" +
-      "background:rgba(13,23,41,.92);border:1px solid #1e2c47;color:#94a3b8;font:600 11px/1 " +
+      "background:rgba(13,23,41,.92);border:1px solid var(--uv-line);color:#94a3b8;font:600 11px/1 " +
       "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:7px 10px;border-radius:999px;" +
       "cursor:pointer;user-select:none;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s";
     rozet.onmouseenter = function () { rozet.style.opacity = "1"; };

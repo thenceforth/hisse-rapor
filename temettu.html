@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html data-sayfa="temettu" lang="tr"><head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{if(localStorage.getItem('uv_tema')==='koyu')d.classList.add('tema-koyu')}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.uv-tema');if(!b)return;var k=d.classList.toggle('tema-koyu');try{localStorage.setItem('uv_tema',k?'koyu':'acik')}catch(x){}b.setAttribute('aria-pressed',k?'true':'false')});
-document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
+<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Temettü Takvimi · Uzun Vade</title>
@@ -11,8 +9,8 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <link rel="canonical" href="https://uzunvade.net/temettu.html">
 <style>
 *{box-sizing:border-box}
-:root{--bg:#080d18;--bg2:#0e1626;--card:#111c30;--line:#1e2c47;--txt:#e6edf7;--muted:#8497b3;--dim:#5b6b86;--acc:#38bdf8;--grn:#34d399;--red:#f87171;--amb:#f59e0b}
-body{margin:0;padding:26px 18px 70px;background:radial-gradient(1100px 520px at 12% -10%,#13203a 0%,var(--bg) 55%);
+:root{--bg:var(--uv-bg);--bg2:var(--uv-surface);--card:var(--uv-surface);--line:var(--uv-line);--txt:var(--uv-text);--muted:var(--uv-muted);--dim:var(--uv-dim);--acc:var(--uv-accent);--grn:var(--uv-green);--red:var(--uv-red);--amb:#f59e0b}
+body{margin:0;padding:26px 18px 70px;background:radial-gradient(1100px 520px at 12% -10%,var(--uv-line) 0%,var(--bg) 55%);
      color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:var(--acc);text-decoration:none}
@@ -23,30 +21,29 @@ h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.6px}
 .kpi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
 .kpi .lb{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
 .kpi .vl{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.5px}
-.kpi .al{font-size:11px;color:#64748b;margin-top:3px}
+.kpi .al{font-size:11px;color:var(--uv-dim);margin-top:3px}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:14px;overflow:hidden}
 h2{font-size:11px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin:0 0 12px}
-h2 span{color:#41506b;font-weight:600;text-transform:none;letter-spacing:0}
+h2 span{color:var(--uv-dim);font-weight:600;text-transform:none;letter-spacing:0}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;text-align:right;padding:7px 6px;border-bottom:1px solid #1b2740;white-space:nowrap}
+th{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;text-align:right;padding:7px 6px;border-bottom:1px solid var(--uv-surface2);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-td{padding:8px 6px;border-bottom:1px solid #131f36;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr:hover td{background:#101b2e}
+td{padding:8px 6px;border-bottom:1px solid var(--uv-surface2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:hover td{background:var(--uv-surface)}
 .sym{font-weight:700;color:#dbeafe}
-.ad{font-size:10.5px;color:#64748b;display:block;margin-top:2px;white-space:normal}
-.pos{color:var(--grn)}.neg{color:var(--red)}.notr{color:#64748b}
-.rozet{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid #24405f;color:#7dd3fc}
+.ad{font-size:10.5px;color:var(--uv-dim);display:block;margin-top:2px;white-space:normal}
+.pos{color:var(--grn)}.neg{color:var(--red)}.notr{color:var(--uv-dim)}
+.rozet{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid var(--uv-line2);color:var(--uv-accent)}
 .tbl-wrap{overflow-x:auto}
 .sekmeler{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.sekmeler button{background:#0b1424;border:1px solid #1b2942;color:#94a3b8;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer}
-.sekmeler button.on{background:#16233b;border-color:#2f4a76;color:#dbeafe}
-.not{font-size:11.5px;color:#5b6b86;line-height:1.7;margin-top:10px}
+.sekmeler button{background:var(--uv-surface);border:1px solid var(--uv-line2);color:var(--uv-muted);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer}
+.sekmeler button.on{background:var(--uv-surface2);border-color:var(--uv-line2);color:#dbeafe}
+.not{font-size:11.5px;color:var(--uv-dim);line-height:1.7;margin-top:10px}
 .uyari{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);border-radius:10px;padding:10px 12px;color:#fde047;font-size:11.5px;line-height:1.65;margin-top:14px}
 </style>
 <script src="anasayfa.js" defer></script>
 <script src="ui.js?v=14" defer></script>
-<script src="yenile.js?v=4" defer></script>
-  <link rel="stylesheet" href="tasarim.css?v=23">
+<link rel="stylesheet" href="tasarim.css?v=25">
 </head><body>
 
 <a class="uv-atla" href="#icerik">İçeriğe geç</a>
@@ -62,7 +59,7 @@ tr:hover td{background:#101b2e}
     <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
       <a href="index.html">Hisse Ekranı</a><a href="endeks.html">Endeks</a><a href="temettu.html" aria-current="page">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="podcast.html">Podcast</a><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html">Hakkında</a>
     </nav>
-    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
+    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false" style="display:none!important"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
     <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
   </div>
 </header>
@@ -75,7 +72,7 @@ tr:hover td{background:#101b2e}
 <div class="kpiler">
   <div class="kpi"><div class="lb">Taranan hisse</div><div class="vl">332</div><div class="al">global + BIST</div></div>
   <div class="kpi"><div class="lb">Temettü veren</div><div class="vl">275</div><div class="al">son 12 ayda ödeme</div></div>
-  <div class="kpi"><div class="lb">Ortalama verim</div><div class="vl" style="color:#34d399">2.44%</div><div class="al">temettü verenler arasında</div></div>
+  <div class="kpi"><div class="lb">Ortalama verim</div><div class="vl" style="color:var(--uv-green)">2.44%</div><div class="al">temettü verenler arasında</div></div>
   <div class="kpi"><div class="lb">Veri tarihi</div><div class="vl" style="font-size:14px">2026-12-19</div><div class="al">günlük</div></div>
 </div>
 <div class="panel">

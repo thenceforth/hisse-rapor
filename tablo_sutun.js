@@ -130,7 +130,7 @@
       "  background:#132138;color:#93a4c0;font-size:11px;line-height:1;cursor:pointer}",
       ".sutun-panel .oge .oklar button:hover{color:#fff;border-color:#3a5f8a}",
       ".sutun-panel .alt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;",
-      "  padding-top:10px;border-top:1px solid #1e2c47}",
+      "  padding-top:10px;border-top:1px solid var(--uv-line)}",
       ".sutun-panel .alt button{font:700 11.5px/1 inherit;padding:7px 10px;border-radius:8px;cursor:pointer;",
       "  border:1px solid #2a3f5f;background:#132138;color:#c4d2e6}",
       ".sutun-panel .alt button:hover{color:#fff;border-color:#3a5f8a}",

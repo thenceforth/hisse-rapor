@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html data-sayfa="giris" lang="tr">
 <head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{if(localStorage.getItem('uv_tema')==='koyu')d.classList.add('tema-koyu')}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.uv-tema');if(!b)return;var k=d.classList.toggle('tema-koyu');try{localStorage.setItem('uv_tema',k?'koyu':'acik')}catch(x){}b.setAttribute('aria-pressed',k?'true':'false')});
-document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
+<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giriş · Hisse-Tarayici</title>
 <meta name="robots" content="noindex">
 <style>
   *{box-sizing:border-box}
-  :root{--bg:#080d18;--bg2:#0e1626;--card:#111c30;--line:#1e2c47;--txt:#e6edf7;--muted:#8497b3;--dim:#5b6b86;--acc:#38bdf8}
-  body{margin:0;min-height:100vh;padding:26px 18px 60px;background:radial-gradient(1100px 520px at 12% -10%,#13203a 0%,var(--bg) 55%);
+  :root{--bg:var(--uv-bg);--bg2:var(--uv-surface);--card:var(--uv-surface);--line:var(--uv-line);--txt:var(--uv-text);--muted:var(--uv-muted);--dim:var(--uv-dim);--acc:var(--uv-accent)}
+  body{margin:0;min-height:100vh;padding:26px 18px 60px;background:radial-gradient(1100px 520px at 12% -10%,var(--uv-line) 0%,var(--bg) 55%);
        color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:430px;margin:0 auto}
   a{color:var(--acc);text-decoration:none}
@@ -19,45 +17,45 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   h1{margin:0 0 4px;font-size:26px;font-weight:700;letter-spacing:-.6px}
   .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
   .panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
-  .sekme{display:flex;gap:6px;margin-bottom:16px;background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:4px}
+  .sekme{display:flex;gap:6px;margin-bottom:16px;background:var(--uv-surface);border:1px solid var(--line);border-radius:10px;padding:4px}
   .sekme button{flex:1;background:transparent;border:0;color:var(--muted);font-size:13px;font-weight:600;padding:9px 0;border-radius:8px;cursor:pointer}
-  .sekme button.on{background:#123152;color:#e6edf7}
+  .sekme button.on{background:var(--uv-line2);color:var(--uv-text)}
   label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin:0 0 6px}
-  input{width:100%;background:#0d1729;border:1px solid var(--line);border-radius:10px;color:var(--txt);
+  input{width:100%;background:var(--uv-surface);border:1px solid var(--line);border-radius:10px;color:var(--txt);
         padding:12px 13px;font-size:14px;outline:none;margin-bottom:13px}
-  input:focus{border-color:#2f4a76}
+  input:focus{border-color:var(--uv-line2)}
   button.birincil{width:100%;background:#1d4ed8;border:1px solid #2563eb;color:#fff;border-radius:10px;
         padding:12px 0;font-size:14.5px;font-weight:700;cursor:pointer}
   button.birincil:hover{background:#2563eb}
   button.birincil:disabled{opacity:.6;cursor:default}
   .mesaj{font-size:12.5px;line-height:1.55;margin-top:10px;min-height:18px}
-  .kucuk{font-size:11.5px;color:#5b6b86;line-height:1.6;margin-top:12px}
+  .kucuk{font-size:11.5px;color:var(--uv-dim);line-height:1.6;margin-top:12px}
   .uyari{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.3);border-radius:12px;padding:12px 14px;
          color:#fde047;font-size:12.5px;line-height:1.7;margin-bottom:14px}
   .kurulum{font-size:12.5px;color:#b9c8dd;line-height:1.8}
-  .kurulum code{background:#0d1729;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11.5px;color:#93c5fd}
+  .kurulum code{background:var(--uv-surface);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11.5px;color:#93c5fd}
   .sosyal{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
   .sosyal button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
-    background:#0d1729;border:1px solid var(--line);color:#e6edf7;border-radius:10px;
+    background:var(--uv-surface);border:1px solid var(--line);color:var(--uv-text);border-radius:10px;
     padding:11px 0;font-size:13.5px;font-weight:600;cursor:pointer}
-  .sosyal button:hover{border-color:#2f4a76;background:#101d31}
+  .sosyal button:hover{border-color:var(--uv-line2);background:var(--uv-surface)}
   .sosyal button:disabled{opacity:.55;cursor:default}
-  .sosyal .ayrac{display:flex;align-items:center;gap:10px;color:#41506b;font-size:11px;margin:4px 0 10px}
-  .sosyal .ayrac:before,.sosyal .ayrac:after{content:"";flex:1;height:1px;background:#1e2c47}
+  .sosyal .ayrac{display:flex;align-items:center;gap:10px;color:var(--uv-dim);font-size:11px;margin:4px 0 10px}
+  .sosyal .ayrac:before,.sosyal .ayrac:after{content:"";flex:1;height:1px;background:var(--uv-line)}
   .gizli{display:none}
 
   .ust-sag{position:fixed;top:12px;right:16px;z-index:60;display:flex;gap:6px;align-items:center;
-           background:rgba(13,23,41,.94);border:1px solid var(--line);border-radius:999px;
+           background:rgba(31,31,31,.94);border:1px solid var(--line);border-radius:999px;
            padding:5px 8px 5px 12px;font-size:12.5px;backdrop-filter:blur(8px);
            box-shadow:0 8px 24px -14px rgba(0,0,0,.9)}
-  .ust-sag a{color:#cbd5e1;padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:600}
-  .ust-sag a:hover{background:#16233b;color:#fff}
+  .ust-sag a{color:var(--uv-text2);padding:4px 9px;border-radius:999px;text-decoration:none;font-weight:600}
+  .ust-sag a:hover{background:var(--uv-surface2);color:#fff}
   .ust-sag span a{color:#93c5fd}
   @media(max-width:760px){
     .ust-sag{position:static;margin:0 0 12px auto;width:max-content;padding:4px 6px 4px 10px}
   }
 </style>
-  <link rel="stylesheet" href="tasarim.css?v=23">
+  <link rel="stylesheet" href="tasarim.css?v=25">
 </head>
 <body>
 
@@ -74,7 +72,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
       <a href="index.html">Hisse Ekranı</a><a href="endeks.html">Endeks</a><a href="temettu.html">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="podcast.html">Podcast</a><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html">Hakkında</a>
     </nav>
-    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
+    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false" style="display:none!important"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
     <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
   </div>
 </header>
@@ -187,7 +185,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       if (!aktif) {
         btn.title = ad + ' girişi için Supabase sağlayıcısı henüz açılmadı';
         btn.addEventListener('click', function () {
-          yaz(ad + ' girişi yapılandırılmadı. Yönetici: Supabase → Authentication → Providers.', '#fbbf24');
+          yaz(ad + ' girişi yapılandırılmadı. Yönetici: Supabase → Authentication → Providers.', 'var(--uv-amber)');
         });
         return;
       }
@@ -205,7 +203,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   var gonder = document.getElementById('gonder');
   var parola = document.getElementById('parola');
 
-  function yaz(t, renk){ mesaj.textContent = t || ''; mesaj.style.color = renk || '#94a3b8'; }
+  function yaz(t, renk){ mesaj.textContent = t || ''; mesaj.style.color = renk || 'var(--uv-muted)'; }
   function modAyarla(yeni){
     mod = yeni;
     var kf = document.getElementById('kodForm');
@@ -229,14 +227,14 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     document.getElementById('form').classList.add('gizli');
     sekKod.classList.add('on');
   };
-  function kodMesaj(t, renk){ var m = document.getElementById('kodMesaj'); m.textContent = t||''; m.style.color = renk||'#94a3b8'; }
+  function kodMesaj(t, renk){ var m = document.getElementById('kodMesaj'); m.textContent = t||''; m.style.color = renk||'var(--uv-muted)'; }
   var gonderBtn = document.getElementById('kodGonderBtn');
   if (gonderBtn) gonderBtn.onclick = function(){
     var e = document.getElementById('kodEposta').value.trim();
     if (!e || e.indexOf('@') < 1) { kodMesaj('Geçerli bir e-posta yaz.', '#fca5a5'); return; }
     gonderBtn.disabled = true; kodMesaj('Gönderiliyor…');
     window.HT.kodGonder(e).then(function(){
-      kodMesaj('Kod gönderildi. Gelen kutunu (ve spam klasörünü) kontrol et.', '#34d399');
+      kodMesaj('Kod gönderildi. Gelen kutunu (ve spam klasörünü) kontrol et.', 'var(--uv-green)');
       document.getElementById('kodAlan').classList.remove('gizli');
       document.getElementById('kod').focus();
       gonderBtn.disabled = false;
@@ -252,7 +250,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     if (!/^[0-9]{6}$/.test(k)) { kodMesaj('6 haneli kodu yaz.', '#fca5a5'); return; }
     dogrulaBtn.disabled = true; kodMesaj('Doğrulanıyor…');
     window.HT.kodDogrula(e, k).then(function(){
-      kodMesaj('Giriş başarılı, yönlendiriliyor…', '#34d399');
+      kodMesaj('Giriş başarılı, yönlendiriliyor…', 'var(--uv-green)');
       setTimeout(function(){ location.href = 'index.html?hosgeldin=1'; }, 500);
     }).catch(function(h){
       kodMesaj((h && h.message) || 'Kod doğrulanamadı', '#fca5a5');
@@ -277,11 +275,11 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     var is = mod === 'giris' ? window.HT.giris(eposta, sifre) : window.HT.kayit(eposta, sifre);
     is.then(function(sonuc){
       if (sonuc && sonuc.dogrulamaGerekli){
-        yaz('Hesap oluşturuldu. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.', '#fbbf24');
+        yaz('Hesap oluşturuldu. E-postana gelen doğrulama bağlantısına tıkla, sonra giriş yap.', 'var(--uv-amber)');
         gonder.disabled = false;
         return;
       }
-      yaz('Giriş başarılı, yönlendiriliyor…', '#34d399');
+      yaz('Giriş başarılı, yönlendiriliyor…', 'var(--uv-green)');
       setTimeout(function(){ location.href = 'index.html?hosgeldin=1'; }, 500);
     }).catch(function(hata){
       var m = hata && hata.message ? hata.message : 'Beklenmeyen hata';
@@ -299,7 +297,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     var eposta = document.getElementById('eposta').value.trim();
     if (!eposta){ yaz('Önce e-posta adresini yaz.', '#fca5a5'); return; }
     window.HT.sifreSifirla(eposta).then(function(){
-      yaz('Sıfırlama bağlantısı gönderildi. Gelen kutunu kontrol et.', '#34d399');
+      yaz('Sıfırlama bağlantısı gönderildi. Gelen kutunu kontrol et.', 'var(--uv-green)');
     }).catch(function(){
       yaz('Sıfırlama gönderilemedi. Birkaç dakika sonra dene.', '#fca5a5');
     });

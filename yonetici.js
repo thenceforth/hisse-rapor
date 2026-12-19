@@ -33,7 +33,7 @@
     var linkler = LINKLER.map(function (x) {
       return '<a href="' + x[1] + '" title="' + x[2] + '"' +
         (x[1].indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") +
-        ' style="color:#cbd5e1;text-decoration:none;padding:4px 9px;border:1px solid #1e2c47;border-radius:8px">' +
+        ' style="color:#cbd5e1;text-decoration:none;padding:4px 9px;border:1px solid var(--uv-line);border-radius:8px">' +
         x[0] + '</a>';
     }).join("");
     bar.innerHTML = baslik + '<span style="flex:1"></span>' + linkler;
