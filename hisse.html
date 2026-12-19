@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html data-sayfa="hisse" lang="tr">
 <head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
+<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}
+document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script><link rel="preconnect" href="https://fonts.googleapis.com" data-uv="on"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-uv="on">
 <script>window.HT_DB={URL:"https://hcopdbjklpjjmbisbfnl.supabase.co",KEY:"sb_publishable_yobS4-qxvXanxk_9V8ZGAQ_fCiRSRsQ"};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -182,6 +183,31 @@
 .p-et{font-size:12px !important;color:var(--uv-muted) !important;margin-right:2px}
 .p-deg{font-weight:500 !important;color:var(--uv-text)}
 @media(max-width:700px){.pine .pk{width:118px !important}.pine td{padding:9px 6px !important}.p-wrap{gap:6px 14px !important}.p-item{font-size:12.5px !important}}
+
+/* EK2-6 tipografi */
+html body *{font-weight:400 !important}
+html body b,html body strong,html body th,html body .fiyat,html body .degisim,html body .rozet,html body .kut .v,html body .p-deg{font-weight:500 !important}
+html body *:not(canvas){font-family:var(--uv-font) !important}
+
+.g-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;font-size:11px;font-weight:500;background:var(--uv-surface2);margin-right:3px}
+
+.ai-panel{margin-top:18px}
+.ai-yorum p{margin:0 0 9px;line-height:1.7;color:var(--uv-text2);font-size:13.5px}
+.ai-yorum b{color:var(--uv-text)}
+.ai-not{margin-top:10px;padding-top:9px;border-top:1px solid var(--uv-line);color:var(--uv-dim);font-size:12px;line-height:1.55}
+
+.kalite-panel table{font-size:13.5px !important;line-height:1.6 !important}
+.kalite-panel td{padding:10px 10px !important;vertical-align:top}
+.kalite-panel td:first-child{color:var(--uv-muted) !important;font-weight:400 !important}
+.kalite-panel td:last-child{color:var(--uv-text) !important;font-weight:500 !important;text-align:right}
+.kalite-panel .dim{font-size:12px !important;line-height:1.5}
+
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 10px}
+.ai-grid h3,.ai-yorum h3{font-size:13px;color:var(--uv-text);margin:10px 0 5px;font-weight:500}
+.ai-yorum ul{margin:0 0 6px;padding-left:18px;color:var(--uv-text2);line-height:1.6;font-size:13px}
+.ai-yorum li{margin-bottom:3px}
+.ai-tez{padding:10px 12px;background:var(--uv-surface2);border-radius:8px}
+@media(max-width:700px){.ai-grid{grid-template-columns:1fr}}
 </style>
 <script src="uyelik.js" defer></script>
 <script src="koruma.js" defer></script>
@@ -209,7 +235,7 @@
     <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
       <a href="index.html">Hisse Ekranı</a><a href="endeks.html">Endeks</a><a href="temettu.html">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="podcast.html">Podcast</a><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html">Hakkında</a>
     </nav>
-    <div class="uv-sag"><button class="uv-tema" type="button" aria-label="Açık / koyu tema" title="Açık / koyu tema" aria-pressed="false" style="display:none!important"><svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><span id="uyelikDurum"></span></div>
+    <div class="uv-sag"><span id="uyelikDurum"></span></div>
     <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
   </div>
 </header>
@@ -363,6 +389,90 @@ function ozetLink(d){
   } catch (e) {}
 }
 
+
+function aiYorumCiz(d){
+  const p=d.panel||{}, m=d.metrik||{}, r=d.risk||{}, e=d.ek||{}, zg=d.zengin||{}, sg=d.sinyal_gecmisi||{}, tr=d.trend||{}, mom=p.mom||{}, st=p.stop||{}, hc=p.hacim||{}, ds=p.ds||{};
+  const dz=dzHesapla(d); const f=(v,n=1)=>(v==null||isNaN(v))?'—':Number(v).toLocaleString('tr-TR',{minimumFractionDigits:n,maximumFractionDigits:n});
+  const p52=p.p52, skor=p.skor, adx=p.adx, rsi=p.rsi, yukSay=[tr.gunluk,tr.haftalik,tr.aylik].filter(x=>x==='Yukarı').length;
+  const asagiSay=[tr.gunluk,tr.haftalik,tr.aylik].filter(x=>x==='Aşağı').length;
+  const kisaYuk=(p.trend&&p.trend.kisa==='Yuk');
+  const guclu=[], zayif=[], tez=[], risk=[], izle=[];
+  // --- tez ---
+  if (skor!=null){ if(skor>=65) tez.push('Pine skoru güçlü bölgede; trend, momentum ve hacim büyük ölçüde aynı yöne bakıyor'); else if(skor>=50) tez.push('Pine skoru nötr-ılımlı bölgede; tablo ne güçlü bir alımı ne de satış baskısını doğruluyor'); else if(skor>=35) tez.push('Pine skoru zayıf; alıcılar ikna edici değil'); else tez.push('Pine skoru belirgin zayıf; risk yönetimi ön planda'); }
+  if (adx!=null) tez.push(adx>=50?'ADX trendin güçlü olduğunu gösteriyor':adx>=25?'ADX trendi teyit ediyor':'ADX düşük olduğu için piyasa yön arayışında; güçlü trend çağrısı yapmak erken');
+  if (p.uyum) tez.push('zaman dilimlerinin uyumu '+p.uyum+(p.uyum==='3/3'?' (tam uyum)':p.uyum==='2/3'?' (kısmi uyum)':' (uyumsuzluk)'));
+  if (p52!=null) tez.push(p52>=85?'fiyat 52 haftalık aralığın tepesine yakın; asıl soru yeni zirveyi hacimle aşıp aşamayacağı':p52>=65?'fiyat 52 haftalık aralığın üst bölgesinde; direnç yakın, teyit şart':p52>=35?'fiyat 52 haftalık aralığın ortasında; yön için teyit beklenmeli':'fiyat 52 haftalık aralığın alt bölgesinde; dip arayışı sürüyor');
+  // --- trend/momentum yorumu ---
+  let tm='';
+  if (yukSay>=2 && !kisaYuk) tm='Uzun vadeli trend yukarı ama kısa vadede aşağı; bu tablo trend içi bir düzeltme ya da nefeslenme olabilir, ancak kısa vadeli alıcıların geri dönmesi beklenmeden agresif davranmak için erken. ';
+  else if (yukSay===3 && kisaYuk) tm='Üç zaman dilimi de yukarı ve kısa vade bunu teyit ediyor; trendin yönü net, ancak giriş için seviye ve hacim teyidi yine de önemli. ';
+  else if (asagiSay>=2 && !kisaYuk) tm='Uzun ve kısa vadeli trend aşağı; satış baskısı sürüyor, dönüş sinyali için önce diplerin tutunması ve momentumun düzelmesi gerekir. ';
+  else tm='Zaman dilimleri arasında uyum zayıf; piyasa kararsız, tek bir yönü savunmak için yeterli teyit yok. ';
+  if (rsi!=null) tm += (rsi>=70?'RSI aşırı alım bölgesinde; yukarı potansiyel sınırlı, kâr realizasyonu riski var. ':rsi<=30?'RSI aşırı satım bölgesinde; tepki alımı gelebilir ama trend dönüşü için tek başına yeterli değil. ':rsi>=55?'RSI alıcıların hafif lehine ama aşırılık yok. ':rsi<=45?'RSI satıcıların hafif lehine ama panik yok. ':'RSI nötr; momentum ne yöne güçlü bir baskı yapmıyor. ');
+  if (mom.macd!=null) tm += (mom.macd>=0?'MACD pozitif tarafta; momentum bozulmamış. ':'MACD negatif tarafta; kısa vadeli momentum baskı altında. ');
+  if (e.trend_gun!=null) tm += (e.trend_gun>0?('Fiyat MA200 üstünde '+Math.abs(e.trend_gun)+' gündür; asıl destek bu ortalamanın korunması. '):('Fiyat MA200 altında '+Math.abs(e.trend_gun)+' gündür; yukarı hareket için önce bu seviye geri alınmalı. '));
+  // --- hacim ---
+  let hv='';
+  if (hc.durum==='Hacim destekli') { hv='Hacim yükselişi destekliyor; fiyat artışı alımla geliyor, bu teyit güvenilirliği artırıyor.'; guclu.push('hacim yükselişi teyit ediyor'); }
+  else if (hc.durum==='Satış hacmi') { hv='Hacim satış tarafında; düşüşler alıcı değil satıcı eliyle geliyor, bu baskıyı ciddiye almak gerekir.'; zayif.push('satış hacmi baskın'); }
+  else if (hc.durum) { hv='Hacim ortalamanın üzerinde olsa bile fiyat yatay; yani yüksek işlem hacmi yön teyidi üretmiyor, mekanik/dengeleme kaynaklı olabilir.'; zayif.push('hacim yön teyidi vermiyor'); }
+  if (p.obv_yon==='düşüyor' && p.mfi_yon==='düşüyor') { hv+=' OBV ve MFI birlikte geriliyor; para akışı zayıf.'; zayif.push('OBV/MFI zayıf'); }
+  else if (p.obv_yon==='yükseliyor' && p.mfi_yon==='yükseliyor') { hv+=' OBV ve MFI birlikte yükseliyor; para akışı destekliyor.'; guclu.push('OBV/MFI destekliyor'); }
+  // --- degerleme/kalite ---
+  let dv='';
+  if (m.deger_not==='son 12 ay zarar') { dv='Şirket son 12 ayda zarar ettiği için F/K anlamsız; değerleme kâr üzerinden değil, nakit akışı ve EV tarafından okunmalı. '; zayif.push('son 12 ay zarar'); }
+  else if (m.pe_simdi!=null) {
+    if (m.pe_yuzdelik!=null && m.pe_yuzdelik<=30) { dv+='F/K geçmiş yüzdeliklerinin altında; piyasa kârına göre ucuz fiyatlıyor. '; guclu.push('F/K tarihsel olarak düşük'); }
+    else if (m.pe_yuzdelik!=null && m.pe_yuzdelik>=70) { dv+='F/K geçmişine göre yüksek; piyasa büyüme beklentisini büyük ölçüde fiyatlamış. '; zayif.push('F/K tarihsel olarak yüksek'); }
+    else { dv+='F/K geçmiş aralığında; ne ucuz ne pahalı, makul bölgede. '; }
+  }
+  if (m.roic!=null) { if (m.roic>=0.15) { dv+='ROIC yüksek; şirket sermayeyi verimli kullanıyor, bu kaliteyi destekleyen en güçlü unsur. '; guclu.push('ROIC yüksek'); } else if (m.roic<0.08) { dv+='ROIC zayıf; sermaye maliyetini karşılamakta zorlanabilir. '; zayif.push('ROIC zayıf'); } }
+  if (zg.fcf_verim!=null) { if (zg.fcf_verim>=5) { dv+='FCF verimi güçlü; kârı nakde çevirme ve temettü/geri alım kapasitesi olumlu. '; guclu.push('FCF verimi güçlü'); } else if (zg.fcf_verim<2) { dv+='FCF verimi zayıf; nakit üretimi sınırlı. '; zayif.push('FCF verimi zayıf'); } }
+  if (zg.net_borc_favok!=null) { if (zg.net_borc_favok<=2.5) guclu.push('borçluluk yönetilebilir'); else if (zg.net_borc_favok>4) { zayif.push('borçluluk yüksek'); dv+='Net borç/FAVÖK yüksek; faiz/refinansman riski izlenmeli. '; } }
+  if (m.nakit_donusum!=null) { if (m.nakit_donusum>=1) guclu.push('nakit dönüşümü sağlıklı'); else if (m.nakit_donusum<0.7) { zayif.push('nakit dönüşümü zayıf'); dv+='Kâr nakde yeterince dönmüyor; muhasebe kalitesi sorgulanmalı. '; } }
+  if (zg.buyume_acik!=null) { if (zg.buyume_acik>10) { dv+='Fiyatın ima ettiği büyüme, geçmiş ciro büyümesinin belirgin üzerinde; yüksek beklenti fiyatlanmış, hayal kırıklığı riski var. '; zayif.push('büyüme beklentisi zorlayıcı'); } else if (zg.buyume_acik<-10) { dv+='Fiyatın ima ettiği büyüme geçmişin altında; piyasa temkinli, yeniden değerleme potansiyeli olabilir. '; guclu.push('ima edilen büyüme düşük'); } }
+  if (dv==='') dv='Değerleme ve kalite verileri bu hisse için yetersiz; bu boyut yorumlanamıyor. ';
+  // --- risk ---
+  let rk='';
+  if (r.vol!=null) rk += (r.vol<=30?'Oynaklık ılımlı; ':r.vol<=45?'Oynaklık orta düzeyde; ':'Oynaklık yüksek; ')+'pozisyon boyutu buna göre ayarlanmalı. ';
+  else if (r.vol!=null) rk+='';
+  if (p.atr!=null) rk += 'Günlük ATR %'+f(p.atr)+'; stop mesafesi bu hareketlilikle uyumlu tutulmalı. ';
+  if (p.stop&&p.stop.seviye!=null) rk += 'Zarar-kes '+f(p.stop.seviye,2)+' seviyesinde; risk/ödül '+f(p.stop.rr,1)+' — '+(p.stop.rr>=2?'kabul edilebilir bir oran':'zayıf bir ödül/risk dengesi')+'. ';
+  if (e.destek20!=null&&e.direnc20!=null) rk += 'Kısa vadede '+f(e.destek20,1)+' desteği ile '+f(e.direnc20,1)+' direnci arasında sıkışma; '+ (p52!=null&&p52>=65?'direnç bölgesi yakın, kırılım için hacim gerekli':'destek kırılırsa satış baskısı artabilir')+'. ';
+  if (p52!=null&&dz.dipten!=null) rk += '52h aralığında %'+f(p52,0)+' konumda; dipten +'+f(dz.dipten)+'%, zirveden '+f(dz.zirveden)+'%. ';
+  if (e.beta!=null) rk += 'Beta '+f(e.beta,2)+' ( '+(e.endeks_adi||'endeks')+' ); piyasa hareketine duyarlılığı '+(e.beta>1.3?'yüksek':e.beta<0.8?'düşük':'normal')+'. ';
+  // --- sinyal/gecmis ---
+  let sy='';
+  if (sg.adet!=null) { sy='Sinyal geçmişi '+sg.adet+' bağımsız / '+sg.ham_adet+' ham sinyal, '+f(sg.pencere_yil)+' yıllık pencere. '; if (sg.adet<8) { sy+='Örneklem küçük; istatistiksel olarak güvenilir bir geçmiş performans çıkarımı yapılamaz. '; zayif.push('sinyal örneklemi küçük'); } else sy+='Örneklem yeterli sayılabilir, ancak bu test yalnızca teknik kuralı ölçer; değerleme ve kalite koşulunu içermez. '; if (p.test&&p.test.islem>=5) sy+='Geçmiş testte '+p.test.islem+' işlem, getiri %'+f(p.test.getiri)+', al-tut %'+f(p.test.ah)+'; geçmiş performans gelecek garantisi değil.'; }
+  // --- guclu/zayif defaults ---
+  if (!guclu.length) guclu.push('belirgin güçlü sinyal öne çıkmıyor');
+  if (!zayif.length) zayif.push('belirgin zayıf sinyal öne çıkmıyor');
+  if (m.roic_delta!=null && m.roic_delta>0) guclu.push('ROIC iyileşiyor');
+  if (m.roic_delta!=null && m.roic_delta<0) zayif.push('ROIC geriliyor');
+  if (zg.konum10y!=null) { if (zg.konum10y>=80) risk.push('10 yıllık aralığın tepesine yakın'); else if (zg.konum10y<=20) risk.push('10 yıllık aralığın dibine yakın'); }
+  // --- izlenecek tetikleyiciler ---
+  if (e.direnc20!=null) izle.push('<b>'+f(e.direnc20,1)+'</b> 20g direnci ve <b>'+f(e.direnc60,1)+'</b> 60g direnci: günlük kapanış üzerinde kalıcı olursa yukarı senaryo güç kazanır.');
+  if (e.destek20!=null) izle.push('<b>'+f(e.destek20,1)+'</b> 20g desteği ve <b>'+f(e.destek60,1)+'</b> 60g desteği: kapanışla kırılırsa risk senaryosu devreye girer.');
+  izle.push('Hacim: teyit için oranın 1,5× üzerine çıkması ve fiyatın aynı yönde hareket etmesi gerekir.');
+  izle.push('RSI 70/30 ve MACD: momentum aşırı bölgeye girmeden trendin devamı tercih edilir; aşırılıkta kâr realizasyonu riski artar.');
+  if (p.score!=null) izle.push('Pine skoru 65 üzeri güçlü, 35 altı zayıf kabul ediliyor; mevcut skor '+f(skor,0)+'.');
+  const tezT = tez.join('; ')+'.';
+  const pnl=document.getElementById('aiYorumPaneli')||document.createElement('div'); pnl.id='aiYorumPaneli'; pnl.className='panel ai-panel';
+  pnl.innerHTML=`<h2>Yapay zeka yorumu <span class="not">sayfadaki tüm verilerden çıkarım</span></h2>
+    <div class="ai-yorum">
+      <p class="ai-tez"><b>Ana tez:</b> ${tezT}</p>
+      <p><b>Trend ve momentum:</b> ${tm}</p>
+      <p><b>Hacim ne söylüyor?</b> ${hv}</p>
+      <p><b>Değerleme ve kalite:</b> ${dv}</p>
+      <p><b>Risk ve seviyeler:</b> ${rk}</p>
+      <p><b>Geçmiş ve güvenilirlik:</b> ${sy||'Sinyal geçmişi verisi yok.'}</p>
+      <div class="ai-grid"><div><h3>Güçlü yönler</h3><ul>${guclu.slice(0,5).map(x=>'<li>'+x+'</li>').join('')}</ul></div><div><h3>Zayıf yönler / riskler</h3><ul>${zayif.concat(risk).slice(0,5).map(x=>'<li>'+x+'</li>').join('')}</ul></div></div>
+      <h3>İzlenecek tetikleyiciler</h3><ul>${izle.slice(0,5).map(x=>'<li>'+x+'</li>').join('')}</ul>
+      <div class="ai-not">Bu yorum sayfadaki hesaplanmış verilerden otomatik çıkarımdır; harici bir yapay zeka servisi çağrılmaz, yatırım tavsiyesi değildir. Veri eksikse (—) o boyut yorumlanmamıştır.</div>
+    </div>`;
+  const w=document.querySelector('.wrap'); if (w && pnl.parentNode!==w) w.appendChild(pnl);
+}
+
 function seoGuncelle(d){
   var ad = (d.ad || d.ticker || "Hisse");
   var baslik = ad + " (" + d.ticker + ") Hisse Analizi — Uzun Vade";
@@ -460,7 +570,7 @@ function ciz(d){
 
   <div id="derin"></div>
 
-  <div class="panel">
+  <div class="panel kalite-panel">
     <h2>Kalite ve değerleme</h2>
     <table>
       <tr><td>${bl('ROIC (ortalama)')}${m.roic_yil ? ` (${m.roic_yil} yıl)` : ''}</td><td>${m.roic!=null?((m.roic_not && /tavan|kirp/i.test(String(m.roic_not))) ? '≥%200 (tavan)' : fmt(m.roic*100,1)+'%'):'—'}</td></tr>
@@ -486,6 +596,7 @@ function ciz(d){
   donusCiz(d);
   pineTablo(d);
   derinCiz(d);
+  aiYorumCiz(d);
   girisCiz(d);
   window.__para = d.para || '';
   canliYukle(d.ticker);
@@ -857,7 +968,7 @@ function derinCiz(d){
   const m = d.metrik || {};
   const dnot = (m.deger_not && String(m.deger_not).toLowerCase() !== 'nan') ? String(m.deger_not) : '';
   const renk = v => v >= 0 ? CV('green') : CV('red');
-  const okr = (v,n=1) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toFixed(n);
+  const okr = (v,n=1) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toLocaleString('tr-TR',{minimumFractionDigits:n,maximumFractionDigits:n});
 
   // --- risk ozeti ---
   const riskKart = (k,v,alt,renk2) => `<div class="kut"><div class="k">${k}</div>
@@ -974,8 +1085,8 @@ function pineTablo(d){
   const skorlar = ['T','M','H','Y'].map((x,i)=>`${['Trend','Momentum','Hacim','Yön'][i]} <b>${ok(sk[x])}</b>`).join(' · ');
   const hcYon = hc.durum==='Hacim destekli' ? 'alım hacmi' : ((hc.durum==='Satış hacmi'||hc.durum==='Satis hacmi') ? 'satış hacmi' : 'yön teyidi yok');
   const denge = (p.yorum||[]).find(x=>String(x).includes('endeks dengeleme'));
-  const gecmis = (p.gecmis||'').split(' ').map(c=>`<b style="color:${{I:CV('green'),D:CV('accent'),T:'var(--uv-amber)',K:CV('red'),N:CV('dim')}[c]||CV('dim')}">${c}</b>`).join(' ');
-  const bilesen = (p.yorum||[]).join('<br>');
+  const gecmis = (p.gecmis||'').split(' ').map(c=>`<span class="g-badge" style="color:${{I:CV('green'),D:CV('accent'),T:'var(--uv-amber)',K:CV('red'),N:CV('dim')}[c]||CV('dim')}">${c}</span>`).join('');
+  const bilesen = (p.yorum||[]).filter(x=>!(/hacim/i.test(String(x)) && /teyid|dengeleme/i.test(String(x)))).join('<br>');
   const trend = [
     item('Günlük (MA50/200)', tr.gunluk||'—'), item('Haftalık', tr.haftalik||'—'), item('Aylık', tr.aylik||'—'),
     item('Kısa vade (MA20/50)', t.kisa==='Yuk'?'<span style="color:var(--uv-green)">↑</span>':'<span style="color:var(--uv-red)">↓</span>'),
@@ -989,7 +1100,7 @@ function pineTablo(d){
     item('250 hf. ort. uzaklığı', zg.wma250_mesafe!=null?('%'+f1(zg.wma250_mesafe)):'—')
   ].join('');
   const momentum = [
-    item('RSI', (d.rsi&&d.rsi.length>2 ? f1(d.rsi[d.rsi.length-2],0)+' → '+f1(p.rsi,0) : f1(p.rsi,0))),
+    item('RSI', (d.rsi&&d.rsi.length>2 ? f1(d.rsi[d.rsi.length-6],0)+' → '+f1(p.rsi,0) : f1(p.rsi,0))),
     item('MACD', f1(mom.macd,2)), item('Stoch', f1(mom.stoch,0)), item('Skorlar T/M/H/Y', skorlar)
   ].join('');
   const hacim = [
@@ -1008,7 +1119,7 @@ function pineTablo(d){
     item('20g', f1(e.destek20)+' / '+f1(e.direnc20)), item('60g', f1(e.destek60)+' / '+f1(e.direnc60)),
     item('Art arda gün', e.seri_gun!=null?(e.seri_gun>0?'+':'')+e.seri_gun:'—')
   ].join('');
-  const skordan = [item('Pine skor', ok(p.skor)), item('Konsensüs', p.konsensus!=null?'%'+f1(p.konsensus,0):'—'), item('Tepe dönüş', p.donus||'—'), item('Tuzak filtresi', p.tuzak?('×'+f1(p.carpan||0.55,2)):'×1,0')].join('');
+  const skordan = [item('Pine skor', ok(p.skor)), item('Konsensüs', p.konsensus!=null?'%'+f1(p.konsensus,0):'—'), item('Tepe dönüş', String(p.donus||'—').replace(/^(Tepe|Dip)\s*/,'')), item('Tuzak filtresi', p.tuzak?('×'+f1(p.carpan||0.55,2)):'×1,0')].join('');
   const test = ts.islem<5 ? `yetersiz örneklem (${ok(ts.islem)} işlem)` :
     `<b>${f1(p.test_yil||2)} yıl</b> · strateji <b style="color:${(ts.getiri||0)>=0?CV('green'):CV('red')}">${f1(ts.getiri)}%</b> · al-tut ${f1(ts.ah)}% · ${ok(ts.islem)} işlem · en kötü düşüş ${f1(ts.dd)}%`;
   const gecmisRows = `<b>Son 7 gün:</b> ${gecmis}<br><span style="font-weight:400;color:var(--uv-dim);font-size:11px">I = güçlü kurulum · D = dip · T = tepe · K = zayıf · N = nötr</span>`;
@@ -1062,7 +1173,7 @@ document.addEventListener('click', e => {
     if (UZUN_TICKER === t && UZUN_VERI) { grafik(window.SON_VERI); return; }
     const et0 = document.getElementById('tfEtiket'); if (et0) et0.textContent = 'yükleniyor…';
     fetch('veri/uzun/' + encodeURIComponent(t) + '.json').then(r => { if (!r.ok) throw new Error('yok'); return r.json(); }).then(j => {
-      UZUN_VERI = j.bars || []; UZUN_TICKER = t; if (window.SON_VERI) grafik(window.SON_VERI);
+      UZUN_VERI = j.bars || []; UZUN_TICKER = t; const e1 = document.getElementById('tfEtiket'); if (e1) e1.textContent = TF === 1260 ? '5 yıl' : TF === 2016 ? '8 yıl' : '14 yıl'; if (window.SON_VERI) grafik(window.SON_VERI);
     }).catch(() => { if (et0) et0.textContent = 'uzun seri yok'; });
     return;
   }
