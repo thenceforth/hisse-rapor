@@ -729,3 +729,14 @@ html.tema-koyu .panel,html.tema-koyu .barlar,html.tema-koyu .kart,html.tema-koyu
 
 html body .uv-yukari{font-family:var(--uv-font) !important;font-weight:500 !important}
 html body *{max-font-weight:500}
+
+/* EK2-6 site geneli tipografi */
+html body *{font-weight:400 !important}
+html body b,html body strong,html body th,html body .fiyat,html body .degisim,html body .rozet,html body .kut .v,html body .p-deg,html body #ht-yazi{font-weight:500 !important}
+html body *:not(canvas){font-family:var(--uv-font) !important}
+
+/* EK2-10 son kalintilar */
+html body button{border-color:var(--uv-line2) !important}
+html body #grafikTip{background:var(--uv-surface) !important;border-color:var(--uv-line2) !important;color:var(--uv-text2) !important}
+
+html body .uyelik-rozet{border-color:var(--uv-line2) !important}
