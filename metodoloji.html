@@ -86,24 +86,37 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       Düzeltilmiş ve düzeltilmemiş dönemler karşılaştırılırken ROIC, marj, büyüme ve borç oranları etkilenebilir; oranlar iki dönem arasında birebir kıyaslanamayabilir.</div>
   </section>
 
-  <h2>2. Global kalite kapısı</h2>
+  <h2>2. İki katmanlı kapı: izleme süzgeci ve portföy kapısı</h2>
   <section>
-    <p>Global izleme listesine bir hisse girebilmek için aşağıdaki şartların <b>tamamını</b> sağlamalıdır. Hesaplar Yahoo Finance yıllık tabloları üzerinden yapılır.</p>
+    <p><b>Site iki ayrı katman kullanır.</b> İzleme listesi geniş kalır (SURUM 31 süzgeci, bugün 312 hisse); kısa liste, aday listesi ve çeyreklik portföy ise geriye testte sınanan <b>v31 portföy kapısından</b> ve <b>EPV’siz test skorundan</b> geçer. İki katmanın eşikleri farklıdır; ikisi birbirinin yerine kullanılmaz.</p>
+    <h3>2.1 İzleme süzgeci (geniş, siteyi besler) — SURUM 31</h3>
     <table>
       <tr><th>Şart</th><th>Eşik</th></tr>
-      <tr><td>ROIC ortalaması</td><td>≥ %15 (son 4-5 yıl ortalaması; veriye göre)</td></tr>
-      <tr><td>ROIC oynaklığı (std/ort)</td><td>≤ 0,35</td></tr>
-      <tr><td>Net Borç / FAVÖK</td><td>≤ 1,5</td></tr>
+      <tr><td>ROIC medyanı (son 4-5 yıl; NOPAT / ortalama yatırılmış sermaye)</td><td>≥ %12</td></tr>
+      <tr><td>ROIC en kötü yıl</td><td>≥ %8</td></tr>
+      <tr><td>Net Borç / FAVÖK</td><td>≤ 3,0</td></tr>
       <tr><td>FCF pozitif yıl</td><td>son 4-5 yılın en az 4'ünde pozitif (4 yıl veri varsa 4/4)</td></tr>
-      <tr><td>Piotroski F-Skoru</td><td>≥ 6/9</td></tr>
-      <tr><td>CFO / Kâr</td><td>≥ 1,00</td></tr>
-      <tr><td>Seyreltme (yıllık hisse sayısı artışı)</td><td>≤ %0</td></tr>
-      <tr><td>Piyasa değeri</td><td>≥ 1 milyar $</td></tr>
+      <tr><td>Seyreltme (yıllık hisse sayısı artışı)</td><td>≤ %1/yıl</td></tr>
+      <tr><td>Nakit dönüşümü (CFO − SBC) / Net kâr</td><td>≥ 0,9</td></tr>
+      <tr><td>Faiz karşılama</td><td>≥ 8 (yoksa canlı süzgeçte atlanır)</td></tr>
+      <tr><td>Piyasa değeri</td><td>≥ 1 milyar $ (BIST'te 10 milyar TL)</td></tr>
     </table>
-    <p class="not">ROIC en az iki yıl hesaplanabiliyorsa ortalaması ve oynaklığı alınır; hisse sayısı serisinde bölünmeler düzeltilir.
-      FCF = faaliyet nakit akışı + yatırım harcaması (Capital Expenditure negatif geldiği için toplanır).</p>
-    <p><b>Finansal şirketler global kalite listesine alınmaz.</b> Banka, sigorta, aracı kurum, varlık yönetimi, finansal veri/borsa işletmesi ve kredi şirketleri bu değerlendirmenin dışındadır; global listede bunlar için ayrı bir model yoktur.
-      Nedeni: net borç/FAVÖK, FCF ve ROIC bu iş modellerinde anlamlı kıyas sağlamaz. BIST'teki banka ve sigorta/finans modelleri ayrıdır (bkz. BIST kalite kapısı).</p>
+    <p class="not">ROIC en az iki yıl hesaplanabiliyorsa medyan/en kötü yıl alınır; hisse sayısı serisinde bölünmeler düzeltilir. FCF = faaliyet nakit akışı + yatırım harcaması (Capital Expenditure negatif geldiği için toplanır). Global kalite süzgecinde <b>Piotroski seviye kapısı yoktur</b> (skorda kullanılır).</p>
+    <p><b>Finansal şirketler global izleme listesine alınmaz.</b> Banka, sigorta, aracı kurum, varlık yönetimi, finansal veri/borsa işletmesi ve kredi şirketleri bu değerlendirmenin dışındadır; BIST'teki banka ve sigorta/finans modelleri ayrıdır (bkz. BIST kalite kapısı).</p>
+    <h3>2.2 Portföy kapısı (geriye testte sınanan) — v31</h3>
+    <table>
+      <tr><th>Kriter</th><th>Eşik</th></tr>
+      <tr><td>ROIC ortalaması (5 yıl)</td><td>≥ %15</td></tr>
+      <tr><td>ROIC istikrarı (std/ort, kırpılmış seri üzerinden)</td><td>≤ 0,35</td></tr>
+      <tr><td>Net Borç / FAVÖK</td><td>≤ 1,5</td></tr>
+      <tr><td>FCF pozitif yıl</td><td>≥ 4/5</td></tr>
+      <tr><td>Seyreltme</td><td>≤ %0/yıl</td></tr>
+      <tr><td>CFO / NI (5 yıl toplam CFO / toplam NI; SBC düşülmez)</td><td>≥ 0,9</td></tr>
+      <tr><td>Piotroski</td><td>≥ 6</td></tr>
+      <tr><td>Faiz karşılama</td><td>≥ 8; faiz gideri yoksa <b>geçemez</b> (test edilen katı kural)</td></tr>
+    </table>
+    <p class="not"><b>Tanım:</b> ROIC = EBIT × 0,75 / ortalama yatırılmış sermaye; her yıl %200’e kırpılır, istikrar kırpılmış seri üzerinden std/ort’tur (RMV.L gibi tavan hisselerinde NaN değil 0,0). 5 yıldan az veride ROIC/stabilite hesaplanmaz. ABD hisseleri test kodundaki <code>_deger</code> ile EDGAR’dan (filed ≤ bugün, taze faiz), ABD dışı hisseler aynı formüllerle <code>data.db</code>’den hesaplanır. Ampirik faiz varyantı “faiz gideri yok + net nakit → geçer” ayrıca ölçüldü (v31 + A-2); <b>varsayılan uygulama katı kuraldır</b>.</p>
+    <p class="not"><b>Veri:</b> izleme listesi SURUM 31 süzgecinden geçen 312 hisseyle sınırlıdır; portföy kapısı bu evren içinde 83 hisseyi geçer (20.12.2026). Kısa/aday listeleri ile çeyreklik portföy yalnız bu kapıdan geçenlerden seçilir; hisse sayfalarında “Portföy kapısı: geçti / geçmedi — sebep” yazar.</p>
   </section>
 
   <h2>3. BIST kalite kapısı (Türkiye'ye uyarlanmış)</h2>
@@ -136,13 +149,19 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     <div class="formul">Beneish M-skoru: &gt; -1,78 riskli · -2,22 ile -1,78 arası gri · &lt; -2,22 temiz</div>
     <div class="formul">Giriş skoru (0-100) = değerleme %30 + Piotroski %20 + Beneish %15 + RSI zamanlaması %15 + WMA250 yakınlığı %20</div>
     <div class="formul">Dönüş skoru (0-100) = konum %15 + yapı %25 + momentum %25 + hacim %25 + rejim %10</div>
-    <div class="formul">EPV iskontosu = (büyümesiz özkaynak değeri / piyasa değeri) − 1<br>Büyümesiz değer = normalize EBIT × (1 − 0,25) / şirkete özel WACC (ör. RMV.L %9,4); net borç düşülür, nakit eklenir</div>
+    <div class="formul">EPV iskontosu = (büyümesiz özkaynak değeri / piyasa değeri) − 1 <b>(yalnız metrik; seçim skoruna girmez)</b><br>Büyümesiz değer = normalize EBIT × (1 − 0,25) / şirkete özel WACC (ör. RMV.L %9,4); net borç düşülür, nakit eklenir</div>
     <div class="not">Normalize EBIT, geçmiş yılların EBIT/ciro marjı medyanı ile son yıl ciro çarpımıdır. Piotroski ve Beneish yalnızca hesaplanabilen kriterler üzerinden üretilir.</div>
+  </section>
+
+  <h3>4.1 Seçim skoru (portföy ve aday sıralaması; tek skor)</h3>
+  <section>
+    <div class="formul">Seçim skoru (0-100) = ROIC %22,22 + ROIC istikrarı %8,89 + Piotroski %13,33 + F/K yüzdelik %16,67 + FCF verimi %11,11 + Nakit (CFO/NI) %11,11 + Teknik %16,67</div>
+    <p class="not">Bu, geriye testte kullanılan skorun ta kendisidir: nominal ağırlıklar p_roic .20, p_stab .08, p_pio .12, p_fk .15, p_fcf .10, p_nakit .10, p_tek .15’tir; toplam 0,90 olduğu için 100’e yeniden ölçeklenmiştir. <b>EPV skora girmez</b> (sayfada metrik olarak kalır). Nakit bileşeni CFO/NI’dır: son 5 yılın toplam CFO’su / toplam net kârı (SBC düşülmez); eksikse ağırlık diğerlerine oransal dağıtılır. Teknik bileşen 4 şartın kaçının sağlandığıdır (sart/4).</p>
   </section>
 
   <h2>5. Etiketler ve kısa liste</h2>
   <section>
-    <p>Kalite kapısını geçen hisseler teknik katmanda dört şarta bakılarak etiketlenir:</p>
+    <p>İzleme süzgecini geçen hisseler teknik katmanda dört şarta bakılarak etiketlenir:</p>
     <ul>
       <li>fiyat 200 günlük ortalamanın üzerinde,</li>
       <li>dipten %15-60 yukarıda (dip tamamlanmış ama hareket abartılmamış),</li>
@@ -158,8 +177,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     </table>
     <p class="not">Güçlü etiketli bir hisse kendi F/K geçmişine göre pahalıysa Takip'e düşürülür (değerleme katmanı).</p>
     <p class="not"><b>Kod karşılıkları:</b> AL = Güçlü, IZLE = Takip, BEKLE = Nötr, GEC = Zayıf.</p>
-    <p><b>Kısa liste (★):</b> kendi tarihine göre ucuz ve Beneish'i riskli olmayan hisseler skorla sıralanır (AL şartı yok);
-       sektör başına en fazla 3, toplam en fazla 15 hisse listelenir.</p>
+    <p><b>Kısa liste (★):</b> kendi tarihine göre ucuz (F/K yüzdelik ≤50), Beneish'i riskli olmayan ve <b>v31 portföy kapısından geçen</b> hisseler seçim skoruyla sıralanır (AL şartı yok); sektör başına en fazla 3, toplam en fazla 15 hisse listelenir. Aday listesi = izleme ∩ portföy kapısı ∩ ucuz; kısa liste adayların ilk 15’idir. Çeyreklik portföy dengelemesinde tampon (ilk 20 / F/K yüzdelik ≤60) yalnız kapıyı geçen mevcut hisselere uygulanır; kapıyı geçemeyen çıkar.</p>
   </section>
 
   <h2>6. Giriş ve dönüş skorları</h2>
@@ -236,6 +254,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 
   <h2>11. Sürüm geçmişi</h2>
   <section>
+    <div class="surum"><b>2026-12-20</b><span>Portföy kapısı test edilen v31’e hizalandı; skor EPV’siz, nakit bileşeni geri; izleme süzgeci geniş kaldı.</span></div>
     <div class="surum"><b>2026-12-20</b><span>Yöntem 3.1: SEC TTM EPS + bölünme düzeltmesi, Yahoo ±%15 kapısı, ROIC tek birim, (c) çeyreklik portföy ve şeffaf veri notları; kapı tablosu karar bekliyor.</span></div>
     <div class="surum"><b>2026-11-28</b><span>Metinler koddaki eşiklerle hizalandı: finansal şirket istisnası, gösterim kuralları, TMS 29 ve ölçüm sınırları eklendi.</span></div>
     <div class="surum"><b>2026-11-26</b><span>Nötr etiketler (Güçlü/Takip/Nötr/Zayıf), liste ücretli alanları sunucu tarafına taşındı, bilanço takvimi.</span></div>
@@ -249,8 +268,8 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 </div>
 
 <section id="yontem-v3" style="max-width:980px;margin:28px auto;padding:18px 20px;background:#fff;border:1px solid #e3e7ef;border-radius:14px;color:var(--uv-text2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65">
-<h2 style="margin:0 0 8px;font-size:20px;color:var(--uv-surface2)">Yöntem sürümü 3.1 — 20 Aralık 2026</h2>
-<p style="margin:0 0 12px;font-size:14px">Kapı tablosu, canlı kalite kapısı ile geriye test kapısının farklı olması nedeniyle kullanıcı kararını bekliyor; diğer metinler üretim koduna göre güncellendi.</p>
+<h2 style="margin:0 0 8px;font-size:20px;color:var(--uv-surface2)">Yöntem sürümü 3.2 — 20 Aralık 2026</h2>
+<p style="margin:0 0 12px;font-size:14px">Portföy seçimi kullanıcı kararıyla geriye testte sınanan v31 kapısına ve EPV’siz test skoruna hizalandı; izleme süzgeci geniş (SURUM 31) kalır. Skor ağırlıkları 100’e yeniden ölçeklendi; nakit bileşeni (CFO/NI) geri geldi.</p>
 <table style="width:100%;border-collapse:collapse;font-size:13.5px">
 <tr><td style="padding:6px 0;border-bottom:1px solid #eef1f5">ROIC</td><td style="padding:6px 0;border-bottom:1px solid #eef1f5;text-align:right">≥ %15 global · ≥ %8 BIST</td></tr>
 <tr><td style="padding:6px 0;border-bottom:1px solid #eef1f5">Net borç / FAVÖK</td><td style="padding:6px 0;border-bottom:1px solid #eef1f5;text-align:right">≤ 1,5 global · ≤ 3,0 BIST</td></tr>
@@ -264,7 +283,23 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <p style="margin:8px 0 0;font-size:13.5px"><b>Eksik bileşen:</b> Bir bileşen eksikse skor yalnızca mevcut ağırlıklarla hesaplanır; kapsam oranı ayrıca raporlanır. Sektörde 5’ten az hisse varsa yüzdelik tüm evrende hesaplanır.</p>
 </section>
 
-<section id="geriye-donuk-test" style="max-width:1000px;margin:24px auto;padding:18px;border:1px solid var(--uv-line);border-radius:14px;background:var(--uv-surface);color:var(--uv-text)"><h2>Geriye dönük test (2014–2026)</h2><p>ABD hisseleri, çeyreklik dengeleme, maliyet sonrası (devir başına %0,20), vergi hariç. Aşağıdaki tablo 2014-03-31 → 2026-09-30 dönemini kapsar.</p><table style="width:100%;border-collapse:collapse"><tr><th>Seri</th><th>Yıllık bileşik getiri</th><th>Sharpe</th><th>En büyük düşüş</th></tr><tr><td>v3.1-(c)</td><td>12,67%</td><td>0,669</td><td>−17,07%</td></tr><tr><td>v3</td><td>12,10%</td><td>0,567</td><td>−17,15%</td></tr><tr><td>S&P 500 (SPY)</td><td>13,78%</td><td>0,800</td><td>−23,93%</td></tr></table><p>Geliştirme döneminde S&P 500 getiride öndedir; (c) geliştirme döneminde daha iyi risk-getiri dengesi sunar. Sınav döneminde ise maksimum düşüş SPY −4,37%, (c) −5,84% olduğu için (c) daha savunmacı değildir ve getiride geride kalmıştır. Test yalnızca ABD içindir; fiyat verisi eksik olan şirketler (hayatta kalma yanlılığı) tam kapsanmamıştır, vergi hariçtir. Avrupa ve BIST'te test edilmemiştir.</p><p class="mini">Sınav dönemi (2023–2026) sonuçları: CAGR v3.1-(c) %14,91, SPY %21,73; Sharpe v3.1-(c) 0,844, v3 0,632, SPY 1,711; düşüş sırası c −5,84%, v3 −11,12%, SPY −4,37%. Karar kuralı: sınav Sharpe, düşüş ve geliştirme karşılaştırması birlikte sağlandığı için v3.1-(c) önerildi.</p></section>
+<section id="geriye-donuk-test" style="max-width:1000px;margin:24px auto;padding:18px;border:1px solid var(--uv-line);border-radius:14px;background:var(--uv-surface);color:var(--uv-text)"><h2>Geriye dönük test (2014–2026)</h2>
+    <p>ABD hisseleri, çeyreklik dengeleme, maliyet sonrası (devir başına %0,20), vergi hariç. Tablo 2014-03-31 → 2026-09-30 dönemini kapsar. Yeni strateji: <b>v31 portföy kapısı</b> + EPV’siz test skoru (p_tek=sart/4, p_nakit=CFO/NI), (c) kuralı. Taze <code>faiz.parquet</code> (tüm 10-K etiketleri, mali yıl başına en güncel filed, EBIT yılıyla hizalı) ve SBC kullanıldı.</p>
+    <h3>Canlıya hizalı (literal <code>_deger</code> faiz okuması; yeni skor)</h3>
+    <table style="width:100%;border-collapse:collapse"><tr><th>Seri</th><th>Dönem</th><th>CAGR</th><th>SPY CAGR</th><th>Fark</th><th>Maks. düşüş</th><th>Çeyrek isabeti</th><th>t</th><th>Ort. hisse</th><th>Devir/çeyrek</th></tr>
+    <tr><td>v31 + yeni skor — tamponsuz</td><td>Tam (50ç)</td><td>13,18%</td><td>13,78%</td><td>−0,60 pp</td><td>−17,17%</td><td>26/50 (52,0%)</td><td>−0,254</td><td>12,80</td><td>28,01%</td></tr>
+    <tr><td>v31 + yeni skor — tamponsuz</td><td>Sınav (15ç)</td><td>14,73%</td><td>21,73%</td><td>−7,00 pp</td><td>−5,82%</td><td>6/15 (40,0%)</td><td>−1,443</td><td>13,80</td><td>26,30%</td></tr>
+    <tr><td>v31 + yeni skor — tamponlu</td><td>Tam (50ç)</td><td>14,35%</td><td>13,78%</td><td>+0,57 pp</td><td>−17,69%</td><td>26/50 (52,0%)</td><td>+0,253</td><td>12,80</td><td>22,90%</td></tr>
+    <tr><td>v31 + yeni skor — tamponlu</td><td>Sınav (15ç)</td><td>18,66%</td><td>21,73%</td><td>−3,07 pp</td><td>−7,13%</td><td>6/15 (40,0%)</td><td>−0,588</td><td>13,80</td><td>18,32%</td></tr>
+    </table>
+    <p class="mini">Canlıya hizalı bu tablo, <code>kapi_v31()</code>’in bugünkü <code>_deger</code> okumasının tarihsel karşılığıdır. GOREV10_A raporundaki “v31 taze faiz” satırları (12,67% / 14,04%; tamponlu 12,46% / 15,11%) PIT5 tanımıyla birebir teyit edildi: tüm etiketler + dönem-hizalı 5 EBIT yılı; burada <code>faiz.parquet</code> mali yıl başına yalnız en güncel <code>filed</code> satırını tuttuğu için tarihsel as-of okumada 13,18% / 14,73% çıkar (fark skordan değil, faiz eşlemesindendir).</p>
+    <table style="width:100%;border-collapse:collapse"><tr><th>PIT5 teyidi (GOREV10_A ile elmayla elma)</th><th>Dönem</th><th>CAGR</th><th>Maks. düşüş</th><th>Çeyrek isabeti</th><th>t</th><th>Devir/çeyrek</th></tr>
+    <tr><td>v31 + yeni skor — tamponsuz</td><td>Tam / Sınav</td><td>12,67% / 14,04%</td><td>−16,05% / −9,43%</td><td>25/50 / 6/15</td><td>−0,425 / −1,301</td><td>28,91% / 30,27%</td></tr>
+    <tr><td>v31 + yeni skor — tamponlu</td><td>Tam / Sınav</td><td>12,46% / 15,11%</td><td>−16,73% / −8,50%</td><td>26/50 / 7/15</td><td>−0,566 / −1,220</td><td>24,00% / 21,02%</td></tr>
+    </table>
+    <p class="mini"><b>Faiz verisi notu:</b> Eski <code>faiz.parquet</code> ilk bulduğu etikette durduğu için bayattı (31.12.2022’de 1.089 hissenin yalnız 24’ü ≤18 ay tazeydi); GOREV_11-E ile tüm 10-K etiketlerinden türetilen, EBIT yılıyla hizalı yeni faiz verisi kullanılıyor. A-2 varyantı (“faiz gideri yok + net nakit → geçer”) ayrıca ölçüldü: literal tabanda tamponsuz 13,59% / 17,08%, tamponlu 14,79% / 21,24%; varsayılan uygulama katı kuraldır (faiz yoksa geçemez). Test yalnızca ABD içindir; Avrupa ve BIST’te test edilmemiştir, vergi hariçtir.</p>
+    <p class="mini">Sınav dönemi (2023–2026) referansı: SPY CAGR %21,73, maks. düşüş −4,37%. Canlıya hizalı yeni tabloda (c) tam dönemde SPY’nin 0,60 puan altında, sınavda 7,00 puan altında; tamponlu tam dönem 14,35%, sınav 18,66%.</p>
+  </section>
   <script src="uyelik.js" defer></script>
   <script src="menu.js?v=13" defer></script>
 <button class="uv-yukari" type="button" aria-label="Sayfa başına dön"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>

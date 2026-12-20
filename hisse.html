@@ -560,6 +560,7 @@ function ciz(d){
             ? '<span class="rozet" style="background:rgba(138,180,248,.12);color:var(--uv-accent);border-color:rgba(138,180,248,.3)">büyüme evreni</span>'
             : '<span class="rozet" style="background:rgba(100,116,139,.16);color:var(--uv-muted)">sinyal yok</span>')}
       ${m.skor!=null ? `<span class="uyelik-bulanik rozet" style="background:rgba(138,180,248,.12);color:var(--uv-accent)">Seçim skoru ${Math.round(m.skor)}/100</span>` : ''}
+      ${d.portfoy_kapisi===true ? '<span class="rozet" style="background:rgba(52,211,153,.12);color:#34d399;border-color:rgba(52,211,153,.35)">Portföy kapısı: geçti</span>' : (d.portfoy_kapisi===false ? `<span class="rozet" title="${esc(d.portfoy_kapisi_sebep||'')}" style="background:rgba(248,113,113,.12);color:#f87171;border-color:rgba(248,113,113,.35)">Portföy kapısı: geçmedi — ${esc(d.portfoy_kapisi_sebep||'v31')}</span>` : '')}
       <div class="ad">${d.ad} · ${d.sektor} · ${d.ulke}</div>
       <div class="ad" id="canliNot" style="font-size:11.5px;color:var(--uv-dim);margin-top:3px"></div>
       <div class="ad" style="font-size:11.5px;color:var(--uv-dim);margin-top:3px">Son güncelleme: ${(()=>{const g=(d.guncelleme||"").replace("T"," ").slice(0,16);const [t,s]=g.split(" ");if(!t)return "—";const [y,m,dd]=t.split("-");return `${dd}.${m}.${y} ${s||""}`;})()}</div>

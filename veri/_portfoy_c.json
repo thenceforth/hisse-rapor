@@ -180,8 +180,8 @@
   }
  ],
  "kurallar": {
-  "aday": "kalite kapısı → ucuz → skor → ilk 15, sektör≤3, eşit pay",
-  "tampon": "ilk 20 ve F/K yüzdelik≤60",
+  "aday": "izleme süzgeci → v31 portföy kapısı → ucuz → EPV’siz test skoru → ilk 15, sektör≤3, eşit pay",
+  "tampon": "yalnız v31 kapısını geçen mevcutlar: ilk 20 ve F/K yüzdelik≤60",
   "rebalance": "Ocak/Nisan/Temmuz/Ekim ilk işlem günü"
  },
  "not": "USD bazında getiri; giriş fiyatı giriş günü aynı serideki resmi kapanış; FX her gün tarihli günlük kur (GBPUSD=X / EURUSD=X / NOKUSD=X; GBp pence/100); giriş kuru giris_kur; işlem maliyeti/vergi yok."
