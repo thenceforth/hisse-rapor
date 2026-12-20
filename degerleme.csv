@@ -8,7 +8,7 @@ ACN,16.3,7.0,True,168,sec_ttm,16.3,ttm,False,,edgar,13.9
 ACP.WA,15.4,77.0,False,48,ttm,15.4,ttm,False,,yahoo,3.9
 ADBE,11.4,1.0,True,168,sec_ttm,11.4,ttm,False,,edgar,13.9
 ADDT-B.ST,39.8,29.0,True,45,ttm,39.8,ttm,False,,yahoo,3.7
-ADMA,16.2,29.0,True,35,sec_ttm,16.2,ttm,False,,edgar,2.8
+ADMA,16.2,29.0,True,35,sec_ttm,16.2,ttm,False,,yahoo,2.8
 ADP,27.0,40.0,True,168,sec_ttm,27.0,ttm,False,,edgar,13.9
 ADSK,24.6,0.0,True,119,sec_ttm,24.6,ttm,False,,edgar,13.9
 ADYEN.AS,24.3,2.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
