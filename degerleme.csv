@@ -51,7 +51,6 @@ BCRX,,,,0,ttm_zarar,,ttm,True,son 12 ay zarar,,
 BEAN.SW,55.4,64.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
 BELA.AT,11.3,36.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
 BESI.AS,39.7,19.0,True,48,ttm,39.7,ttm,False,,yahoo,3.9
-BIPC,,,,0,fiyat gecmisi kisa,,yok,False,,,
 BJ,18.6,33.0,True,103,sec_ttm,18.6,ttm,False,,edgar,8.5
 BKE,9.1,26.0,True,168,sec_ttm,9.1,ttm,False,,edgar,13.9
 BKNG,15.2,2.0,True,49,ttm,15.2,ttm,False,,yahoo,4.0
@@ -157,7 +156,7 @@ GAW.L,23.2,5.0,True,40,turetilmis,,yillik,False,,yahoo,3.2
 GD,21.3,73.0,False,167,ttm,21.3,ttm,False,,edgar,13.8
 GEBN.SW,31.6,73.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
 GGG,22.2,8.0,True,133,sec_ttm,22.2,ttm,False,,edgar,11.0
-GIB,13.3,28.0,True,40,ttm,13.3,ttm,False,,yahoo,3.3
+GIB,13.5,28.0,True,40,ttm,13.5,ttm,False,,yahoo,3.3
 GIC,18.2,73.0,False,115,sec_ttm,18.2,ttm,False,,edgar,9.5
 GLBE,41.2,17.0,True,18,ttm,41.2,ttm,False,,yahoo,1.4
 GMAB.CO,43.8,96.0,False,48,ttm,43.8,ttm,False,,yahoo,3.9

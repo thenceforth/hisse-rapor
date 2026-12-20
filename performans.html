@@ -297,7 +297,7 @@ fetch('veri/_olcum.json').then(r => r.json()).then(oc => {
 
 fetch('veri/_sinyaller.json').then(r => r.json()).then(list => {
   VERI = list || [];
-  $('alt').textContent = `${VERI.length} sinyal · ${VERI.length ? VERI[VERI.length-1].tarih : ''} – ${VERI.length ? VERI[0].tarih : ''} · anlık getiri`;
+  $('alt').textContent = `${VERI.length} sinyal · ${VERI.length ? [...VERI].map(v=>v.tarih).sort()[0] : ''} – ${VERI.length ? [...VERI].map(v=>v.tarih).sort().slice(-1)[0] : ''} · anlık getiri`;
   ciz();
   document.querySelectorAll('.satirTikla').forEach(tr => tr.onclick = () => {
     location.href = 'hisse.html?t=' + encodeURIComponent(tr.dataset.t);

@@ -465,7 +465,7 @@ function aiYorumCiz(d){
   if (e.vol20!=null || p.vol!=null) rk += '20 günlük oynaklık '+(e.vol20!=null?('%'+f(e.vol20)+' (yıllıklandırılmış)'):'—')+(p.vol!=null?(' · 60 günlük %'+f(p.vol)):'')+'; kısa vadeli dalgalanma '+(e.vol20!=null&&e.vol20>40?'yüksek':e.vol20!=null&&e.vol20<22?'düşük':'normal')+'. ';
   if (r.dd1y!=null || r.dd2y!=null) rk+='Maks. düşüş: 1 yıl '+(r.dd1y!=null?('%'+f(r.dd1y)):'—')+(r.dd2y!=null?(' (2 yıl %'+f(r.dd2y)+')'):'')+'; '+(r.dd1y!=null&&Math.abs(r.dd1y)<=25?'tasfiye baskısı sınırlı. ':r.dd1y!=null?'geri çekilme derin olabilir, pozisyon boyutu önemli. ':'')+' ';
   if (p.atr!=null) rk += 'Günlük ATR %'+f(p.atr)+'; stop mesafesi bu hareketlilikle uyumlu tutulmalı. ';
-  if (p.stop&&p.stop.seviye!=null) rk += 'Zarar-kes '+f(p.stop.seviye,2)+' seviyesinde'+(p.stop.rr!=null?('; risk/ödül '+f(p.stop.rr,1)+' — '+(p.stop.rr>=2?'kabul edilebilir bir oran':'zayıf bir ödül/risk dengesi')):'')+'. ';
+  if (!p.stop || p.stop.seviye==null) rk += 'Stop ve risk/ödül için geçmiş yetersiz. '; else if (p.stop&&p.stop.seviye!=null) rk += 'Zarar-kes '+f(p.stop.seviye,2)+' seviyesinde'+(p.stop.rr!=null?('; risk/ödül '+f(p.stop.rr,1)+' — '+(p.stop.rr>=2?'kabul edilebilir bir oran':'zayıf bir ödül/risk dengesi')):'')+'. ';
   if (e.destek20!=null&&e.direnc20!=null) rk += 'Kısa vadede '+f(e.destek20,1)+' desteği ile '+f(e.direnc20,1)+' direnci arasında sıkışma; '+ (p52!=null&&p52>=65?'direnç bölgesi yakın, kırılım için hacim gerekli':'destek kırılırsa satış baskısı artabilir')+'. ';
   if (p52!=null&&dz.dipten!=null) rk += '52h aralığında %'+f(p52,0)+' konumda; dipten +'+f(dz.dipten)+'%, zirveden '+f(dz.zirveden)+'%. ';
   if (e.beta!=null) rk += 'Beta '+f(e.beta,2)+' ( '+(e.endeks_adi||'endeks')+' ); piyasa hareketine duyarlılığı '+(e.beta>1.3?'yüksek':e.beta<0.8?'düşük':'normal')+'. ';
@@ -539,6 +539,8 @@ function ciz(d){
   $('icerik').className = '';
   const m = d.metrik || {};
   const dnot = (m.deger_not && String(m.deger_not).toLowerCase() !== 'nan') ? String(m.deger_not) : '';
+  const fkSimdi = m.bist_deger === true ? m.fk_simdi : m.pe_simdi;
+  const fkYokNedeni = m.bist_deger === true ? (m.banka ? 'bankada PD/DD esas alınır' : 'BIST kaynağında yok') : (m.deger_not === 'son 12 ay zarar' ? 'son 12 ay zarar' : (m.pe_simdi == null ? (dnot || 'geçmiş yetersiz') : ''));
   const et = m.etiket || ((d.__kilitli && !d.analiz_ozet) ? '🔒 üyelere özel' : '—');
   const renk = d.degisim >= 0 ? 'var(--grn)' : 'var(--red)';
   $('ust').innerHTML = `
@@ -622,7 +624,7 @@ function ciz(d){
       <tr><td>${bl('FCF pozitif yıl')}</td><td>${m.fcf_yil!=null?Math.round(m.fcf_yil)+'/'+(m.fcf_yil_toplam||5)+' yıl pozitif':'—'}</td></tr>
       <tr><td>${bl('Seyreltme (yıllık)')}</td><td>${m.seyreltme!=null?fmt(m.seyreltme*100,2)+'%':'—'}</td></tr>
       <tr><td>${bl('Piyasa değeri')}</td><td>${m.piyasa_degeri!=null?(m.piyasa_degeri>=1e12?fmt(m.piyasa_degeri/1e12,2)+' trilyon $':fmt(m.piyasa_degeri/1e9,0)+' mlr $'):'—'}</td></tr>
-      <tr><td>${bl('F/K (güncel)')} ${m.eps_tur==='ttm'?'(son 12 ay)':('('+(d.temel_tarih&&d.temel_tarih.mali_yil?d.temel_tarih.mali_yil+' yılı kârı':'yıllık kâr')+')')}</td><td>${m.deger_not==='son 12 ay zarar' ? '<span style="color:#f49090">zarar</span>' : (m.deger_not&&String(m.deger_not).includes('Kâr çok düşük') ? 'anlamlı değil (kâr çok düşük)' : (m.pe_simdi!=null?fmt(m.pe_simdi,1):'—'))}</td></tr>
+      <tr><td>${bl('F/K (güncel)')} ${m.bist_deger==true?'(BIST)':(m.eps_tur==='ttm'?'(son 12 ay)':('('+(d.temel_tarih&&d.temel_tarih.mali_yil?d.temel_tarih.mali_yil+' yılı kârı':'yıllık kâr')+')'))}</td><td>${fkSimdi!=null ? fmt(fkSimdi,1)+'x' : (fkYokNedeni ? '<span style="color:var(--uv-muted)">'+esc(fkYokNedeni)+'</span>' : '—')}</td></tr>
       <tr><td>${bl('PD/DD')}</td><td>${(d.bilgi&&d.bilgi.pddd!=null)?(d.bilgi.pddd<0?'negatif':fmt(d.bilgi.pddd,2)):'—'}</td></tr>
       <tr><td>${bl('ROE')}</td><td>${(d.bilgi&&d.bilgi.roe!=null)?fmt(d.bilgi.roe,1)+'%':'—'}</td></tr>
       <tr><td>${bl('Piotroski (0-9)')}</td><td>${m.piotroski!=null?Math.round(m.piotroski):'—'}${(m.piotroski!=null && m.piotroski_n && m.piotroski_n < 9)?' ('+m.piotroski_n+' kriterle ölçeklendi)':''}</td></tr>
@@ -700,7 +702,7 @@ function ciz(d){
     };
     const yuz = (v, e) => v === null ? null : (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + '%';
     ekle2('BIST skoru', b.skor === null ? null : b.skor.toFixed(0), ' / 100');
-    ekle2('ROIC', yuz(b.roic), '', b.roic >= 8 ? CV('green') : CV('red'));
+    ekle2('ROIC', yuz(b.roic*100), '', b.roic >= 0.08 ? CV('green') : CV('red'));
     ekle2('ROE', yuz(b.roe), '', b.roe >= 12 ? CV('green') : CV('red'));
     ekle2('F/K', b.fk === null ? null : b.fk.toFixed(1), 'x');
     ekle2('PD/DD', b.pddd === null ? null : b.pddd.toFixed(2), 'x');
@@ -748,7 +750,7 @@ function ciz(d){
         (typeof deger === 'number' ? deger.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : String(deger)) +
         (birim || '') + '</div></div>');
     };
-    ekle('ROIC', o.roic, '%', 'poz');
+    ekle('ROIC', o.roic*100, '%', 'poz');
     ekle('Piotroski', o.piotroski, ' / 9');
     ekle('Net Borç/FAVÖK', o.nd_favok, '', 'neg');
     ekle('FCF verim', o.fcf_verim, '%', 'poz');
@@ -810,7 +812,7 @@ function haberCiz(d){
   fetch('veri/haberler.json', {cache: 'no-store'}).then(r => r.json()).then(j => {
     const v = (j.veri || {})[d.ticker];
     if (!v || !v.liste || !v.liste.length){
-      el.innerHTML = '<h2>Haberler</h2><div class="aciklama">Bu hisse için son haber bulunamadı.</div>';
+      el.innerHTML = '<h2>Haberler</h2><div class="aciklama">Son 30 günde haber bulunamadı.</div>';
       return;
     }
     const ton = v.ton || null;
@@ -1022,7 +1024,7 @@ function derinCiz(d){
       ${riskKart('Oynaklık (yıllık)', r.vol!=null?'%'+okr(r.vol):'—', '20g %'+okr(e.vol20,1)+' · 60g %'+okr(p.vol,1))}
       ${riskKart(bl('Günlük ATR'), p.atr!=null?'%'+okr(p.atr,1):'—', 'ortalama gün içi hareket')}
       ${riskKart('Maks. düşüş', r.dd1y!=null?'%'+okr(r.dd1y,1):'—', '2 yıl %'+okr(r.dd2y,1), CV('red'))}
-      ${riskKart('Zarar-kes', stR.seviye!=null?okr(stR.seviye,2):'—', '%'+okr(stR.pct,1)+' · risk/ödül '+okr(stR.rr,1))}
+      ${riskKart('Zarar-kes', stR.seviye!=null?okr(stR.seviye,2):'—', stR.seviye!=null?('%'+okr(stR.pct,1)+' · risk/ödül '+okr(stR.rr,1)):'geçmiş yetersiz')}
     </div></div>`;
 
   // --- ceyreklik temel veriler ---

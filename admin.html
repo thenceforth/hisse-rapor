@@ -262,7 +262,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
           <h2>Veri tazeliği</h2>
           <div id="fresh"></div>
           <h2 style="margin-top:18px">Hızlı erişim</h2>
-          <div class="hizli"><a href="rapor.html" target="_blank" rel="noopener">Ana rapor<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="bist.html" target="_blank" rel="noopener">BIST<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="etf.html" target="_blank" rel="noopener">ETF<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="temettu.html" target="_blank" rel="noopener">Temettü<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="podcast.html" target="_blank" rel="noopener">Podcast<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div class="hizli"><a href="index.html" target="_blank" rel="noopener">Ana rapor<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="bist.html" target="_blank" rel="noopener">BIST<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="etf.html" target="_blank" rel="noopener">ETF<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="temettu.html" target="_blank" rel="noopener">Temettü<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="podcast.html" target="_blank" rel="noopener">Podcast<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
       </div>
     </section>
@@ -608,12 +608,12 @@ html body b,html body strong,html body th{font-weight:500 !important}
     var v="?v="+Date.now();
     var urls={
       canli:"canli.json"+v, izleme:"izleme_listesi.csv"+v, teknik:"teknik.csv"+v, degerleme:"degerleme.csv"+v,
-      analiz:"analiz.csv"+v, kisa:"kisa_liste.csv"+v, gorev:"gorev_durum.json"+v, dilim:"dilim_durum.json"+v,
+      analiz:"analiz.csv"+v, kisa:"kisa_liste.csv"+v, gorev:"gorev_durum.json"+v, liste:"veri/_liste.json"+v, saglik:"veri/_saglik.json"+v,
       sitemap:"sitemap.xml"+v, podcast:"podcast.xml"+v
     };
     var jobs=Object.keys(urls).map(async function(k){
       if(k==="sitemap"||k==="podcast") S.data[k]=await getText(urls[k]);
-      else if(k==="canli"||k==="gorev"||k==="dilim") S.data[k]=await getJSON(urls[k]);
+      else if(k==="canli"||k==="gorev"||k==="saglik"||k==="liste") S.data[k]=await getJSON(urls[k]);
       else S.data[k]=parseCSV(await getText(urls[k]));
     });
     var apiJobs=[
@@ -647,10 +647,13 @@ html body b,html body strong,html body th{font-weight:500 !important}
   }
 
   function computeCoverage(){
-    var u=(S.data.izleme||[]).length, t=(S.data.teknik||[]).length, a=(S.data.analiz||[]).length;
-    var d=(S.data.degerleme||[]).filter(function(r){return r.pe_yuzdelik!==""&&r.pe_yuzdelik!=null&&!isNaN(Number(r.pe_yuzdelik));}).length;
+    var liste=(S.data.liste||[]).filter(function(x){return x&&x.t;});
+    var detay=liste.filter(function(x){return !String(x.t).endsWith(".IS");});
+    var u=detay.length||(S.data.izleme||[]).length, t=(S.data.teknik||[]).length, a=(S.data.analiz||[]).length;
+    var ds={}; detay.forEach(function(x){ds[x.t]=1;});
+    var d=(S.data.degerleme||[]).filter(function(r){return (detay.length?ds[r.ticker]:true)&&r.pe_yuzdelik!==""&&r.pe_yuzdelik!=null&&!isNaN(Number(r.pe_yuzdelik));}).length;
     var al=(S.data.teknik||[]).filter(function(r){return r.etiket==="AL";}).length;
-    S.coverage={universe:u,teknik:t,analiz:a,degerleme:d,al:al,kisa:S.kisa.length};
+    S.coverage={universe:u,teknik:t,analiz:a,degerleme:d,al:al,kisa:S.kisa.length,bist:Math.max(0,liste.length-detay.length)};
   }
 
   /* ---------- render ---------- */
@@ -660,7 +663,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
     var c=S.coverage;
     var valPct=c.universe?c.degerleme/c.universe*100:0;
     var cards=[
-      {l:"Evren",v:c.universe,f:"izleme_listesi.csv",cls:""},
+      {l:"Evren",v:c.universe,f:"detay evreni (BIST hariç)",cls:""},
       {l:"AL sinyali",v:c.al,f:"teknik.csv · "+c.teknik+" satır",cls:c.al?"good":""},
       {l:"Kısa liste",v:c.kisa,f:"skor + ucuz + Beneish",cls:c.kisa?"good":"bad"},
       {l:"Değerleme kapsamı",v:pct(valPct),f:c.degerleme+"/"+c.universe+" hissede F/K",cls:valPct<50?"bad":valPct<80?"warn":"good"},
@@ -674,11 +677,16 @@ html body b,html body strong,html body th{font-weight:500 !important}
     var c=S.coverage, out=[];
     var valPct=c.universe?c.degerleme/c.universe*100:0;
     if(valPct<50) out.push(["crit","Değerleme katmanı boş","Yalnızca "+c.degerleme+"/"+c.universe+" hissede F/K geçmişi var. `ucuz` alanı boş kaldığı için kısa liste üretilemiyor."]);
+    if(valPct>100) out.push(["crit","Kapsam oranı %100'ü aşıyor","Değerleme sayacı evreni aşıyor: "+c.degerleme+"/"+c.universe+". Pay ve payda aynı evrenden olmalı."]);
     if(c.kisa===0) out.push(["crit","Kısa liste 0","AL + ucuz + Beneish filtresi sonucu hiç hisse kalmıyor. Önce değerleme/`ucuz` akışını düzeltin."]);
     if(c.teknik<c.universe) out.push(["warn","Teknik evren eksik",(c.universe-c.teknik)+" hisse teknik.csv’de yok; merge sırasında düşüyor."]);
     if(c.analiz<c.universe) out.push(["warn","Analiz kapsamı eksik",c.analiz+"/"+c.universe+" hisse."]);
     var age=ageMin(S.canli&&S.canli.guncelleme);
     if(age!=null&&age>60) out.push(["warn","Canlı fiyat eski","Son güncelleme "+age+" dk önce."]);
+    var sg=S.data.saglik||{};
+    if(!sg.durum) out.push(["warn","Sağlık dosyası yok","veri/_saglik.json okunamadı; sağlık denetimi yapılamıyor."]);
+    else if(sg.durum!=="iyi") out.push(["crit","Sağlık: "+sg.durum,(sg.sorunlar||[]).slice(0,3).join(" · ")||"Sağlık denetimi sorun bildiriyor."]);
+    if(sg.kirik_baglanti>0) out.push(["crit","Kırık bağlantı: "+sg.kirik_baglanti,"Kök HTML yerel hedeflerinde 404 var."]);
     if(!out.length) out.push(["ok","Kritik uyarı yok","Veri kapsamı ve tazelik normal görünüyor."]);
     $("alerts").innerHTML=out.map(function(a){return '<div class="alert '+a[0]+'"><span class="ico">'+(a[0]==="crit"?"⛔":a[0]==="warn"?"⚠️":"✅")+'</span><div><b>'+esc(a[1])+'</b>'+esc(a[2])+'</div></div>';}).join("");
     $("alertTime").textContent=date(new Date());
@@ -691,7 +699,11 @@ html body b,html body strong,html body th{font-weight:500 !important}
       '<div class="kv"><b>Son güncelleme</b><span>'+date(S.canli&&S.canli.guncelleme)+'</span></div>'+
       '<div class="kv"><b>Fiyat sayısı</b><span>'+num(S.canli&&S.canli.adet,0)+'</span></div>'+
       '<div class="kv"><b>Kaynak</b><span>'+esc(S.canli&&S.canli.kaynak||"—")+'</span></div>'+
-      '<div class="kv"><b>Tarama durumu</b><span>'+esc((S.data.gorev&&S.data.gorev.durum)||"—")+'</span></div>';
+      '<div class="kv"><b>Tarama durumu</b><span>'+esc((S.data.gorev&&S.data.gorev.durum)||"—")+'</span></div>'+
+      '<div class="kv"><b>Sağlık</b><span>'+esc((S.data.saglik&&S.data.saglik.durum)||"—")+'</span></div>'+
+      '<div class="kv"><b>Z denetimi</b><span>'+esc((S.data.saglik&&S.data.saglik.z_ozet)||"—")+'</span></div>'+
+      '<div class="kv"><b>SEO</b><span>'+esc((S.data.saglik&&S.data.saglik.seo_ozet)||"—")+'</span></div>'+
+      '<div class="kv"><b>En eski veri</b><span>'+esc((S.data.saglik&&S.data.saglik.en_eski_veri_gun!=null)?S.data.saglik.en_eski_veri_gun+" gün":"—")+'</span></div>';
   }
 
   function pipeline(){
@@ -702,7 +714,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
       {n:3,t:"Analiz",s:"Piotroski, Beneish, EPV, rDCF",v:c.analiz+"/"+c.universe,cls:c.analiz>=c.universe?"good":"warn"},
       {n:4,t:"Teknik",s:"MA200/MA50, dipten %, RSI, etiket",v:c.teknik+"/"+c.universe,cls:c.teknik>=c.universe?"good":"warn"},
       {n:5,t:"Skor",s:"Sektör içi yüzdelik + filtreler",v:c.kisa+" seçim",cls:c.kisa?"good":"bad"},
-      {n:6,t:"Rapor",s:"rapor.html + yayın",v:"GitHub Pages",cls:"good"}
+      {n:6,t:"Rapor",s:"index.html + yayın",v:"GitHub Pages",cls:"good"}
     ];
   }
   function pipeHTML(list,mini){
@@ -800,7 +812,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
     ].map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
     $("sitemapN").textContent=sm; $("podcastN").textContent=pc;
     $("indexNow").textContent="uzunvade2026indexnow.txt";
-    var pages=[["Ana rapor","rapor.html"],["BIST","bist.html"],["ETF","etf.html"],["Temettü","temettu.html"],["Hafta","hafta.html"],["Takvim","takvim.html"],["Metodoloji","metodoloji.html"],["Podcast","podcast.html"]];
+    var pages=[["Ana rapor","index.html"],["BIST","bist.html"],["ETF","etf.html"],["Temettü","temettu.html"],["Hafta","hafta.html"],["Takvim","takvim.html"],["Metodoloji","metodoloji.html"],["Podcast","podcast.html"]];
     $("pages").innerHTML=pages.map(function(p){return '<tr><td>'+p[0]+'</td><td><span class="badge b-AL">yayında</span></td><td><a href="'+p[1]+'" target="_blank" rel="noopener">aç ↗</a></td></tr>';}).join("");
   }
 
