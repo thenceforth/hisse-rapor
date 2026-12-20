@@ -959,6 +959,7 @@ function girisCiz(d){
   const el = document.getElementById('girisPanel');
   if (!el) return;
   const z = d.zengin || {};
+  const m = d.metrik || {};
   if (z.giris_skor === undefined || z.giris_skor === null){
     if (d.analiz_ozet) {
       el.innerHTML = '<h2>Giriş uygunluğu <span class="not">büyüme evreni</span></h2>' +
