@@ -363,7 +363,7 @@ function ucretliKilitUygula(d){
 
 function ucretliBirlestir(d){
   function cfg(){
-    return window.HT_AYAR || (window.HT_DB ? {SUPABASE_URL: window.HT_DB.URL, SUPABASE_KEY: window.HT_DB.KEY} : {});
+    return window.HT_UYELIK_AYAR || (window.HT_AYAR && window.HT_AYAR.SUPABASE_URL ? window.HT_AYAR : null) || (window.HT_DB ? {SUPABASE_URL: window.HT_DB.URL, SUPABASE_KEY: window.HT_DB.KEY} : {});
   }
   function bitir(){
     var A = cfg();
@@ -384,9 +384,10 @@ function ucretliBirlestir(d){
   // oturum suresi gecmisse HT.oturum() yeniler
   if (window.HT && window.HT.oturum) {
     return window.HT.oturum().then(function(ot){
-      if (!ot || !ot.access_token) { d.__kilitli = true; return d; }
+      // oturum yoksa/durum kapaliysa localStorage token'i ile dogrudan dene
+      if (!ot || !ot.access_token) { return bitir(); }
       return bitir();
-    }).catch(function(){ d.__kilitli = true; return d; });
+    }).catch(function(){ return bitir(); });
   }
   return Promise.resolve(bitir());
 }
