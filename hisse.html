@@ -320,11 +320,17 @@ const dzHesapla = (d) => { const f=d.fiyat!=null?Number(d.fiyat):null, l=d['52l'
     'Hacim': 'Yukarı günlerin hacmi aşağı günlerinkinden güçlü mü, hacim kurudu mu, kırılım hacmi geldi mi.',
     'Rejim': 'Uzun vadeli trendin üzerinde mi ve 200 günlük ortalama yukarı eğimli mi.',
   };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); // GOREV_9-B hotfix: esc tanimsizdi, detay sayfalari cokuyordu
 const bl = (k) => (BILGI[k] ? `<span class="bilgi" data-bilgi="${BILGI[k].replace(/"/g,'&quot;')}">i</span>` : '') + k;
 
 if (!T) { $('icerik').innerHTML = 'Hisse belirtilmedi. <a href="index.html">listeye dön</a>'; }
-else fetch(`veri/${T}.json`).then(r => { if(!r.ok) throw 0; return r.json(); }).then(ucretliBirlestir).then(ciz).catch(()=>{
-  $('icerik').innerHTML = `<b>${T}</b> için detay verisi yok.<br><br>Bu hisse izleme listesinde değilse (genç büyüme / yeni halka arz) henüz grafik verisi üretilmemiş olabilir.<br><br><a href="index.html">← listeye dön</a>`;
+else fetch(`veri/${T}.json`).then(r => { if(!r.ok) throw 'http'; return r.json(); }).then(ucretliBirlestir).then(ciz).catch(err => {
+  console.error('hisse detay yüklenemedi/çizilemedi', T, err);
+  if (err === 'http') {
+    $('icerik').innerHTML = `<b>${T}</b> için detay verisi yok (HTTP).<br><br>Bu hisse izleme listesinde değilse (genç büyüme / yeni halka arz) henüz grafik verisi üretilmemiş olabilir.<br><br><a href="index.html">← listeye dön</a>`;
+  } else {
+    $('icerik').innerHTML = `<b>${T}</b> için çizim hatası oluştu; lütfen sayfayı yenileyin. Hata konsola yazıldı.<br><br><a href="index.html">← listeye dön</a>`;
+  }
 });
 
 /* Analiz katmani DB'de (public.analiz). Giris varsa cek ve birlestir. */
@@ -540,7 +546,8 @@ function ciz(d){
   const m = d.metrik || {};
   const dnot = (m.deger_not && String(m.deger_not).toLowerCase() !== 'nan') ? String(m.deger_not) : '';
   const fkSimdi = m.bist_deger === true ? m.fk_simdi : m.pe_simdi;
-  const fkYokNedeni = m.bist_deger === true ? (m.banka ? 'bankada PD/DD esas alınır' : 'BIST kaynağında yok') : (m.deger_not === 'son 12 ay zarar' ? 'son 12 ay zarar' : (m.pe_simdi == null ? (dnot || 'geçmiş yetersiz') : ''));
+  const fkKilitli = !!d.__kilitli && !(m && Object.keys(m).length);
+  const fkYokNedeni = fkKilitli ? 'üyelere özel' : (m.bist_deger === true ? (m.banka ? 'bankada PD/DD esas alınır' : 'BIST kaynağında yok') : (m.deger_not === 'son 12 ay zarar' ? 'son 12 ay zarar' : (m.pe_simdi == null ? (dnot || 'geçmiş yetersiz') : '')));
   const et = m.etiket || ((d.__kilitli && !d.analiz_ozet) ? '🔒 üyelere özel' : '—');
   const renk = d.degisim >= 0 ? 'var(--grn)' : 'var(--red)';
   $('ust').innerHTML = `
@@ -551,7 +558,7 @@ function ciz(d){
         : (d.analiz_ozet
             ? '<span class="rozet" style="background:rgba(138,180,248,.12);color:var(--uv-accent);border-color:rgba(138,180,248,.3)">büyüme evreni</span>'
             : '<span class="rozet" style="background:rgba(100,116,139,.16);color:var(--uv-muted)">sinyal yok</span>')}
-      ${m.skor!=null ? `<span class="uyelik-bulanik rozet" style="background:rgba(138,180,248,.12);color:var(--uv-accent)">skor ${Math.round(m.skor)}</span>` : ''}
+      ${m.skor!=null ? `<span class="uyelik-bulanik rozet" style="background:rgba(138,180,248,.12);color:var(--uv-accent)">Seçim skoru ${Math.round(m.skor)}/100</span>` : ''}
       <div class="ad">${d.ad} · ${d.sektor} · ${d.ulke}</div>
       <div class="ad" id="canliNot" style="font-size:11.5px;color:var(--uv-dim);margin-top:3px"></div>
       <div class="ad" style="font-size:11.5px;color:var(--uv-dim);margin-top:3px">Son güncelleme: ${(()=>{const g=(d.guncelleme||"").replace("T"," ").slice(0,16);const [t,s]=g.split(" ");if(!t)return "—";const [y,m,dd]=t.split("-");return `${dd}.${m}.${y} ${s||""}`;})()}</div>
@@ -612,6 +619,7 @@ function ciz(d){
   <div class="panel kalite-panel">
     <h2>Kalite ve değerleme</h2>
     <div id="temelTarih" class="temel-tarih"></div>
+    ${m.uyari && Object.keys(m.uyari).length ? '<div class="aciklama" style="margin:6px 0 8px;padding:8px 10px;border:1px solid var(--uv-line2);border-radius:8px;color:var(--uv-amber)">'+Object.values(m.uyari).map(x=>'<div>⚠ '+String(x).replace(/</g,'&lt;')+'</div>').join('')+'</div>' : ''}
     <table>
       <tr><td>${bl('ROIC (ortalama)')}${m.roic_yil ? ` (${m.roic_yil} yıl)` : ''}</td><td>${m.roic!=null?((m.roic_not && /tavan|kirp/i.test(String(m.roic_not))) ? '≥%200 (tavan)' : fmt(m.roic*100,1)+'%'):'—'}</td></tr>
       <tr><td>${bl('ROIC istikrarı (std/ort)')}</td><td>${m.roic_stabilite!=null?fmt(m.roic_stabilite,2):'—'}</td></tr>
@@ -988,7 +996,8 @@ function girisCiz(d){
     <div class="cubuk"><div style="width:${Math.max(2,Math.min(100,sk))}%;background:linear-gradient(90deg,${renk},${renk}88)"></div></div>
     <table class="pine">${parcalar}</table>
     <div class="izgara" style="margin-top:12px">
-      ${sat('FCF verimi', z.fcf_verim!=null ? '%'+Number(z.fcf_verim).toFixed(1)+(z.kaynak==='ttm'?' · son 12 ay':z.kaynak==='ttm_kontrol'?' · son 12 ay (kontrol)':z.kaynak==='yillik'?' · yıllık':'') : '—')}
+      ${sat('FCF verimi (son 12 ay)', z.fcf_anlamsiz ? 'anlamlı değil (müşteri fonu değişimi)' : (z.fcf_verim!=null ? '%'+Number(z.fcf_verim).toFixed(1)+(z.kaynak==='ttm'?' · son 12 ay':z.kaynak==='ttm_kontrol'?' · son 12 ay (kontrol)':z.kaynak==='yillik'?' · yıllık':'') : '—'))}
+      ${sat('FCF verimi (skorda kullanılan, yıllık)', m.skor_fcf_verim!=null ? '%'+Number(m.skor_fcf_verim*100).toFixed(1) : '—')}
       ${sat('EV/EBIT', z.ev_ebit!=null ? Number(z.ev_ebit).toFixed(1) : '—')}
       ${sat('250 hf. ort. uzaklığı', z.wma250_mesafe!=null ? (z.wma250_mesafe>0?'+':'')+Number(z.wma250_mesafe).toFixed(1)+'%' : '—')}
       ${sat('Temettü verimi', z.temettu!=null ? Number(z.temettu).toFixed(2)+'%' : '—')}
@@ -1160,7 +1169,7 @@ function pineTablo(d){
     item('20g', f1(e.destek20)+' / '+f1(e.direnc20)), item('60g', f1(e.destek60)+' / '+f1(e.direnc60)),
     item('Art arda gün', e.seri_gun!=null?(e.seri_gun>0?'+':'')+e.seri_gun:'—')
   ].join('');
-  const skordan = [item('Pine skor', ok(p.skor)), item('Konsensüs', p.konsensus!=null?'%'+f1(p.konsensus,0):'—'), item('Tepe dönüş', String(p.donus||'—').replace(/^(Tepe|Dip)\s*/,'')), item('Tuzak filtresi', p.tuzak?('×'+f1(p.carpan||0.55,2)):'×1,0')].join('');
+  const skordan = [item('Teknik skor (Pine)', ok(p.skor)), item('Konsensüs', p.konsensus!=null?'%'+f1(p.konsensus,0):'—'), item('Tepe dönüş', String(p.donus||'—').replace(/^(Tepe|Dip)\s*/,'')), item('Tuzak filtresi', p.tuzak?('×'+f1(p.carpan||0.55,2)):'×1,0')].join('');
   const test = ts.islem<5 ? `yetersiz örneklem (${ok(ts.islem)} işlem)` :
     `<b>${f1(p.test_yil||2)} yıl</b> · strateji <b style="color:${(ts.getiri||0)>=0?CV('green'):CV('red')}">${f1(ts.getiri)}%</b> · al-tut ${f1(ts.ah)}% · ${ok(ts.islem)} işlem · en kötü düşüş ${f1(ts.dd)}%`;
   const gecmisRows = `<b>Son 7 gün:</b> ${gecmis}<br><span style="font-weight:400;color:var(--uv-dim);font-size:11px">I = güçlü kurulum · D = dip · T = tepe · K = zayıf · N = nötr</span>`;

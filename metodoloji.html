@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   <section>
     <table>
       <tr><th>Veri</th><th>Kaynak</th><th>Güncelleme</th></tr>
-      <tr><td>Bilanço, gelir tablosu, nakit akışı</td><td>Yahoo Finance (yıllık; genelde 4 yıl, bazen 5)</td><td>Günlük</td></tr>
+      <tr><td>Bilanço, gelir tablosu, nakit akışı</td><td>ABD: SEC 10+ yıl + çeyreklik EPS; diğerleri: Yahoo Finance (yıllık; 4–5 yıl)</td><td>Günlük</td></tr>
       <tr><td>Fiyat / hacim</td><td>Yahoo Finance</td><td>Günde 2 kez</td></tr>
       <tr><td>Haber başlıkları</td><td>Google News RSS</td><td>Saatlik</td></tr>
       <tr><td>Endeks, emtia, faiz</td><td>Yahoo Finance + ECB</td><td>Günde 2 kez</td></tr>
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
     <div class="formul">Beneish M-skoru: &gt; -1,78 riskli · -2,22 ile -1,78 arası gri · &lt; -2,22 temiz</div>
     <div class="formul">Giriş skoru (0-100) = değerleme %30 + Piotroski %20 + Beneish %15 + RSI zamanlaması %15 + WMA250 yakınlığı %20</div>
     <div class="formul">Dönüş skoru (0-100) = konum %15 + yapı %25 + momentum %25 + hacim %25 + rejim %10</div>
-    <div class="formul">EPV iskontosu = (büyümesiz özkaynak değeri / piyasa değeri) − 1<br>Büyümesiz değer = normalize EBIT × (1 − 0,25) / %9 sermaye maliyeti; net borç düşülür, nakit eklenir</div>
+    <div class="formul">EPV iskontosu = (büyümesiz özkaynak değeri / piyasa değeri) − 1<br>Büyümesiz değer = normalize EBIT × (1 − 0,25) / şirkete özel WACC (ör. RMV.L %9,4); net borç düşülür, nakit eklenir</div>
     <div class="not">Normalize EBIT, geçmiş yılların EBIT/ciro marjı medyanı ile son yıl ciro çarpımıdır. Piotroski ve Beneish yalnızca hesaplanabilen kriterler üzerinden üretilir.</div>
   </section>
 
@@ -157,8 +157,9 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       <tr><td><b>Zayıf</b></td><td>Fiyat 52 haftalık dibinden %60'tan fazla yükselmiş; hareket geç kalmış.</td></tr>
     </table>
     <p class="not">Güçlü etiketli bir hisse kendi F/K geçmişine göre pahalıysa Takip'e düşürülür (değerleme katmanı).</p>
-    <p><b>Kısa liste (★):</b> Güçlü etiketli, kendi tarihine göre ucuz ve Beneish'i riskli olmayan hisseler skorla sıralanır;
-       sektör başına en fazla 2, toplam en fazla 15 hisse listelenir.</p>
+    <p class="not"><b>Kod karşılıkları:</b> AL = Güçlü, IZLE = Takip, BEKLE = Nötr, GEC = Zayıf.</p>
+    <p><b>Kısa liste (★):</b> kendi tarihine göre ucuz ve Beneish'i riskli olmayan hisseler skorla sıralanır (AL şartı yok);
+       sektör başına en fazla 3, toplam en fazla 15 hisse listelenir.</p>
   </section>
 
   <h2>6. Giriş ve dönüş skorları</h2>
@@ -168,7 +169,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       <li><b>Değerleme (%30):</b> şirketin kendi 5 yıllık F/K aralığındaki yeri (ters).</li>
       <li><b>Piotroski (%20):</b> finansal güç skoru.</li>
       <li><b>Beneish (%15):</b> temiz 100, gri 50, riskli 0 puan.</li>
-      <li><b>RSI zamanlaması (%15):</b> RSI 40-65 bandında tam puan; uzaklaştıkça düşer.</li>
+      <li><b>RSI zamanlaması (%15):</b> 100 − |RSI − 52| × 2,5 formülüyle hesaplanır.</li>
       <li><b>WMA250 yakınlığı (%20):</b> fiyatın 250 haftalık ortalamaya uzaklığı; yakınlaştıkça puan artar.</li>
     </ul>
     <p class="not">Eksik bileşen varsa o bileşen puan üretmez; skorun tavan puanı düşer.</p>
@@ -192,7 +193,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       <li>Sabit ufuklar 21 / 63 / 126 / 252 işlem günüdür. İlk 21 günlük ufuk <b>3 Aralık 2026</b>'da doluyor; o tarihe kadar ölçüm sayfası "bekliyor" gösterir.</li>
       <li>Aynı haftalarda izleme listesinde olup sinyal almayan hisseler kontrol grubu olarak izlenir.</li>
       <li>Az sayıda sinyalde istatistiksel güç düşüktür; 60+ sinyal birikmeden yorum yanıltıcı olur.</li>
-      <li><b>10 yıllık geriye dönük test (backtest) henüz yapılmadı.</b> Canlı ölçüm dışında geçmiş getiri iddiası yoktur.</li>
+      <li><b>10 yıllık geriye dönük test (2014–2026)</b> bu sayfadaki tabloda yer alır; canlı ölçüm ayrı bir izleme ölçümüdür.</li>
     </ul>
   </section>
 
@@ -229,12 +230,13 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
       <li>Finansal şirketler (banka, sigorta, aracı kurum, varlık yönetimi, finansal veri/borsa işletmesi, kredi) global kalite listesine alınmaz.</li>
       <li>Skorlar geçmiş veriye dayanır; gelecek getiriyi garanti etmez.</li>
       <li><b>Seçim yanlılığı (survivorship bias):</b> Liste her gün kalite kapısından geçenlerden yeniden oluşturulduğu için geriye dönük getiri ölçümü seçim yanlılığı içerir; bu yüzden geçmiş getiri iddiası olarak sunulmaz.</li>
-      <li><b>Geriye dönük test:</b> 10 yıllık backtest henüz yok. Canlı ölçümün ilk 21 günlük ufku 3 Aralık 2026'da doluyor; o tarihe kadar geçmiş getiri iddiası yoktur.</li>
+      <li><b>Geriye dönük test:</b> 2014–2026 dönemi için 10 yıllık tablo yukarıdadır. Canlı ölçümün ilk 21 günlük ufku 3 Aralık 2026'da doluyor.</li>
     </ul>
   </section>
 
   <h2>11. Sürüm geçmişi</h2>
   <section>
+    <div class="surum"><b>2026-12-20</b><span>Yöntem 3.1: SEC TTM EPS + bölünme düzeltmesi, Yahoo ±%15 kapısı, ROIC tek birim, (c) çeyreklik portföy ve şeffaf veri notları; kapı tablosu karar bekliyor.</span></div>
     <div class="surum"><b>2026-11-28</b><span>Metinler koddaki eşiklerle hizalandı: finansal şirket istisnası, gösterim kuralları, TMS 29 ve ölçüm sınırları eklendi.</span></div>
     <div class="surum"><b>2026-11-26</b><span>Nötr etiketler (Güçlü/Takip/Nötr/Zayıf), liste ücretli alanları sunucu tarafına taşındı, bilanço takvimi.</span></div>
     <div class="surum"><b>2026-11-25</b><span>Alan adı uzunvade.net, Google girişi, içerik kilidi (Supabase), analitik.</span></div>
@@ -247,8 +249,8 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 </div>
 
 <section id="yontem-v3" style="max-width:980px;margin:28px auto;padding:18px 20px;background:#fff;border:1px solid #e3e7ef;border-radius:14px;color:var(--uv-text2);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65">
-<h2 style="margin:0 0 8px;font-size:20px;color:var(--uv-surface2)">Yöntem sürümü 3 — 9 Aralık 2026</h2>
-<p style="margin:0 0 12px;font-size:14px">Bu sayfadaki eşikler üç dokümanda (metodoloji, sözlük, hakkında) birebir aynıdır.</p>
+<h2 style="margin:0 0 8px;font-size:20px;color:var(--uv-surface2)">Yöntem sürümü 3.1 — 20 Aralık 2026</h2>
+<p style="margin:0 0 12px;font-size:14px">Kapı tablosu, canlı kalite kapısı ile geriye test kapısının farklı olması nedeniyle kullanıcı kararını bekliyor; diğer metinler üretim koduna göre güncellendi.</p>
 <table style="width:100%;border-collapse:collapse;font-size:13.5px">
 <tr><td style="padding:6px 0;border-bottom:1px solid #eef1f5">ROIC</td><td style="padding:6px 0;border-bottom:1px solid #eef1f5;text-align:right">≥ %15 global · ≥ %8 BIST</td></tr>
 <tr><td style="padding:6px 0;border-bottom:1px solid #eef1f5">Net borç / FAVÖK</td><td style="padding:6px 0;border-bottom:1px solid #eef1f5;text-align:right">≤ 1,5 global · ≤ 3,0 BIST</td></tr>
@@ -257,12 +259,12 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <tr><td style="padding:6px 0;border-bottom:1px solid #eef1f5">Piotroski F-Skoru</td><td style="padding:6px 0;border-bottom:1px solid #eef1f5;text-align:right">≥ 6/9 global · ≥ 4/9 BIST</td></tr>
 </table>
 <p style="margin:12px 0 0;font-size:13.5px"><b>ROIC:</b> NOPAT / ortalama yatırılmış sermaye. NOPAT = EBIT × (1 − efektif vergi); efektif vergi Tax Provision / Pretax Income, %10–%35 aralığına kırpılır, yoksa %25. Sermaye (önceki + bu dönem) / 2; negatif özkaynakta toplam aktif − kısa vadeli borç; aşırı değerler %200’de kırpılır.</p>
-<p style="margin:8px 0 0;font-size:13.5px"><b>EPS ve F/K:</b> EPS = Net kâr / hisse sayısı. Son 4 çeyrek toplamı (TTM), çeyrek sonu + 45 gün gecikmeyle; çeyreklik veri yoksa yıllık EPS dönem sonu + 90 gün. F/K penceresi gerçekte 3–4 yıldır (en az 12 aylık nokta).</p>
+<p style="margin:8px 0 0;font-size:13.5px"><b>EPS ve F/K:</b> ABD'de SEC TTM EPS (bölünme düzeltmeli, Yahoo ±%15 kapısından geçen); diğerlerinde Yahoo yıllık EPS. F/K penceresi gerçekte 3–4 yıldır (en az 12 aylık nokta). F/K penceresi gerçekte 3–4 yıldır (en az 12 aylık nokta).</p>
 <p style="margin:8px 0 0;font-size:13.5px"><b>Bilinmeyen değerleme:</b> F/K geçmişi hesaplanamıyorsa hisse “ucuz” sayılmaz; AL etiketi bilinmeyen değerlemeyle verilmez. Beneish NaN ise “temiz” değil, “bilinmiyor” kabul edilir.</p>
 <p style="margin:8px 0 0;font-size:13.5px"><b>Eksik bileşen:</b> Bir bileşen eksikse skor yalnızca mevcut ağırlıklarla hesaplanır; kapsam oranı ayrıca raporlanır. Sektörde 5’ten az hisse varsa yüzdelik tüm evrende hesaplanır.</p>
 </section>
 
-<section id="geriye-donuk-test" style="max-width:1000px;margin:24px auto;padding:18px;border:1px solid var(--uv-line);border-radius:14px;background:var(--uv-surface);color:var(--uv-text)"><h2>Geriye dönük test (2014–2026)</h2><p>ABD hisseleri, çeyreklik dengeleme, maliyet sonrası (devir başına %0,20), vergi hariç. Aşağıdaki tablo 2014-03-31 → 2026-09-30 dönemini kapsar.</p><table style="width:100%;border-collapse:collapse"><tr><th>Seri</th><th>Yıllık bileşik getiri</th><th>Sharpe</th><th>En büyük düşüş</th></tr><tr><td>v3.1-(c)</td><td>12,67%</td><td>0,669</td><td>−17,07%</td></tr><tr><td>v3</td><td>12,10%</td><td>0,567</td><td>−17,15%</td></tr><tr><td>S&P 500 (SPY)</td><td>13,78%</td><td>0,800</td><td>−23,93%</td></tr></table><p>S&P 500 getiride öndedir; (c) en büyük düşüşte daha savunmacı ve geliştirme döneminde risk-getiri dengesinde daha iyidir. Test yalnızca ABD içindir; fiyat verisi eksik olan şirketler (hayatta kalma yanlılığı) tam kapsanmamıştır, vergi hariçtir. Avrupa ve BIST'te test edilmemiştir.</p><p class="mini">Sınav dönemi (2023–2026) sonuçları: v3.1-(c) Sharpe 0,844, v3 0,632, SPY 1,711; düşüş sırası c −5,84%, v3 −11,12%, SPY −4,37%. Karar kuralı: sınav Sharpe, düşüş ve geliştirme karşılaştırması birlikte sağlandığı için v3.1-(c) önerildi.</p></section>
+<section id="geriye-donuk-test" style="max-width:1000px;margin:24px auto;padding:18px;border:1px solid var(--uv-line);border-radius:14px;background:var(--uv-surface);color:var(--uv-text)"><h2>Geriye dönük test (2014–2026)</h2><p>ABD hisseleri, çeyreklik dengeleme, maliyet sonrası (devir başına %0,20), vergi hariç. Aşağıdaki tablo 2014-03-31 → 2026-09-30 dönemini kapsar.</p><table style="width:100%;border-collapse:collapse"><tr><th>Seri</th><th>Yıllık bileşik getiri</th><th>Sharpe</th><th>En büyük düşüş</th></tr><tr><td>v3.1-(c)</td><td>12,67%</td><td>0,669</td><td>−17,07%</td></tr><tr><td>v3</td><td>12,10%</td><td>0,567</td><td>−17,15%</td></tr><tr><td>S&P 500 (SPY)</td><td>13,78%</td><td>0,800</td><td>−23,93%</td></tr></table><p>Geliştirme döneminde S&P 500 getiride öndedir; (c) geliştirme döneminde daha iyi risk-getiri dengesi sunar. Sınav döneminde ise maksimum düşüş SPY −4,37%, (c) −5,84% olduğu için (c) daha savunmacı değildir ve getiride geride kalmıştır. Test yalnızca ABD içindir; fiyat verisi eksik olan şirketler (hayatta kalma yanlılığı) tam kapsanmamıştır, vergi hariçtir. Avrupa ve BIST'te test edilmemiştir.</p><p class="mini">Sınav dönemi (2023–2026) sonuçları: CAGR v3.1-(c) %14,91, SPY %21,73; Sharpe v3.1-(c) 0,844, v3 0,632, SPY 1,711; düşüş sırası c −5,84%, v3 −11,12%, SPY −4,37%. Karar kuralı: sınav Sharpe, düşüş ve geliştirme karşılaştırması birlikte sağlandığı için v3.1-(c) önerildi.</p></section>
   <script src="uyelik.js" defer></script>
   <script src="menu.js?v=13" defer></script>
 <button class="uv-yukari" type="button" aria-label="Sayfa başına dön"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>

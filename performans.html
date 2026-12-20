@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 const $ = id => document.getElementById(id);
 const num = (v,n=1) => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toLocaleString('tr-TR',{minimumFractionDigits:n,maximumFractionDigits:n});
 const renk = v => v > 0 ? 'var(--grn)' : v < 0 ? 'var(--red)' : 'var(--muted)';
-let VERI = [], FILTRE = 'ALL', SIRA = 'tarih';
+let VERI = [], TUM = [], FILTRE = 'ALL', SIRA = 'tarih';
 // Eski kodlar (AL/KISA) veride kalabilir; ekranda yalnızca nötr adlar gösterilir.
 const SINYAL_AD = {AL:'Güçlü', KISA:'Seçki', IZLE:'Takip', BEKLE:'Nötr', GEC:'Zayıf', TUT:'Nötr', SAT:'Zayıf'};
 const sinyalAd = x => SINYAL_AD[String(x||'').toUpperCase()] || 'Sinyal';
@@ -296,8 +296,8 @@ fetch('veri/_olcum.json').then(r => r.json()).then(oc => {
 }).catch(()=>{});
 
 fetch('veri/_sinyaller.json').then(r => r.json()).then(list => {
-  VERI = list || [];
-  $('alt').textContent = `${VERI.length} sinyal · ${VERI.length ? [...VERI].map(v=>v.tarih).sort()[0] : ''} – ${VERI.length ? [...VERI].map(v=>v.tarih).sort().slice(-1)[0] : ''} · anlık getiri`;
+  TUM = list || []; VERI = TUM.filter(x => x.olgun !== false);
+  $('alt').textContent = `${VERI.length} olgun sinyal · ${VERI.length ? [...VERI].map(v=>v.tarih).sort()[0] : ''} – ${VERI.length ? [...VERI].map(v=>v.tarih).sort().slice(-1)[0] : ''} · anlık getiri` + (TUM.length > VERI.length ? ` · Olgunlaşmamış: ${TUM.length - VERI.length} (5 işlem gününden genç, istatistik dışı)` : '');
   ciz();
   document.querySelectorAll('.satirTikla').forEach(tr => tr.onclick = () => {
     location.href = 'hisse.html?t=' + encodeURIComponent(tr.dataset.t);
