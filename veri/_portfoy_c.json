@@ -2,13 +2,18 @@
  "baslangic": "2026-12-18",
  "guncelleme": "2026-12-21",
  "durum": "hazir",
- "portfoy_getiri_%": 0.0,
+ "portfoy_getiri_%": -0.09,
  "spy_getiri_%": 0.0,
- "fark_%": 0.0,
+ "fark_%": -0.09,
  "seri": [
   {
    "tarih": "2026-12-18",
    "portfoy": 0.0,
+   "spy": 0.0
+  },
+  {
+   "tarih": "2026-12-21",
+   "portfoy": -0.09,
    "spy": 0.0
   }
  ],
@@ -33,7 +38,7 @@
    "giris_fiyati_usd": 4.3185,
    "para": "NOK",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-18"
+   "son_tarih": "2026-12-21"
   },
   {
    "ticker": "MAS",
@@ -99,7 +104,7 @@
    "giris_fiyati_usd": 7.2788,
    "para": "GBp",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-18"
+   "son_tarih": "2026-12-21"
   },
   {
    "ticker": "RMD",
@@ -121,7 +126,7 @@
    "giris_fiyati_usd": 6.9309,
    "para": "GBp",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-18"
+   "son_tarih": "2026-12-21"
   },
   {
    "ticker": "OTIS",
@@ -176,13 +181,13 @@
    "giris_fiyati_usd": 102.027,
    "para": "EUR",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-18"
+   "son_tarih": "2026-12-21"
   }
  ],
  "kurallar": {
-  "aday": "izleme süzgeci → v31 portföy kapısı → ucuz → EPV’siz test skoru → ilk 15, sektör≤3, eşit pay",
-  "tampon": "yalnız v31 kapısını geçen mevcutlar: ilk 20 ve F/K yüzdelik≤60",
-  "rebalance": "Ocak/Nisan/Temmuz/Ekim ilk işlem günü"
+  "aday": "kapı (v31) → ucuz (F/K ≤ 50) → skor → ilk 15, sektör ≤ 3, eşit ağırlık",
+  "rebalance": "Ocak/Nisan/Temmuz/Ekim ilk işlem günü; çeyrek başı tam yenileme, tampon yok",
+  "portfoy": "her çeyreğin ilk işlem günü o günün kısa listesine birebir eşitlenir: kalan hisse aynı giriş tarihi/fiyatı/kuruyla devam eder; çıkan çıkar, giren dengeleme günü kapanışı ve kuruyla girer; çeyrek içinde değişmez"
  },
  "not": "USD bazında getiri; giriş fiyatı giriş günü aynı serideki resmi kapanış; FX her gün tarihli günlük kur (GBPUSD=X / EURUSD=X / NOKUSD=X; GBp pence/100); giriş kuru giris_kur; işlem maliyeti/vergi yok."
 }
