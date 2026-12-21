@@ -1,13 +1,5 @@
 {
- "guncelleme": "2026-12-20T21:42:53",
- "zaman_asimlari": [
-  {
-   "adim": "temettu",
-   "zaman_asimi_sn": 300,
-   "veri_yas_gun": 0.1,
-   "atlandi": true,
-   "mesaj": "temettu: zaman aşımı, 0.1 günlük veri"
-  }
- ],
- "tamamlandi": true
+ "guncelleme": "2026-12-21T08:40:55",
+ "zaman_asimlari": [],
+ "tamamlandi": false
 }
