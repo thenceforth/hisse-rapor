@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-21T08:51:55",
+ "guncelleme": "2026-12-21T09:22:40",
  "zaman_asimlari": [
   {
    "adim": "haber",
@@ -9,5 +9,5 @@
    "mesaj": "haber: zaman aşımı, 0.5 günlük veri"
   }
  ],
- "tamamlandi": false
+ "tamamlandi": true
 }
