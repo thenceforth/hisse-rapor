@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF yöntemi ve formüller · Uzun Vade</title><meta name="description" content="ETF verileri, getiri, oynaklık, maksimum düşüş, kriz testi, uzunvade notu ve kapsama yöntemi."><meta name="robots" content="index,follow"><link rel="canonical" href="https://uzunvade.net/metodoloji-etf.html"><link rel="stylesheet" href="tasarim.css">
+<style>body{margin:0;padding:22px 14px 60px;background:var(--uv-bg,#0b1220);color:var(--uv-text,#e5edf8);font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}.wrap{max-width:900px;margin:0 auto}a{color:#7dd3fc;text-decoration:none}h1{font-size:27px;letter-spacing:-.6px;margin:8px 0 6px}h2{font-size:14px;margin:20px 0 7px;color:#dbeafe}p,li{font-size:12.5px;color:#cbd5e1}.card{background:#111b2e;border:1px solid #233149;border-radius:12px;padding:13px 14px;margin:10px 0}.not{font-size:10.5px;color:#71839d;line-height:1.7}.geri{font-size:12px;color:#94a3b8}code{background:#1b2940;border-radius:4px;padding:1px 4px;font-size:11px}@media(max-width:560px){body{padding:14px 9px 40px}h1{font-size:23px}}</style></head><body><div class="wrap">
+<div class="geri"><a href="index.html">← Uzun Vade</a> · <a href="etf.html">ETF'ler</a></div>
+<h1>ETF yöntemi ve formüller</h1>
+<p class="not">Son güncelleme: 22.12.2026 · Bu sayfa hangi metriğin nasıl hesaplandığını, kaynağını ve güncelleme sıklığını açıklar. Yatırım tavsiyesi değildir.</p>
+<div class="card"><h2>Veri kaynakları ve sıklık</h2><ul>
+<li><b>Evren ve künye:</b> 22.12.2026 evren listesi; ihraççı resmî belgeleriyle doğrulama Faz 2’de. Güncelleme: aylık (kullanıcı ekranıyla) / çeyreklik ihraççı kontrolü.</li>
+<li><b>Fiyat, seri, getiri, oynaklık, korelasyon, kriz:</b> Yahoo Finance günlük kapanış; güncelleme günlük (ayrı, kritik olmayan betik). Tarih her bölümde yazılır.</li>
+<li><b>İçerik:</b> ilk 10 Yahoo Finance funds_data (5–6 eşlenmiş ETF); tam içerik ihraççı resmî dosyalarından eklenecek. Güncelleme: haftalık hedef; şimdilik statik.</li>
+<li><b>TER/UCITS/yerleşim/dağıtım:</b> evren listesi; TER’in 185’i Yahoo ISIN yedeğiyle; kaynak alanı ayrı tutulur. TER 157 eksik — gösterilmez, “—”.</li>
+</ul></div>
+<div class="card"><h2>Getiri ve risk</h2><ul>
+<li><b>1A/3A/6A:</b> 21/63/126 işlem günü önceki kapanışa göre yüzde değişim.</li>
+<li><b>1Y:</b> 250 işlem günü; <b>3Y/5Y/10Y:</b> yıllıklandırılmış bileşik getiri: <code>(son/başlangıç)^(1/yıl) − 1</code>.</li>
+<li><b>Oynaklık:</b> son 1 yıl günlük getirilerin standart sapması × √252.</li>
+<li><b>Maksimum düşüş:</b> son 3 yılda zirveden dibe en büyük düşüş.</li>
+<li><b>Korelasyon:</b> son 1 yıl günlük getirilerin Pearson katsayısı; SPY, MSCI World (URTH), altın (GLD), Euro Stoxx 50 (FEZ).</li>
+<li><b>Kriz testleri:</b> 2020 Covid (19.02–23.03.2020), 2022 faiz şoku (03.01–12.10.2022), 2025 en büyük düşüş (01.01–31.12.2025). Düşüş dönem içi tepe–dip; dip tarihi; toparlanma dipten önceki tepeye dönüş aylarıdır. Veri dönemden önce başlamıyorsa “—”.</li>
+</ul></div>
+<div class="card"><h2>uzunvade notu (0–100, genel puan yok)</h2><ul>
+<li><b>Maliyet:</b> aynı endeks grubundaki pasif fonlarda TER sırası; en düşük 100, en yüksek 0’a doğrusal. Tek fon varsa “—”.</li>
+<li><b>Büyüklük:</b> 5 mr €+ 100; 1 mr+ 80; 500 mn+ 60; 100 mn+ 40; 50 mn+ 20; altı 10.</li>
+<li><b>Yoğunlaşma:</b> ilk 10 payı ≤%20 → 100; ≤%30 → 80; ≤%40 → 60; ≤%60 → 40; üstü 20.</li>
+<li><b>İçerik kalitesi:</b> kalite süzgecinden geçen ağırlık; veri yoksa “—”. <b>Takip doğruluğu:</b> endekse göre yıllık takip farkı; veri yoksa “—”.</li>
+<li>Genel puan hesaplanmaz; “al/tut/sat” dili kullanılmaz.</li>
+</ul></div>
+<div class="card"><h2>Maliyet hesaplayıcı ve erime simülasyonu</h2><ul>
+<li><b>Sahip olma maliyeti:</b> başlangıç + aylık katkı, yıllık brüt getiri varsayımı; TER yıllık düşülür. Vergi, enflasyon, işlem maliyeti yoktur; sonuç bir varsayım örneğidir.</li>
+<li><b>Kaldıraç erimesi:</b> günlük sıfırlamalı üründe yatay ama dalgalı piyasa örneği; ±%10 günlük salınım varsayımıyla 2x ürünün yaklaşık aylık erimesi gösterilir. Bu bir simülasyondur; gerçek yol ve getiri farklıdır.</li>
+</ul></div>
+<div class="card"><h2>Örtüşme ve alternatifler</h2><ul>
+<li><b>Örtüşme:</b> iki ETF’nin ortak hisselerinde <code>Σ min(w_a, w_b)</code>. Yalnız içerik verisi olan ETF’lerde ve mevcut ilk 10 kapsamında hesaplanır; tam içerik gelince güncellenir.</li>
+<li><b>Alternatifler:</b> aynı endeks grubundaki yalnız <b>pasif</b> fonlar; “aktif” işaretli fonların endeks alanı ölçüt olduğu için dışarıda bırakılır. En ucuz / en ucuz fiziksel / en büyük rozetleri ölçülebilir alanlardır.</li>
+</ul></div>
+<div class="card"><h2>Kapsama, kaynak ve sınırlar</h2><p>3.295 ETF; TER %95,24, UCITS %100, yerleşim %100, dağıtım %100 (68 “belirtilmemiş”). Fiyat/getiri ve ilk 10 içerik yalnız eşlenmiş ETF’lerde; diğerlerinde “—”. Tam içerik, tüm evren fiyatı, takip farkı, vergi modülü ve haber özeti henüz yoktur. Veri yoksa “—” yazılır; tahmin/uydurma değer üretilmez.</p></div>
+<p class="not">Kaynak: ihraççı resmî belgeleri, 22.12.2026 evren listesi, Yahoo Finance. Hata bildir: <a href="hakkinda.html">Hakkında / iletişim</a>.</p>
+</div></body></html>

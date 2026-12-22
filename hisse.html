@@ -631,6 +631,7 @@ function ciz(d){
     <h2>Kalite ve değerleme</h2>
     <div id="temelTarih" class="temel-tarih"></div>
     <div id="temelDonem" class="temel-tarih"></div>
+    <div id="etfTutan" style="margin-top:10px"></div>
     ${m.uyari && Object.keys(m.uyari).length ? '<div class="aciklama" style="margin:6px 0 8px;padding:8px 10px;border:1px solid var(--uv-line2);border-radius:8px;color:var(--uv-amber)">'+Object.values(m.uyari).map(x=>'<div>⚠ '+String(x).replace(/</g,'&lt;')+'</div>').join('')+'</div>' : ''}
     <table>
       <tr><td>${bl('ROIC (ortalama)')}${m.roic_yil ? ` (${m.roic_yil} yıl)` : ''}</td><td>${m.roic!=null?((m.roic_not && /tavan|kirp/i.test(String(m.roic_not))) ? '≥%200 (tavan)' : fmt(m.roic*100,1)+'%'):'—'}</td></tr>
@@ -1508,11 +1509,25 @@ window.addEventListener('resize', () => {
 })();
 </script>
   <script src="menu.js?v=13" defer></script>
+<script>
+(function(){
+  var t=(new URLSearchParams(location.search).get('t')||'').toUpperCase();
+  if(!t) return;
+  fetch('veri/_etf_hisse.json').then(function(r){return r.json();}).then(function(m){
+    var a=m&&m[t], el=document.getElementById('etfTutan'); if(!el) return;
+    if(!a||!a.length){el.style.display='none';return;}
+    var h='<div style="border-top:1px solid var(--uv-line,#233149);padding-top:8px"><div style="font-size:11px;font-weight:800;color:var(--uv-dim,#71839d);letter-spacing:.5px;margin-bottom:5px">BU HİSSEYİ TUTAN ETF\'LER <span style="font-weight:500;text-transform:none;letter-spacing:0">— ilk 10 içerik ağırlığı</span></div>';
+    a.slice(0,5).forEach(function(x){
+      h+='<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0;font-size:12px"><a href="etf-detay.html?isin='+encodeURIComponent(x.isin)+'" style="color:var(--uv-accent,#7dd3fc);text-decoration:none">'+String(x.ad).replace(/</g,'&lt;')+'</a><span style="white-space:nowrap;color:var(--uv-text,#e5edf8);font-variant-numeric:tabular-nums">%'+Number(x.w||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</span></div>';
+    });
+    h+='<div style="font-size:10px;color:var(--uv-dim,#71839d);margin-top:4px">Kaynak: Yahoo Finance funds_data (ilk 10), 22.12.2026 · <a href="etf.html?q='+encodeURIComponent(t)+'" style="color:var(--uv-accent,#7dd3fc);text-decoration:none">ETF aramasında gör →</a></div></div>';
+    el.innerHTML=h;
+  }).catch(function(){});
+})();
+</script>
 <button class="uv-yukari" type="button" aria-label="Sayfa başına dön"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </body>
 </html>
-
-
 
 
 
