@@ -4,10 +4,10 @@
  *  - HTML/JSON: network-first (veri taze kalsin), hata olursa cache
  *  - statik (js/css/png/svg): cache-first + arka planda guncelle
  */
-const SURUM = "uv-v1";
+const SURUM = "uv-v2";
 const STATIK = [
   "/", "/favicon.svg", "/ikon-192.png", "/ikon-512.png",
-  "/ui.js", "/anasayfa.js", "/yenile.js", "/liste_kilit.js", "/olcum.js",
+  "/ui.js", "/anasayfa.js", "/liste_kilit.js", "/olcum.js",
   "/manifest.webmanifest",
 ];
 

@@ -1,6 +1,17 @@
 {
- "guncelleme": "2026-12-21T09:22:43",
+ "guncelleme": "2026-12-22T08:44:30",
  "bolumler": [
+  {
+   "slug": "20261222-gunluk",
+   "tur": "gunluk",
+   "baslik": "Günlük piyasa bülteni · 22 Aralık",
+   "tarih": "2026-12-22T08:44:30",
+   "dosya": "20261222-gunluk.mp3",
+   "boyut": 896832,
+   "sure_dk": 2.5,
+   "kelime": 349,
+   "aciklama": "Merhaba, 22 Aralık 2026, salı tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 0,66 yükseldi, Nasdaq 100 yüzde 0,26 yükseldi, DAX yüzd"
+  },
   {
    "slug": "20261221-gunluk",
    "tur": "gunluk",
@@ -209,17 +220,6 @@
    "sure_dk": 2.0,
    "kelime": 285,
    "aciklama": "Merhaba, 5 Aralık 2026, cumartesi tarihli günlük piyasa bültenine hoş geldiniz. Yaklaşık beş dakikada piyasanın nabzını, takip listemizdeki hareketleri ve günün öne çıkan hissesini konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 0,06 yükseldi, Nasdaq 100 yüzde 0,89 yükseldi, DAX "
-  },
-  {
-   "slug": "20261204-haftalik",
-   "tur": "haftalik",
-   "baslik": "Haftalık değerlendirme · 4 Aralık",
-   "tarih": "2026-12-04T00:26:28",
-   "dosya": "20261204-haftalik.mp3",
-   "boyut": 979632,
-   "sure_dk": 2.7,
-   "kelime": 383,
-   "aciklama": "Merhaba, 4 Aralık 2026, cuma haftalık değerlendirmesine hoş geldiniz. Bu bölümde haftanın piyasa özetini, takip listesindeki değişimleri, tez kırılma uyarılarını ve haber akışını konuşacağız.  Piyasalara bakalım. S&P 500 yüzde 0,06 geriledi, Nasdaq 100 yüzde 0,76 yükseldi, DAX yü"
   }
  ]
 }
