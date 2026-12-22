@@ -213,6 +213,7 @@ html body #ht-yazi{font-weight:500 !important;font-family:var(--uv-font) !import
 
 .temel-tarih{font-size:12px;color:var(--uv-dim);margin:-4px 0 10px;line-height:1.5}
 .temel-tarih.eski{color:var(--uv-amber)}
+.temel-tarih + .temel-tarih{margin-top:-8px;color:var(--uv-muted)}
 </style>
 <script src="uyelik.js" defer></script>
 <script src="koruma.js" defer></script>
@@ -457,7 +458,7 @@ function aiYorumCiz(d){
   if (m.roic!=null) { if (m.roic>=0.15) { dv+='ROIC yüksek'+(m.roic_yil!=null?' ('+m.roic_yil+' yıl ort.)':'')+'; şirket sermayeyi verimli kullanıyor, bu kaliteyi destekleyen en güçlü unsur. '; guclu.push('ROIC yüksek'); } else if (m.roic<0.08) { dv+='ROIC zayıf'+(m.roic_yil!=null?' ('+m.roic_yil+' yıl ort.)':'')+'; sermaye maliyetini karşılamakta zorlanabilir. '; zayif.push('ROIC zayıf'); } }
   const _dayanak = (m.eps_tur==='ttm' ? 'son 12 ay TTM' : (m.eps_tur==='yillik' ? ((d.temel_tarih&&d.temel_tarih.mali_yil)?d.temel_tarih.mali_yil+' yılı kârı':'yıllık kâr') : ''));
   if (m.pe_simdi!=null && !fkAnlamsiz && !zarar && _dayanak) dv+='F/K dayanağı: '+_dayanak+'. ';
-  if (d.temel_tarih&&d.temel_tarih.eski) dv+='Temel veriler 9 aydan eski (son rapor '+(d.temel_tarih.mali_yil_sonu||'—')+'); güncellik sınırlı, karşılaştırmalar temkinli okunmalı. ';
+  if (d.temel_tarih&&d.temel_tarih.eski) dv+='Yıllık temel veriler 15 aydan eski (son mali yıl '+(d.temel_tarih.mali_yil_sonu||'—')+'); yıllık metrikler temkinli okunmalı. ';
   if (m.roic_delta!=null) dv+='ROIC geçen yıla göre '+f(Math.abs(m.roic_delta),1)+' puan '+(m.roic_delta>0?'iyileşti; kalite trendi olumlu.':m.roic_delta<0?'geriledi; kalite trendi izlenmeli.':'değişmedi. ');
   if (m.piotroski!=null) { dv+='Piotroski '+f(m.piotroski,0)+'/9'; if (m.piotroski>=7) { dv+=' (güçlü muhasebe/kârlılık profili). '; guclu.push('Piotroski yüksek'); } else if (m.piotroski<=3) { dv+=' (zayıf finansal profil). '; zayif.push('Piotroski zayıf'); } else dv+='. '; }
   if (zg.fcf_verim!=null) { if (zg.fcf_verim>=5) { dv+='FCF verimi güçlü; kârı nakde çevirme ve temettü/geri alım kapasitesi olumlu. '; guclu.push('FCF verimi güçlü'); } else if (zg.fcf_verim<2) { dv+='FCF verimi zayıf; nakit üretimi sınırlı. '; zayif.push('FCF verimi zayıf'); } }
@@ -513,8 +514,16 @@ function aiYorumCiz(d){
 function temelTarihCiz(d){
   const el=document.getElementById('temelTarih'); if(!el) return;
   const t=d.temel_tarih||{}; const ft=s=>{if(!s)return ''; const [y,m,gg]=String(s).split('-'); return gg+'.'+m+'.'+y;};
-  let s='Temel veriler: '+(t.mali_yil ? (t.mali_yil+' mali yılı'+(t.mali_yil_sonu?' ('+ft(t.mali_yil_sonu)+')':'')) : 'mali yıl bilgisi yok') + ' · ' + (t.son_ceyrek ? ('son çeyrek: '+ft(t.son_ceyrek)) : 'yarıyıl sonuçları kaynakta yok');
+  let s='Yıllık temel veriler: '+(t.mali_yil ? (t.mali_yil+' mali yılı'+(t.mali_yil_sonu?' ('+ft(t.mali_yil_sonu)+')':'')) : 'mali yıl bilgisi yok') + ' · ' + (t.son_ceyrek ? ('son çeyrek: '+ft(t.son_ceyrek)+(t.son_ceyrek_kaynak?' ('+t.son_ceyrek_kaynak+')':'')) : 'ara dönem sonuçları kaynakta yok');
   el.textContent=s; el.className='temel-tarih'+(t.eski?' eski':'');
+  const el2=document.getElementById('temelDonem');
+  if(el2){
+    const m=d.metrik||{};
+    const fk=(m.eps_tur==='ttm')?'son 12 ay':((m.eps_tur==='yillik')?(t.mali_yil?t.mali_yil+' yıllık':'yıllık'):((m.pe_ttm!=null)?'son 12 ay':'—'));
+    const yil=t.mali_yil?t.mali_yil+' yıllık':'yıllık';
+    const cq=t.son_ceyrek?'çeyreklik':'çeyreklik veri yok';
+    el2.textContent=t.donem_ozeti || ('F/K: '+fk+' · ROIC, Piotroski, borç: '+yil+' · marjlar/FCF grafiği: '+cq);
+  }
 }
 
 function seoGuncelle(d){
@@ -621,6 +630,7 @@ function ciz(d){
   <div class="panel kalite-panel">
     <h2>Kalite ve değerleme</h2>
     <div id="temelTarih" class="temel-tarih"></div>
+    <div id="temelDonem" class="temel-tarih"></div>
     ${m.uyari && Object.keys(m.uyari).length ? '<div class="aciklama" style="margin:6px 0 8px;padding:8px 10px;border:1px solid var(--uv-line2);border-radius:8px;color:var(--uv-amber)">'+Object.values(m.uyari).map(x=>'<div>⚠ '+String(x).replace(/</g,'&lt;')+'</div>').join('')+'</div>' : ''}
     <table>
       <tr><td>${bl('ROIC (ortalama)')}${m.roic_yil ? ` (${m.roic_yil} yıl)` : ''}</td><td>${m.roic!=null?((m.roic_not && /tavan|kirp/i.test(String(m.roic_not))) ? '≥%200 (tavan)' : fmt(m.roic*100,1)+'%'):'—'}</td></tr>
@@ -1501,8 +1511,6 @@ window.addEventListener('resize', () => {
 <button class="uv-yukari" type="button" aria-label="Sayfa başına dön"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </body>
 </html>
-
-
 
 
 
