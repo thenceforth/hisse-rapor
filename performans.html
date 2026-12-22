@@ -68,8 +68,8 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   #listePerfTablo th:first-child,#listePerfTablo td:first-child{text-align:left;width:34%}
   #listePerfTablo th:nth-child(2),#listePerfTablo td:nth-child(2){width:16.5%}
 </style>
-<script src="anasayfa.js" defer></script>
-<script src="ui.js?v=14" defer></script>
+<script src="anasayfa.js?v=3ac936b7" defer></script>
+<script src="ui.js?v=c40ec334" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="var(--uv-bg)">
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <meta name="twitter:title" content="Sinyal Performansı | Uzun Vade">
 <meta name="twitter:description" content="Geçmiş sinyallerin getirisi, yerel endekslere göre fazla getiri, isabet oranı ve bölgesel kırılım.">
 <meta name="twitter:image" content="https://uzunvade.net/ikon-512.png">
-  <link rel="stylesheet" href="tasarim.css?v=28">
+  <link rel="stylesheet" href="tasarim.css?v=0e8b80a9">
 </head>
 <body>
 
@@ -304,7 +304,7 @@ fetch('veri/_sinyaller.json').then(r => r.json()).then(list => {
   });
 }).catch(() => { $('kpi').innerHTML = '<div class="k"><div class="lb">Hata</div><div class="vl">veri yok</div></div>'; });
 </script>
-<script src="uyelik.js">
+<script src="uyelik.js?v=5e0c536b">
   </script>
 <script>
 // takip listesi gecmis getirisi (_liste_perf.json)
@@ -343,7 +343,7 @@ fetch('veri/_sinyaller.json').then(r => r.json()).then(list => {
 
 </script>
 <section id="ceyrekPortfoy" style="max-width:1400px;margin:22px auto;padding:16px;border:1px solid var(--uv-line);border-radius:14px;background:var(--uv-surface);color:var(--uv-text)"><h2 style="margin:0 0 10px">Çeyreklik portföy — canlı takip</h2><div id="cpCanli">Yükleniyor…</div><p style="color:var(--uv-muted);font-size:12px">v3.1-(c): kalite kapısı → ucuz → skor ilk 15, sektör≤3, eşit pay; tampon ilk 20 / F/K≤60. Günlük fiyat getirisi, S&P 500 (SPY) ile karşılaştırılır; işlem maliyeti/vergi yok.</p></section><script>fetch('veri/_portfoy_c.json').then(r=>r.json()).then(d=>{let t=`<b>Başlangıç:</b> ${d.baslangic} · <b>Portföy:</b> ${d['portfoy_getiri_%']}% · <b>SPY:</b> ${d['spy_getiri_%']==null?'—':d['spy_getiri_%']+'%'} · <b>Fark:</b> ${d['fark_%']==null?'—':d['fark_%']+'%'}<br><a href="ceyrek-portfoy.html">Portföyü aç →</a> | <a href="gunluk-adaylar.html">Günlük adaylar →</a>`;document.getElementById('cpCanli').innerHTML=t;}).catch(e=>document.getElementById('cpCanli').textContent='Veri yok');</script>
-  <script src="menu.js?v=13" defer></script>
+  <script src="menu.js?v=5d02ffc3" defer></script>
 <button class="uv-yukari" type="button" aria-label="Sayfa başına dön"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </body>
 </html>
