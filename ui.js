@@ -12,7 +12,8 @@
       endeks: '<path d="M3 17l5-5 4 3 4-6 5 4"/><path d="M3 21h18"/>',
       bist: '<path d="M4 20V8"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
       sinyal: '<path d="M3 17l4.5-5.5 3.5 2.5L15 7l6 5"/><circle cx="18.5" cy="6.5" r="1.6" fill="currentColor" stroke="none"/><path d="M3 21h18"/>',
-      podcast: '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/>',
+      etf: '<path d="M4 8.5h16l-1.5 11h-13L4 8.5Z"/><path d="M8.5 8.5V6.8a3.5 3.5 0 0 1 7 0v1.7"/><path d="M9 12.5h6"/>',
+      portfoy: '<path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.4A9 9 0 0 1 20.6 9H15V3.4Z"/>',
       hesap: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0"/>',
     };
     return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" ' +
@@ -21,10 +22,10 @@
   }
 
   var OGE = [
-    ["index.html", "ev", "Ana"],
+    ["index.html", "ev", "Hisseler"],
+    ["etf.html", "etf", "ETF"],
     ["endeks.html", "endeks", "Endeks"],
-    ["performans.html", "sinyal", "Sinyal"],
-    ["podcast.html", "podcast", "Podcast"],
+    ["ceyrek-portfoy.html", "portfoy", "Portföy"],
     ["hesap.html", "hesap", "Hesap"],
   ];
 
@@ -37,14 +38,14 @@
       "@media (max-width:760px){",
       "  #ht-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9997;",
       "    background:linear-gradient(180deg,rgba(11,18,31,.97),rgba(8,13,24,.99));",
-      "    border-top:1px solid #1b2740;padding:7px 4px calc(7px + env(safe-area-inset-bottom));",
+      "    border-top:1px solid #1b2740;padding:4px 2px calc(4px + env(safe-area-inset-bottom));",
       "    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);",
-      "    justify-content:space-around;align-items:center}",
-      "  #ht-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#7d8ea8;",
-      "    text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.2px;padding:2px 0;flex:1}",
-      "  #ht-nav a.on{color:#7dd3fc}",
+      "    justify-content:space-around;align-items:stretch}",
+      "  #ht-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--uv-muted,#7d8ea8);",
+      "    text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.2px;padding:5px 0;flex:1 1 0;min-width:0;min-height:48px;box-sizing:border-box;white-space:nowrap}",
+      "  #ht-nav a.on{color:var(--uv-accent,#7dd3fc)}",
       "  #ht-nav a:active{opacity:.7}",
-      "  body{padding-bottom:74px!important}",
+      "  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}",
       "  #ht-ev{bottom:calc(70px + env(safe-area-inset-bottom))!important;width:42px!important;height:42px!important;",
       "    border-radius:12px!important;left:12px!important}",
       "  #ht-yenile-rozet{bottom:calc(70px + env(safe-area-inset-bottom))!important;right:10px!important}",
@@ -66,8 +67,12 @@
     d.id = "ht-nav";
     d.setAttribute("aria-label", "Alt menü");
     d.innerHTML = OGE.map(function (o) {
-      var on = (YOL === o[0]) ? " class=\"on\"" : "";
-      return '<a href="' + o[0] + '"' + on + '>' + ikon(o[1]) + "<span>" + o[2] + "</span></a>";
+      var aktif = (YOL === o[0]);
+      if (o[0] === "index.html") aktif = (YOL === "index.html" || YOL === "hisse.html" || YOL === "");
+      if (o[0] === "etf.html") aktif = (YOL === "etf.html" || YOL === "etf-detay.html" || location.pathname.indexOf("/etf/") >= 0);
+      var on = aktif ? " class=\"on\"" : "";
+      var cur = aktif ? ' aria-current="page"' : "";
+      return '<a href="' + o[0] + '"' + on + cur + '>' + ikon(o[1]) + "<span>" + o[2] + "</span></a>";
     }).join("");
     document.body.appendChild(d);
   }

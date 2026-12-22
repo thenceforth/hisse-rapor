@@ -15,7 +15,6 @@
     ["👥 Üyeler", "https://supabase.com/dashboard/project/hcopdbjklpjjmbisbfnl/auth/users", "Supabase kullanıcı listesi"],
     ["📊 Analiz tablosu", "https://supabase.com/dashboard/project/hcopdbjklpjjmbisbfnl/editor", "public.analiz"],
     ["📥 Analiz yükle", "#", "PC'de: python analiz_yukle.py"],
-    ["🎧 Podcast RSS", "podcast.xml", "Spotify/Apple beslemesi"],
     ["🗺️ Sitemap", "sitemap.xml", "SEO haritası"],
     ["💻 Kod", "https://github.com/thenceforth/Hisse-Tarayici", "GitHub deposu"],
     ["▶️ Actions", "https://github.com/thenceforth/Hisse-Tarayici/actions", "Otomatik işler"]

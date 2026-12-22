@@ -79,7 +79,7 @@
     var esle = { "": "index.html", "index.html": "index.html",
       "endeks.html": "endeks.html", "temettu.html": "temettu.html", "etf.html": "etf.html",
       "performans.html": "performans.html", "hafta.html": "performans.html",
-      "podcast.html": "podcast.html", "sozluk.html": "sozluk.html",
+      "sozluk.html": "sozluk.html",
       "metodoloji.html": "metodoloji.html", "hakkinda.html": "hakkinda.html" };
     var hedef = esle[dosya];
     if (hedef) {

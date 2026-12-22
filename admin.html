@@ -262,7 +262,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
           <h2>Veri tazeliği</h2>
           <div id="fresh"></div>
           <h2 style="margin-top:18px">Hızlı erişim</h2>
-          <div class="hizli"><a href="index.html" target="_blank" rel="noopener">Ana rapor<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="bist.html" target="_blank" rel="noopener">BIST<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="etf.html" target="_blank" rel="noopener">ETF<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="temettu.html" target="_blank" rel="noopener">Temettü<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="podcast.html" target="_blank" rel="noopener">Podcast<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div class="hizli"><a href="index.html" target="_blank" rel="noopener">Ana rapor<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="bist.html" target="_blank" rel="noopener">BIST<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="etf.html" target="_blank" rel="noopener">ETF<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="temettu.html" target="_blank" rel="noopener">Temettü<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
       </div>
     </section>
@@ -365,11 +365,9 @@ html body b,html body strong,html body th{font-weight:500 !important}
         <div class="card span6">
           <h2>SEO / feed</h2>
           <div class="kv"><b>Sitemap URL</b><span id="sitemapN">—</span></div>
-          <div class="kv"><b>Podcast bölümü</b><span id="podcastN">—</span></div>
           <div class="kv"><b>IndexNow anahtarı</b><span id="indexNow">—</span></div>
           <div class="kv"><b>robots.txt</b><span><a href="robots.txt" target="_blank" rel="noopener">aç</a></span></div>
           <div class="kv"><b>sitemap.xml</b><span><a href="sitemap.xml" target="_blank" rel="noopener">aç</a></span></div>
-          <div class="kv"><b>podcast.xml</b><span><a href="podcast.xml" target="_blank" rel="noopener">aç</a></span></div>
         </div>
       </div>
     </section>
@@ -502,7 +500,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
     veri:["Veri Hattı","Kalite → değerleme → analiz → teknik → skor"],
     hisseler:["Hisse Tarayıcı","Evrendeki hisseleri filtrele ve incele"],
     kisa:["Kısa Liste","Seçilen fırsatlar ve seçim mantığı"],
-    icerik:["İçerik & SEO","Sayfalar, sitemap ve podcast"],
+    icerik:["İçerik & SEO","Sayfalar ve sitemap"],
     uyeler:["Üyeler","Supabase üye özeti"],
     bekleme:["Bekleme Listesi","Kayıt bekleyen e-postalar"],
     eposta:["E-posta Sağlığı","Doğrulama bekleyenler ve teslim panelleri"],
@@ -609,10 +607,10 @@ html body b,html body strong,html body th{font-weight:500 !important}
     var urls={
       canli:"canli.json"+v, izleme:"izleme_listesi.csv"+v, teknik:"teknik.csv"+v, degerleme:"degerleme.csv"+v,
       analiz:"analiz.csv"+v, kisa:"kisa_liste.csv"+v, gorev:"gorev_durum.json"+v, liste:"veri/_liste.json"+v, saglik:"veri/_saglik.json"+v,
-      sitemap:"sitemap.xml"+v, podcast:"podcast.xml"+v
+      sitemap:"sitemap.xml"+v
     };
     var jobs=Object.keys(urls).map(async function(k){
-      if(k==="sitemap"||k==="podcast") S.data[k]=await getText(urls[k]);
+      if(k==="sitemap") S.data[k]=await getText(urls[k]);
       else if(k==="canli"||k==="gorev"||k==="saglik"||k==="liste") S.data[k]=await getJSON(urls[k]);
       else S.data[k]=parseCSV(await getText(urls[k]));
     });
@@ -802,17 +800,16 @@ html body b,html body strong,html body th{font-weight:500 !important}
 
   function countMatches(text,re){ if(!text) return 0; var m=text.match(re); return m?m.length:0; }
   function renderContent(){
-    var sm=countMatches(S.data.sitemap,/<loc>/g), pc=countMatches(S.data.podcast,/<item>/g);
+    var sm=countMatches(S.data.sitemap,/<loc>/g);
     var c=S.coverage;
     $("contentKpis").innerHTML=[
       {l:"Sitemap URL",v:sm,f:"sitemap.xml",cls:""},
-      {l:"Podcast bölümü",v:pc,f:"podcast.xml",cls:""},
       {l:"Evren",v:c.universe,f:"hisse",cls:""},
       {l:"Kısa liste",v:c.kisa,f:"seçim",cls:c.kisa?"good":"bad"}
     ].map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
-    $("sitemapN").textContent=sm; $("podcastN").textContent=pc;
+    $("sitemapN").textContent=sm;
     $("indexNow").textContent="uzunvade2026indexnow.txt";
-    var pages=[["Ana rapor","index.html"],["BIST","bist.html"],["ETF","etf.html"],["Temettü","temettu.html"],["Hafta","hafta.html"],["Takvim","takvim.html"],["Metodoloji","metodoloji.html"],["Podcast","podcast.html"]];
+    var pages=[["Ana rapor","index.html"],["BIST","bist.html"],["ETF","etf.html"],["Temettü","temettu.html"],["Hafta","hafta.html"],["Takvim","takvim.html"],["Metodoloji","metodoloji.html"]];
     $("pages").innerHTML=pages.map(function(p){return '<tr><td>'+p[0]+'</td><td><span class="badge b-AL">yayında</span></td><td><a href="'+p[1]+'" target="_blank" rel="noopener">aç ↗</a></td></tr>';}).join("");
   }
 
