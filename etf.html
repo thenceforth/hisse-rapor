@@ -258,7 +258,7 @@ button,select,input{font-family:inherit}button{cursor:pointer}
 
 const BIZ=[['tür','Geniş piyasa','geniş piyasa'],['bölge','Bölge-ülke','bölge-ülke'],['sektör','Sektör','sektör'],['tematik','Tematik','tematik'],['faktör','Faktör','faktör'],['temettü','Temettü','temettü'],['tahvil','Tahvil','tahvil'],['etc','Emtia / ETC-ETN','emtia-ETC'],['etc2','ETC/ETN (UCITS değil)','ETC-ETN (UCITS değil)'],['lever','Kaldıraçlı-ters','kaldıraçlı-ters']];
 
-const PRESETS=[['ucuz_dunya','En ucuz dünya ETF\'leri'],['sp_alt','Yoğunlaşması düşük S&P alternatifleri'],['kalite','Kalite oranı yüksek'],['dagitim','Dağıtan, verim > %3'],['esit','Eşit ağırlıklı'],['kucuk','Küçük şirket'],['lever','Kaldıraçlı/ters',1]];
+const PRESETS=[['ucuz_dunya','En ucuz dünya ETF\'leri'],['sp_alt','Yoğunlaşması düşük S&P alternatifleri'],['kalite','Kalite oranı ≥ %30'],['dagitim','Dağıtan, verim > %3'],['esit','Eşit ağırlıklı'],['kucuk','Küçük şirket'],['lever','Kaldıraçlı/ters',1]];
 
 const KOL={a:{h:'ETF',get:r=>'<a class="etf-link" href="etf-detay.html?isin='+encodeURIComponent(r.i)+'">'+esc(r.a||r.i)+'</a><span class="etf-i">'+r.i+'</span>'+(r.sentetik?'<span class="chip" title="Sentetik/opsiyon: teminat sepeti; analizlere katilmaz">sentetik · teminat sepeti</span>':'')},tur:{h:'Tür',get:r=>badge(r)},fiyat:{h:'Fiyat',get:r=>r.fiyat==null?'—':'<span style="white-space:nowrap" title="Kapanış: '+esc(r.fiyat_tarih||'—')+'">'+fmt(r.fiyat,2)+' '+esc(r.para||'')+'</span>'},t:{h:'TER',get:r=>r.t==null?'—':fmt(r.t,2)+'%'},b:{h:'Büyüklük',get:r=>r.b==null?'—':aum(r.b)},r1y:{h:'1Y',get:r=>ret(r.r1y)},r3y:{h:'3Y/yıl',get:r=>ret(r.r3y)},vol:{h:'Oynaklık',get:r=>pct(r.vol)},dd:{h:'Maks. düşüş',get:r=>pct(r.dd)},top10:{h:'İlk 10',get:r=>pct(r.top10)},kalite:{h:'Kalite',get:r=>kalite(r)},r1m:{h:'1A',get:r=>ret(r.r1m)},r3m:{h:'3A',get:r=>ret(r.r3m)},r6m:{h:'6A',get:r=>ret(r.r6m)},r5y:{h:'5Y',get:r=>ret(r.r5y)},verim:{h:'Verim',get:r=>r.verim==null?'—':fmt(r.verim,2)+'%'},fk:{h:'F/K',get:r=>r.fk==null?'—':fmt(r.fk,1)},pddd:{h:'PD/DD',get:r=>r.pddd==null?'—':fmt(r.pddd,1)},hisse:{h:'Hisse sayısı',get:r=>r.hisse==null?'—':r.hisse},top7:{h:'En büyük 7 teknoloji',get:r=>pct(r.top7tech)},ulke:{h:'Ülke maks.',get:r=>pct(r.ulke_max)},sektor:{h:'Sektör maks.',get:r=>pct(r.sektor_max)},takip:{h:'Takip farkı',get:r=>r.takip==null?'—':fmt(r.takip,2)+'%'},kur:{h:'Kuruluş',get:r=>r.kur||'—'},yer:{h:'Yerleşim',get:r=>r.y||'—'},dag:{h:'Dağıtım',get:r=>r.d||'—'},kop:{h:'Kopyalama',get:r=>r.k||'—'},cmp:{h:'Karşılaştır',get:r=>'<input type="checkbox" class="cmpbox" data-i="'+esc(r.i)+'" '+(S.cmp.has(r.i)?'checked':'')+' aria-label="Karşılaştırmaya ekle">'}};
 
@@ -294,7 +294,7 @@ function pass(r){
 
  if(S.preset==='sp_alt'){if(!/s\s*&\s*p\s*500|s&p 500/i.test(r.a||''))return false;}
 
- if(S.preset==='kalite'){if(r.kalite==null)return false;}
+ if(S.preset==='kalite'){if(r.kalite==null||r.kalite<30)return false;}
 
  if(S.preset==='dagitim'){if(r.d!=='dağıtan'||r.verim==null||r.verim<3)return false;}
 
@@ -402,7 +402,9 @@ function modal(){const rs=[...S.cmp].map(i=>S.all.find(r=>r.i===i)).filter(Boole
 
 function fillSelect(id,vals,placeholder){const el=$(id);el.innerHTML='<option value="">'+placeholder+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');}
 
-function save(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);if(S.preset)p.set('preset',S.preset);if(S.sort)p.set('sort',S.sort);if(S.dir!==-1)p.set('dir',S.dir);if(S.cur)p.set('cur',S.cur);if(S.cols.size!==DEFAULTS.length||DEFAULTS.some(x=>!S.cols.has(x)))p.set('cols',[...S.cols].join(','));if(S.cmp.size)p.set('cmp',[...S.cmp].join(','));for(const id of ['fTur','fTema','fIh','fBolge','fDag','fKop','fYer','fPara'])if($(id).value)p.set(id,$(id).value);for(const id of ['rTer','rAum','rTop','rKal','rDd','rVol','r1','r3'])if($(id).value!=='0'&&$(id).value!=='100'&&$(id).value!=='2'&&$(id).value!=='-100')p.set(id,$(id).value);history.replaceState(null,'','?'+p.toString());}
+const VARS={rTer:'2',rAum:'0',rTop:'100',rKal:'0',rDd:'100',rVol:'100',r1:'-100',r3:'-100'};
+
+function save(){const p=new URLSearchParams();if(S.q)p.set('q',S.q);if(S.preset)p.set('preset',S.preset);if(S.sort)p.set('sort',S.sort);if(S.dir!==-1)p.set('dir',S.dir);if(S.cur)p.set('cur',S.cur);if(S.cols.size!==DEFAULTS.length||DEFAULTS.some(x=>!S.cols.has(x)))p.set('cols',[...S.cols].join(','));if(S.cmp.size)p.set('cmp',[...S.cmp].join(','));for(const id of ['fTur','fTema','fIh','fBolge','fDag','fKop','fYer','fPara'])if($(id).value)p.set(id,$(id).value);for(const id of ['rTer','rAum','rTop','rKal','rDd','rVol','r1','r3'])if($(id).value!==VARS[id])p.set(id,$(id).value);history.replaceState(null,'','?'+p.toString());}
 
 function loadState(){const p=new URLSearchParams(location.search);S.q=p.get('q')||'';S.preset=p.get('preset')||'';S.sort=p.get('sort')||'b';S.dir=p.get('dir')?Number(p.get('dir')):-1;S.cur=p.get('cur')||'EUR';if(p.get('cols'))S.cols=new Set(p.get('cols').split(',').filter(x=>KOL[x]));if(p.get('cmp'))S.cmp=new Set(p.get('cmp').split(','));if(S.q)$('q').value=S.q;if(S.cur)$('cur').value=S.cur;for(const id of ['fTur','fTema','fIh','fBolge','fDag','fKop','fYer','fPara'])if(p.get(id))$(id).value=p.get(id);for(const id of ['rTer','rAum','rTop','rKal','rDd','rVol','r1','r3'])if(p.get(id))$(id).value=p.get(id);}
 
@@ -414,7 +416,7 @@ function bind(){
 
  const ch=()=>{S.q=$('q').value;labels();render();};['q','cur','fTur','fTema','fIh','fBolge','fDag','fKop','fYer','fPara','rTer','rAum','rTop','rKal','rDd','rVol','r1','r3'].forEach(id=>{$(id).addEventListener('input',ch);$(id).addEventListener('change',ch);});
 
- $('temizle').onclick=()=>{S.preset='';S.q='';S.cmp.clear();$('q').value='';['fTur','fTema','fIh','fBolge','fDag','fKop','fYer','fPara'].forEach(id=>$(id).value='');for(const id of ['rTer','rAum','rTop','rKal','rDd','rVol','r1','r3'])$(id).value=$(id).type==='range'?($(id).max):'';render();};
+ $('temizle').onclick=()=>{S.preset='';S.q='';S.cmp.clear();$('q').value='';['fTur','fTema','fIh','fBolge','fDag','fKop','fYer','fPara'].forEach(id=>$(id).value='');for(const id of ['rTer','rAum','rTop','rKal','rDd','rVol','r1','r3'])$(id).value=VARS[id];document.querySelectorAll('#quick button').forEach(x=>x.classList.remove('on'));$('cur').value=S.cur;labels();render();save();};
 
  $('paylas').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800);}catch(e){prompt('Bağlantıyı kopyalayın:',location.href);}};
 
