@@ -79,7 +79,7 @@ function kontrol(){const n=SERI.etf.length;if(n<5)return;const ilk=ms(SERI.etf[0
  const uy=Object.keys(ARA).filter(k=>!ARA[k]||(son-ilk)>=ARA[k]*28*864e5);if(!uy.includes(ARALIK))ARALIK='Maks';const bs=Object.keys(SERI.benchmark||{});if(!bs.includes(KIYAS))KIYAS='';
  $('gk').innerHTML='<div class="gkontrol"><div class="seg2" id="ara" role="group" aria-label="Zaman aralığı">'+uy.map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+'</div><select id="kiyas" aria-label="Karşılaştırma"><option value="">Karşılaştırma yok</option>'+bs.map(b=>'<option'+(b===KIYAS?' selected':'')+' value="'+esc(b)+'">'+esc(b==='SPY'?'S&P 500':b)+' ile karşılaştır</option>').join('')+'</select></div><div id="grafik"></div><div class="lejant" id="lejant"></div>';
  $('ara').onclick=e=>{const b=e.target.closest('[data-k]');if(b){ARALIK=b.dataset.k;grafik();}};$('kiyas').onchange=e=>{KIYAS=e.target.value;grafik();};
- let w=0;new ResizeObserver(()=>{const x=$('grafik').clientWidth;if(x!==w){w=x;grafik();}}).observe($('grafik'));}
+ let w=$('grafik').clientWidth;grafik();new ResizeObserver(()=>{const x=$('grafik').clientWidth;if(x!==w){w=x;grafik();}}).observe($('grafik'));}
 function grafik(){const el=$('grafik');if(!el)return;document.querySelectorAll('#ara button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ARALIK));
  const T=SERI.etf.map(x=>[ms(x[0]),x[1]]),son=T[T.length-1][0];let b0=0;if(ARA[ARALIK]){const d=new Date(son);d.setUTCMonth(d.getUTCMonth()-ARA[ARALIK]);b0=+d;}
  let i0=T.findIndex(x=>x[0]>=b0);if(i0<0)i0=0;const P=T.slice(i0),y0=P[0][1],A=P.map(x=>[x[0],(x[1]/y0-1)*100]);let B=null;
