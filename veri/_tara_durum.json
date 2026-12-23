@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T07:30:51",
+ "guncelleme": "2026-12-23T08:05:40",
  "zaman_asimlari": [
   {
    "adim": "haber",
@@ -7,7 +7,15 @@
    "veri_yas_gun": 0.5,
    "atlandi": true,
    "mesaj": "haber: zaman aşımı, 0.5 günlük veri"
+  },
+  {
+   "adim": "takvim",
+   "zaman_asimi_sn": 300,
+   "veri_yas_gun": 1.5,
+   "atlandi": true,
+   "mesaj": "takvim: zaman aşımı, 1.5 günlük veri"
   }
  ],
- "tamamlandi": false
+ "tamamlandi": true,
+ "tam": true
 }
