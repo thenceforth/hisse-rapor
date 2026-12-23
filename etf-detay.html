@@ -104,7 +104,7 @@ const grup=()=>LIST.filter(r=>r.g===D.grup&&!AKTIF.has(r.i));
 function uyarilar(){const w=[];const e=(b,t,k)=>w.push('<li'+(k?' class="kr"':'')+'><b>'+b+'</b> '+t+'</li>');
  if(D.tur==='kaldıraçlı-ters')e('Kaldıraçlı veya ters ürün.','Kaldıraç her gün sıfırlanır; dalgalı piyasada endeks yerinde saysa bile değer kaybedebilir.',1);
  if(D.sentetik_teminat)e('İçerik listesi teminat sepetidir.','Fon getiriyi swap veya opsiyonla alır; aşağıdaki hisseler endeksin kendisi değildir.');
- else if(String(D.kopyalama||'').includes('sentetik'))e('Sentetik kopyalama.','Fon hisseleri almak yerine bir bankayla swap yapar; bankanın yükümlülüğünü yerine getirememe riski vardır.');
+ else if(String(D.kopyalama||'').includes('sentetik'))e('Sentetik kopyalama.','Fon hisseleri kendisi almaz; endeksin getirisini bir banka öder. Banka batarsa kayıp olabilir'+(D.ucits==='evet'?', ama teminat ve AB kuralları bunu sınırlar.':'.'));
  const yas=D.kurulus?(Date.now()-ms(D.kurulus))/315576e5:null;
  if(D.aum!=null&&D.aum<1e8)e('Küçük fon ('+aum(D.aum)+').','100 milyon € altındaki fonların kapatılma ihtimali daha yüksektir.');
  if(yas!=null&&yas<3)e('Yeni fon.',tarih(D.kurulus)+' tarihinde kuruldu; uzun dönem getirisi görülemez.');
