@@ -181,7 +181,7 @@ HONA,,,,0,fiyat gecmisi kisa,,yok,False,,,
 HRB,8.4,16.0,True,167,ttm,8.4,ttm,False,,edgar,13.9
 HRMY,13.6,16.0,True,64,sec_ttm,13.6,ttm,False,,edgar,5.3
 HTO.AT,16.4,98.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
-HUBB,25.8,65.0,False,168,sec_ttm,25.8,ttm,False,,edgar,13.9
+HUBB,25.3,65.0,False,168,sec_ttm,25.3,ttm,False,,edgar,13.9
 HUBS,39.1,4.0,True,25,sec_ttm,39.1,ttm,False,,edgar,2.0
 HURN,25.8,63.0,False,139,sec_ttm,25.8,ttm,False,,edgar,13.9
 HWDN.L,16.0,40.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
@@ -381,7 +381,7 @@ TMDX,25.0,32.0,True,31,sec_ttm,25.0,ttm,False,,edgar,2.5
 TNK,4.5,65.0,False,49,ttm,4.5,ttm,False,,yahoo,4.0
 TPL,32.4,69.0,False,97,ttm,32.4,ttm,False,,edgar,8.0
 TSCO,18.7,9.0,True,168,sec_ttm,18.7,ttm,False,,edgar,13.9
-TSM,24.4,49.0,True,49,ttm,24.4,ttm,False,,yahoo,4.0
+TSM,24.3,49.0,True,49,ttm,24.3,ttm,False,,yahoo,4.0
 TT,27.5,67.0,False,168,sec_ttm,27.5,ttm,False,,edgar,13.9
 TTC,22.8,14.0,True,168,sec_ttm,22.8,ttm,False,,edgar,13.9
 TTD,20.7,4.0,True,124,sec_ttm,20.7,ttm,False,,edgar,10.3

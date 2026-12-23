@@ -1,24 +1,24 @@
 {
  "durum": "hazir",
- "guncelleme": "2026-12-23T08:05:39",
+ "guncelleme": "2026-12-23T12:35:15",
  "gruplar": [
   {
    "tip": "AL",
    "ufuk": "1ay",
-   "n": 70,
-   "getiri": 0.13,
-   "fazla": 1.76,
+   "n": 74,
+   "getiri": 0.61,
+   "fazla": 1.68,
    "medyan": 1.9,
-   "pozitif": 61.4,
-   "t": 1.83
+   "pozitif": 61.1,
+   "t": 1.78
   }
  ],
  "kontrol": [
   {
    "ufuk": "1ay",
-   "n": 384,
-   "fazla": 1.33,
-   "medyan": 0.81
+   "n": 382,
+   "fazla": 1.37,
+   "medyan": 0.84
   }
  ]
 }
