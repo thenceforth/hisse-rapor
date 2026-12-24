@@ -1,12 +1,12 @@
 {
- "guncelleme": "2026-12-23T20:25:41",
+ "guncelleme": "2026-12-24T10:25:51",
  "zaman_asimlari": [
   {
    "adim": "haber",
    "zaman_asimi_sn": 300,
-   "veri_yas_gun": 1.1,
+   "veri_yas_gun": 1.6,
    "atlandi": true,
-   "mesaj": "haber: zaman aşımı, 1.1 günlük veri"
+   "mesaj": "haber: zaman aşımı, 1.6 günlük veri"
   }
  ],
  "tamamlandi": true,
