@@ -1,6 +1,6 @@
 {
  "baslangic": "2026-12-18",
- "guncelleme": "2026-12-24",
+ "guncelleme": "2026-12-26",
  "durum": "hazir",
  "son_dengeleme": "2026-12-18",
  "dengeleme_ilk_isgunu": null,
@@ -8,9 +8,9 @@
  "dengeleme_gecmisi": [],
  "dengeleme_takip_tarihi": null,
  "dengeleme_durumu": "baslangic",
- "portfoy_getiri_%": 1.17,
- "spy_getiri_%": 0.97,
- "fark_%": 0.2,
+ "portfoy_getiri_%": 1.66,
+ "spy_getiri_%": 1.77,
+ "fark_%": -0.11,
  "seri": [
   {
    "tarih": "2026-12-18",
@@ -34,8 +34,8 @@
   },
   {
    "tarih": "2026-12-24",
-   "portfoy": 1.17,
-   "spy": 0.97
+   "portfoy": 1.66,
+   "spy": 1.77
   }
  ],
  "portfoy": [
@@ -48,7 +48,7 @@
    "giris_fiyati_usd": 47.57,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "VAR.OL",
@@ -70,7 +70,7 @@
    "giris_fiyati_usd": 77.47,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "CF",
@@ -81,7 +81,7 @@
    "giris_fiyati_usd": 108.95,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "MA",
@@ -92,7 +92,7 @@
    "giris_fiyati_usd": 654.8,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "CHE",
@@ -103,7 +103,7 @@
    "giris_fiyati_usd": 512.09,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "FIZZ",
@@ -114,7 +114,7 @@
    "giris_fiyati_usd": 35.12,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "AUTO.L",
@@ -136,7 +136,7 @@
    "giris_fiyati_usd": 240.82,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "RMV.L",
@@ -158,7 +158,7 @@
    "giris_fiyati_usd": 68.69,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "HRMY",
@@ -169,7 +169,7 @@
    "giris_fiyati_usd": 39.84,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "LOPE",
@@ -180,7 +180,7 @@
    "giris_fiyati_usd": 111.8,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "HMY",
@@ -191,7 +191,7 @@
    "giris_fiyati_usd": 14.26,
    "para": "USD",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-24"
   },
   {
    "ticker": "WKL.AS",

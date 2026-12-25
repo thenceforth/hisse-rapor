@@ -1,16 +1,30 @@
 {
  "tamamlandi": true,
  "tam": true,
- "tamamlanma": "2026-12-24T11:38:49+01:00",
- "guncelleme": "2026-12-24T11:38:49",
+ "tamamlanma": "2026-12-26T20:51:47+01:00",
+ "guncelleme": "2026-12-26T20:51:47",
  "zaman_asimlari": [
   {
    "adim": "haber",
    "zaman_asimi_sn": 300,
-   "veri_yas_gun": 1.7,
+   "veri_yas_gun": 4.1,
    "atlandi": true,
-   "mesaj": "haber: zaman aşımı, 1.7 günlük veri"
+   "mesaj": "haber: zaman aşımı, 4.1 günlük veri"
+  },
+  {
+   "adim": "takvim",
+   "zaman_asimi_sn": 300,
+   "veri_yas_gun": 3.3,
+   "atlandi": true,
+   "mesaj": "takvim: zaman aşımı, 3.3 günlük veri"
+  },
+  {
+   "adim": "temettu",
+   "zaman_asimi_sn": 300,
+   "veri_yas_gun": 2.4,
+   "atlandi": true,
+   "mesaj": "temettu: zaman aşımı, 2.4 günlük veri"
   }
  ],
- "pid": 42112
+ "pid": 55556
 }
