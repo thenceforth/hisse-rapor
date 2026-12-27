@@ -145,6 +145,7 @@ FLYW,37.1,7.0,True,27,sec_ttm,37.1,ttm,False,,edgar,2.2
 FPE3.DE,15.7,12.0,True,48,ttm,15.7,ttm,False,,yahoo,3.9
 FPH,21.6,89.0,False,45,ttm,21.6,ttm,False,,yahoo,3.7
 FRES.L,15.8,4.0,True,45,turetilmis,,yillik,False,,yahoo,3.7
+FRHC,75.8,82.0,False,45,ttm,75.8,ttm,False,,yahoo,3.7
 FSLR,8.6,1.0,True,133,sec_ttm,8.6,ttm,False,,edgar,13.8
 FSS,24.8,68.0,False,167,sec_ttm,24.8,ttm,False,,edgar,13.8
 FTDR,22.1,51.0,False,100,sec_ttm,22.1,ttm,False,,edgar,8.3
