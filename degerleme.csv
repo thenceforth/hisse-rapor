@@ -173,7 +173,7 @@ HALO,25.7,61.0,False,90,sec_ttm,25.7,ttm,False,,edgar,9.3
 HD,22.8,54.0,False,168,sec_ttm,22.8,ttm,False,,edgar,13.9
 HILS.L,29.6,98.0,False,45,turetilmis,,yillik,False,,yahoo,3.7
 HIMS,,,,0,ttm_zarar,,ttm,True,son 12 ay zarar,,
-HL,28.7,9.0,True,67,ttm,28.7,ttm,False,,edgar,13.9
+HL,20.5,3.0,True,67,ttm,20.5,ttm,False,,edgar,13.9
 HLMA.L,36.9,45.0,True,42,turetilmis,,yillik,False,,yahoo,3.4
 HMY,5.6,8.0,True,40,turetilmis,,yillik,False,,yahoo,3.3
 HNGE,,,,0,F/K noktasi 0 (en az 12),,yok,False,,,
