@@ -1,16 +1,8 @@
 {
  "tamamlandi": true,
  "tam": true,
- "tamamlanma": "2026-12-27T11:43:19+01:00",
- "guncelleme": "2026-12-27T11:43:19",
- "zaman_asimlari": [
-  {
-   "adim": "haber",
-   "zaman_asimi_sn": 300,
-   "veri_yas_gun": 4.7,
-   "atlandi": true,
-   "mesaj": "haber: zaman aşımı, 4.7 günlük veri"
-  }
- ],
- "pid": 54000
+ "tamamlanma": "2026-12-27T19:10:38+01:00",
+ "guncelleme": "2026-12-27T19:10:38",
+ "zaman_asimlari": [],
+ "pid": 1624
 }
