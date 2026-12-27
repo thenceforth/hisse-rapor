@@ -8,10 +8,10 @@
   var aktifKolon = null, menu = null;
 
   function ilkKur() {
-    ths().forEach(function (th, i) { th.setAttribute("data-k", th.getAttribute("data-col") || ("c" + i)); });
+    var adlar = ths().map(function (th, i) { var k = th.getAttribute("data-col") || ("c" + i); th.setAttribute("data-k", k); return k; });
     tablo.querySelectorAll("tbody tr").forEach(function (tr) {
       Array.prototype.slice.call(tr.children).forEach(function (td, i) {
-        td.setAttribute("data-k", ths()[i] ? ths()[i].getAttribute("data-k") : "c" + i);
+        td.setAttribute("data-k", adlar[i] || "c" + i);
       });
     });
     try {
