@@ -664,7 +664,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
     var c=S.coverage;
     var valPct=c.universe?c.degerleme/c.universe*100:0;
     var cards=[
-      {l:"Evren",v:c.universe,f:"detay evreni (BIST hariç)",cls:""},
+      {l:"Evren",v:c.universe,f:"izleme listesi (kaliteyi geçen)",cls:""},
       {l:"AL sinyali",v:c.al,f:"teknik.csv · "+c.teknik+" satır",cls:c.al?"good":""},
       {l:"Kısa liste",v:c.kisa,f:"skor + ucuz + Beneish",cls:c.kisa?"good":"bad"},
       {l:"Değerleme kapsamı",v:pct(valPct),f:c.degerleme+"/"+c.universe+" hissede F/K",cls:valPct<50?"bad":valPct<80?"warn":"good"},
