@@ -647,9 +647,12 @@ html body b,html body strong,html body th{font-weight:500 !important}
   function computeCoverage(){
     var liste=(S.data.liste||[]).filter(function(x){return x&&x.t;});
     var detay=liste.filter(function(x){return !String(x.t).endsWith(".IS");});
-    var u=detay.length||(S.data.izleme||[]).length, t=(S.data.teknik||[]).length, a=(S.data.analiz||[]).length;
-    var ds={}; detay.forEach(function(x){ds[x.t]=1;});
-    var d=(S.data.degerleme||[]).filter(function(r){return (detay.length?ds[r.ticker]:true)&&r.pe_yuzdelik!==""&&r.pe_yuzdelik!=null&&!isNaN(Number(r.pe_yuzdelik));}).length;
+    // Kapsam izleme listesine gore olculur: teknik/degerleme/analiz yalniz o listeye uretilir.
+    var iz={}, n=0; (S.data.izleme||[]).forEach(function(r){if(r&&r.ticker&&!iz[r.ticker]){iz[r.ticker]=1;n++;}});
+    if(!n) detay.forEach(function(x){iz[x.t]=1;n++;});
+    function dolu(v){return v!==""&&v!=null&&!isNaN(Number(v));}
+    function say(l,k){var g={},c=0;(l||[]).forEach(function(r){if(iz[r.ticker]&&!g[r.ticker]&&(!k||dolu(r[k]))){g[r.ticker]=1;c++;}});return c;}
+    var u=n, t=say(S.data.teknik), a=say(S.data.analiz), d=say(S.data.degerleme,"pe_yuzdelik");
     var al=(S.data.teknik||[]).filter(function(r){return r.etiket==="AL";}).length;
     S.coverage={universe:u,teknik:t,analiz:a,degerleme:d,al:al,kisa:S.kisa.length,bist:Math.max(0,liste.length-detay.length)};
   }
@@ -665,7 +668,7 @@ html body b,html body strong,html body th{font-weight:500 !important}
       {l:"AL sinyali",v:c.al,f:"teknik.csv · "+c.teknik+" satır",cls:c.al?"good":""},
       {l:"Kısa liste",v:c.kisa,f:"skor + ucuz + Beneish",cls:c.kisa?"good":"bad"},
       {l:"Değerleme kapsamı",v:pct(valPct),f:c.degerleme+"/"+c.universe+" hissede F/K",cls:valPct<50?"bad":valPct<80?"warn":"good"},
-      {l:"Analiz kapsamı",v:pct(c.universe?c.analiz/c.universe*100:0),f:c.analiz+" / "+c.universe,cls:c.analiz>=c.universe?"good":"warn"},
+      {l:"Analiz kapsamı",v:pct(c.universe?c.analiz/c.universe*100:0),f:c.analiz+" / "+c.universe,cls:sinif(c.analiz,c.universe)},
       {l:"Veri yaşı",v:(ageMin(S.canli&&S.canli.guncelleme)==null?"—":ageMin(S.canli&&S.canli.guncelleme)+" dk"),f:S.canli&&S.canli.guncelleme?date(S.canli.guncelleme):"—",cls:(ageMin(S.canli&&S.canli.guncelleme)||0)>60?"warn":"good"}
     ];
     $("kpis").innerHTML=cards.map(function(k){return '<div class="card kpi '+k.cls+'"><div class="label">'+k.l+'</div><div class="value">'+k.v+'</div><div class="foot">'+esc(k.f)+'</div></div>';}).join("");
@@ -704,13 +707,15 @@ html body b,html body strong,html body th{font-weight:500 !important}
       '<div class="kv"><b>En eski veri</b><span>'+esc((S.data.saglik&&S.data.saglik.en_eski_veri_gun!=null)?S.data.saglik.en_eski_veri_gun+" gün":"—")+'</span></div>';
   }
 
+  // yesil: %98+ (birkac hissede F/K gecmisi dogal olarak yoktur), turuncu: %50-98, kirmizi: <%50
+  function sinif(x,u){var o=u?x/u:0;return o<0.5?"bad":o<0.98?"warn":"good";}
   function pipeline(){
     var c=S.coverage;
     return [
       {n:1,t:"Kalite",s:"ROIC, borç, seyreltme, CFO/NI",v:c.universe+" hisse",cls:c.universe?"good":"bad"},
-      {n:2,t:"Değerleme",s:"5y F/K yüzdelik → ucuz",v:c.degerleme+"/"+c.universe,cls:c.degerleme/c.universe<0.5?"bad":c.degerleme<c.universe?"warn":"good"},
-      {n:3,t:"Analiz",s:"Piotroski, Beneish, EPV, rDCF",v:c.analiz+"/"+c.universe,cls:c.analiz>=c.universe?"good":"warn"},
-      {n:4,t:"Teknik",s:"MA200/MA50, dipten %, RSI, etiket",v:c.teknik+"/"+c.universe,cls:c.teknik>=c.universe?"good":"warn"},
+      {n:2,t:"Değerleme",s:"5y F/K yüzdelik → ucuz",v:c.degerleme+"/"+c.universe,cls:sinif(c.degerleme,c.universe)},
+      {n:3,t:"Analiz",s:"Piotroski, Beneish, EPV, rDCF",v:c.analiz+"/"+c.universe,cls:sinif(c.analiz,c.universe)},
+      {n:4,t:"Teknik",s:"MA200/MA50, dipten %, RSI, etiket",v:c.teknik+"/"+c.universe,cls:sinif(c.teknik,c.universe)},
       {n:5,t:"Skor",s:"Sektör içi yüzdelik + filtreler",v:c.kisa+" seçim",cls:c.kisa?"good":"bad"},
       {n:6,t:"Rapor",s:"index.html + yayın",v:"GitHub Pages",cls:"good"}
     ];
@@ -725,9 +730,9 @@ html body b,html body strong,html body th{font-weight:500 !important}
     var c=S.coverage;
     $("files").innerHTML=[
       fileRow("izleme_listesi.csv",c.universe,"good","evren"),
-      fileRow("degerleme.csv",c.degerleme,c.degerleme/c.universe<0.5?"bad":"warn","F/K kapsamı"),
-      fileRow("analiz.csv",c.analiz,c.analiz>=c.universe?"good":"warn","Piotroski/Beneish"),
-      fileRow("teknik.csv",c.teknik,c.teknik>=c.universe?"good":"warn","MA/RSI"),
+      fileRow("degerleme.csv",c.degerleme,sinif(c.degerleme,c.universe),"F/K geçmişi "+c.degerleme+"/"+c.universe),
+      fileRow("analiz.csv",c.analiz,sinif(c.analiz,c.universe),"Piotroski/Beneish"),
+      fileRow("teknik.csv",c.teknik,sinif(c.teknik,c.universe),"MA/RSI"),
       fileRow("kisa_liste.csv",c.kisa,c.kisa?"good":"bad","seçim"),
       fileRow("canli.json",S.canli?S.canli.adet:0,"good","fiyat")
     ].join("");
