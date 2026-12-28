@@ -8,9 +8,9 @@
  "dengeleme_gecmisi": [],
  "dengeleme_takip_tarihi": null,
  "dengeleme_durumu": "baslangic",
- "portfoy_getiri_%": 1.66,
+ "portfoy_getiri_%": 1.79,
  "spy_getiri_%": 1.77,
- "fark_%": -0.11,
+ "fark_%": 0.02,
  "seri": [
   {
    "tarih": "2026-12-18",
@@ -36,6 +36,11 @@
    "tarih": "2026-12-24",
    "portfoy": 1.66,
    "spy": 1.77
+  },
+  {
+   "tarih": "2026-12-28",
+   "portfoy": 1.79,
+   "spy": 1.77
   }
  ],
  "portfoy": [
@@ -59,7 +64,7 @@
    "giris_fiyati_usd": 4.3185,
    "para": "NOK",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-23"
+   "son_tarih": "2026-12-28"
   },
   {
    "ticker": "MAS",
@@ -202,7 +207,7 @@
    "giris_fiyati_usd": 102.027,
    "para": "EUR",
    "agirlik": 0.0666666666666666,
-   "son_tarih": "2026-12-24"
+   "son_tarih": "2026-12-28"
   }
  ],
  "kurallar": {
