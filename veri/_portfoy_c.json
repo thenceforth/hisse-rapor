@@ -8,9 +8,9 @@
  "dengeleme_gecmisi": [],
  "dengeleme_takip_tarihi": null,
  "dengeleme_durumu": "baslangic",
- "portfoy_getiri_%": 1.79,
+ "portfoy_getiri_%": 1.75,
  "spy_getiri_%": 1.77,
- "fark_%": 0.02,
+ "fark_%": -0.02,
  "seri": [
   {
    "tarih": "2026-12-18",
@@ -39,7 +39,7 @@
   },
   {
    "tarih": "2026-12-28",
-   "portfoy": 1.79,
+   "portfoy": 1.75,
    "spy": 1.77
   }
  ],
