@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html data-sayfa="endeks" lang="tr">
+<html lang="tr">
 <head>
-<script id="uv-tema-js">(function(){var d=document.documentElement;try{d.classList.add('tema-koyu');localStorage.setItem('uv_tema','koyu')}catch(e){d.classList.add('tema-koyu')}
-document.addEventListener('DOMContentLoaded',function(){var u=document.querySelector('.uv-yukari');if(!u)return;var f=function(){u.classList.toggle('gor',window.scrollY>700)};window.addEventListener('scroll',f,{passive:true});f();u.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Endeksler — piyasa rejimi</title>
@@ -84,10 +82,10 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
   .uyelik-bulanik{filter:blur(6px);pointer-events:none;user-select:none}
   body.oturum-var .uyelik-bulanik{filter:none;pointer-events:auto;user-select:auto}
 </style>
-<script src="uyelik.js?v=5e0c536b" defer></script>
-<script src="koruma.js?v=a6f27a30" defer></script>
-<script src="anasayfa.js?v=3ac936b7" defer></script>
-<script src="ui.js?v=c40ec334" defer></script>
+<script src="uyelik.js" defer></script>
+<script src="koruma.js" defer></script>
+<script src="anasayfa.js" defer></script>
+<script src="ui.js?v=2" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="var(--uv-bg)">
@@ -103,30 +101,14 @@ document.addEventListener('DOMContentLoaded',function(){var u=document.querySele
 <meta name="twitter:title" content="Endeksler — piyasa rejimi | Uzun Vade">
 <meta name="twitter:description" content="Dünya endeksleri, VIX, emtia, faiz ve döviz: rejim skoru, genişlik, MA200 ve 1a-1y getiriler.">
 <meta name="twitter:image" content="https://uzunvade.net/ikon-512.png">
-  <link rel="stylesheet" href="tasarim.css?v=a935a5ac">
 </head>
 <body>
-
-<a class="uv-atla" href="#icerik">İçeriğe geç</a>
-<header class="uv-nav">
-  <div class="uv-nav-ic">
-    <a class="uv-marka" href="index.html" aria-label="Uzun Vade ana sayfa">
-      <span class="uv-logo" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 35 L17 24 L26 29 L40 15" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M32 14 H41 V23" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg></span>
-      <span class="uv-marka-metin"><b>Uzun Vade</b><small>kalite · sabır · uzun vade</small></span>
-    </a>
-    <nav class="uv-menu" id="uv-menu" aria-label="Ana menü">
-      <a href="index.html">Hisse Ekranı</a><a href="endeks.html" aria-current="page">Endeks</a><a href="temettu.html">Temettü</a><a href="etf.html">ETF</a><div class="uv-alt"><button class="uv-alt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="uv-alt-menu">Araçlar<span class="uv-alt-ok" aria-hidden="true">▾</span></button><div class="uv-alt-menu" id="uv-alt-menu" role="menu"><a role="menuitem" href="hafta.html"><span class="uv-alt-ad">Haftanın Değişimi</span><small>Haftalık skor ve sinyal özeti</small></a><a role="menuitem" href="performans.html"><span class="uv-alt-ad">Sinyal Performansı</span><small>21/63/126/252 günlük ölçüm</small></a><a role="menuitem" href="takvim.html"><span class="uv-alt-ad">Bilanço Takvimi</span><small>Yaklaşan bilanço tarihleri</small></a><a role="menuitem" href="portfoy.html"><span class="uv-alt-ad">Portföyüm</span><small>Pozisyonlar, ağırlıklar, getiri</small></a><a role="menuitem" href="ceyrek-portfoy.html"><span class="uv-alt-ad">Çeyreklik portföy</span><small>v3.1-(c) canlı takip</small></a><a role="menuitem" href="gunluk-adaylar.html"><span class="uv-alt-ad">Günlük adaylar</span><small>Kalite kapısı → ucuz → skor ilk 15</small></a><a role="menuitem" href="emeklilik.html"><span class="uv-alt-ad">Emeklilik Simülatörü</span><small>Bileşik getiri ve hedef</small></a><a role="menuitem" href="compare.html"><span class="uv-alt-ad">Karşılaştır</span><small>Hisseleri yan yana kıyasla</small></a><a role="menuitem" href="index.html?bolge=buyume"><span class="uv-alt-ad">Yüksek Büyüme</span><small>Büyüme odaklı hisse taraması</small></a></div></div><a href="sozluk.html">Sözlük</a><a href="metodoloji.html">Metodoloji</a><a href="hakkinda.html">Hakkında</a>
-    </nav>
-    <div class="uv-sag"><span id="uyelikDurum"></span></div>
-    <button class="uv-ac" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="uv-menu">☰</button>
-  </div>
-</header>
-
-
-<div class="wrap" id="icerik">
+<div class="ust-sag">
+  <a href="hakkinda.html">ℹ️ Hakkında</a>
+  <span id="uyelikDurum"></span>
+</div>
+<div class="wrap">
+  <div class="geri"><a href="index.html">← izleme listesi</a> · <a href="index.html?bolge=tr">🇹🇷 Türkiye</a> · <a href="portfoy.html">💼 Portföy</a> · <a href="performans.html">📊 Performans</a> · <a href="sozluk.html">📖 Sözlük</a></div>
   <div class="bas">
     <div>
       <h1>Endeksler</h1>
@@ -275,6 +257,7 @@ document.addEventListener('click', function(ev){
   try { if (VERI) grafikCiz(); } catch(e) {}
 });
 
+const _cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function grafikCiz(){
   const e = VERI.endeksler.find(x => x.kod === SECILI) || VERI.endeksler[0];
   SECILI = e.kod;
@@ -298,7 +281,7 @@ function grafikCiz(){
   const X = i => pad.l + (i/(seri.length-1))*(w-pad.l-pad.r);
   const Y = v => pad.t + (1-(v-min)/r)*(h-pad.t-pad.b);
   // yatay izgara
-  ctx.strokeStyle = 'var(--uv-surface2)'; ctx.fillStyle = 'var(--uv-dim)'; ctx.font = '10px ui-monospace,monospace';
+  ctx.strokeStyle = _cssv('--uv-surface2') || '#2a2a2a'; ctx.fillStyle = _cssv('--uv-dim') || '#7f7f7f'; ctx.font = '10px ui-monospace,monospace';
   for (let k=0;k<=4;k++){
     const v = min + r*k/4, y = Y(v);
     ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(w-pad.r,y); ctx.stroke();
@@ -315,7 +298,7 @@ function grafikCiz(){
   seri.forEach((bar,i) => {
     const [,o,hh,ll,cl] = bar;
     const yukari = cl >= o;
-    ctx.strokeStyle = ctx.fillStyle = yukari ? 'var(--uv-green)' : 'var(--uv-red)';
+    ctx.strokeStyle = ctx.fillStyle = yukari ? (_cssv('--uv-green') || '#53c556') : (_cssv('--uv-red') || '#f49090');
     const x = X(i), bw = Math.max(1.2, (w-pad.l-pad.r)/seri.length*0.62);
     ctx.beginPath(); ctx.moveTo(x, Y(hh)); ctx.lineTo(x, Y(ll)); ctx.stroke();
     const y1 = Y(Math.max(o,cl)), y2 = Y(Math.min(o,cl));
@@ -329,10 +312,10 @@ function grafikCiz(){
       if (!bas){ ctx.moveTo(X(i), Y(v)); bas = true; } else ctx.lineTo(X(i), Y(v)); });
     ctx.stroke();
   };
-  cizgi(ma50, 'var(--uv-amber)'); cizgi(ma200, 'var(--uv-accent)');
-  ctx.fillStyle = 'var(--uv-dim)'; ctx.font = '10px -apple-system,sans-serif';
-  ctx.fillText('MA50', pad.l+4, pad.t+10); ctx.fillStyle='var(--uv-amber)'; ctx.fillRect(pad.l+38, pad.t+6, 10, 2);
-  ctx.fillStyle = 'var(--uv-dim)'; ctx.fillText('MA200', pad.l+56, pad.t+10); ctx.fillStyle='var(--uv-accent)'; ctx.fillRect(pad.l+95, pad.t+6, 10, 2);
+  cizgi(ma50, _cssv('--uv-amber') || '#e3aa3d'); cizgi(ma200, _cssv('--uv-accent') || '#8ab4f8');
+  ctx.fillStyle = _cssv('--uv-dim') || '#7f7f7f'; ctx.font = '10px -apple-system,sans-serif';
+  ctx.fillText('MA50', pad.l+4, pad.t+10); ctx.fillStyle=_cssv('--uv-amber') || '#e3aa3d'; ctx.fillRect(pad.l+38, pad.t+6, 10, 2);
+  ctx.fillStyle = _cssv('--uv-dim') || '#7f7f7f'; ctx.fillText('MA200', pad.l+56, pad.t+10); ctx.fillStyle=_cssv('--uv-accent') || '#8ab4f8'; ctx.fillRect(pad.l+95, pad.t+6, 10, 2);
 }
 
 function tvLinkGuncelle(e){
@@ -409,9 +392,6 @@ function baslat(){
 }
 document.addEventListener('DOMContentLoaded', baslat);
 </script>
-<script src="olcum.js?v=7447fd64"></script>
-<script src="endeks_etkilesim.js?v=9421a405" defer></script>
-  <script src="menu.js?v=5d02ffc3" defer></script>
-<button class="uv-yukari" type="button" aria-label="Sayfa başına dön"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-</body>
+<script src="olcum.js"></script>
+<script src="endeks_etkilesim.js?v=2" defer></script></body>
 </html>
